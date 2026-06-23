@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cpnpv0y460xkj"
+path="res://.godot/imported/Incubation - Lysis OST.mp3-bdd0141f3f0f0a1ea39af0cf941a3915.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3"
+dest_files=["res://.godot/imported/Incubation - Lysis OST.mp3-bdd0141f3f0f0a1ea39af0cf941a3915.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

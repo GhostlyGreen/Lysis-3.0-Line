@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://70tpdtjk6n1o"]
+
+[ext_resource type="Script" uid="uid://bc0he8rps446c" path="res://projectile.gd" id="1_2re41"]
+[ext_resource type="PackedScene" uid="uid://d3qs3hc5plta" path="res://Scenes/Projectiles/Projectile_Hitbox.tscn" id="2_aihi3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aihi3"]
+
+[node name="Projectile" type="Area2D" unique_id=1075659204]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_2re41")
+
+[node name="Hitbox" parent="." unique_id=145379691 instance=ExtResource("2_aihi3")]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1812872423]
+shape = SubResource("CircleShape2D_aihi3")

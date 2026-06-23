@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://j1mlbp7bqcr3"]
+
+[ext_resource type="PackedScene" uid="uid://csvawhlm6vtjl" path="res://Scenes/UI/Player/player_healthbar.tscn" id="1_uwsab"]
+[ext_resource type="Script" uid="uid://byc3fbd20uobe" path="res://Scripts/Player/UI/player_healthbar_badge.gd" id="2_pkg0t"]
+[ext_resource type="Texture2D" uid="uid://oxdy41g6h446" path="res://Assets/Sprites/Player/Banners/M1.png" id="2_r07kc"]
+[ext_resource type="Texture2D" uid="uid://b1kl07crlwq2j" path="res://Assets/Sprites/Player/Banners/M2.png" id="3_k43ep"]
+[ext_resource type="Script" uid="uid://8i0ua33mm6kk" path="res://Scripts/Player/UI/m_2_panel.gd" id="4_eotul"]
+[ext_resource type="Texture2D" uid="uid://d40ns77uw13p" path="res://Assets/Sprites/Player/Banners/shift.png" id="4_pkg0t"]
+[ext_resource type="Texture2D" uid="uid://7brvaw3iwql3" path="res://Assets/Sprites/Player/Banners/R.png" id="5_eotul"]
+[ext_resource type="Script" uid="uid://kg8w7hrggsgb" path="res://Scripts/Player/UI/shift_panel.gd" id="6_ihfm8"]
+[ext_resource type="Texture2D" uid="uid://bn7dpk05lphi3" path="res://Assets/Sprites/Player/Banners/Mitosis.png" id="6_k43ep"]
+[ext_resource type="Script" uid="uid://b3dweg5chnqp4" path="res://Scripts/Player/UI/r_panel.gd" id="8_lmxow"]
+[ext_resource type="Script" uid="uid://p7lc4e438ys4" path="res://Scripts/Player/UI/q_panel.gd" id="10_m4e0q"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_k43ep"]
+light_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pkg0t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eotul"]
+bg_color = Color(0.85882354, 0.85882354, 0.85882354, 0.5411765)
+
+[node name="PlayerHealthbar" type="Control" unique_id=136261796]
+material = SubResource("CanvasItemMaterial_k43ep")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=801442766]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="OuterMargin" type="MarginContainer" parent="Panel" unique_id=758118620]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="StatusHealthSkill" type="VBoxContainer" parent="Panel/OuterMargin" unique_id=1624954738]
+layout_mode = 2
+
+[node name="Status" type="HBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill" unique_id=2013744722]
+layout_mode = 2
+
+[node name="StatusContainer" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Status" unique_id=1361199106]
+layout_mode = 2
+
+[node name="StatusMargin" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Status/StatusContainer" unique_id=190224220]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Status/StatusContainer/StatusMargin" unique_id=1250407902]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "[Status Effects]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Healthbar" parent="Panel/OuterMargin/StatusHealthSkill" unique_id=1590176801 instance=ExtResource("1_uwsab")]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+script = ExtResource("2_pkg0t")
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Healthbar" unique_id=1891187743]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 15
+text = "[HEALTH] / [MAX HEALTH]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skill" type="HBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill" unique_id=8592398]
+layout_mode = 2
+alignment = 1
+
+[node name="M1Panel" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill" unique_id=1940558057]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M1Panel" unique_id=1878855436]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="M1" type="VBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M1Panel/MarginContainer" unique_id=1987429865]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M1Panel/MarginContainer/M1" unique_id=539173785]
+layout_mode = 2
+text = "M1"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M1Panel/MarginContainer/M1" unique_id=1847326200]
+z_index = 4
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_r07kc")
+
+[node name="M2Panel" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill" unique_id=1506955045]
+layout_mode = 2
+script = ExtResource("4_eotul")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel" unique_id=591573941]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="M2" type="VBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel/MarginContainer" unique_id=362508981]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel/MarginContainer/M2" unique_id=757674293]
+layout_mode = 2
+text = "M2"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel/MarginContainer/M2" unique_id=1348710070]
+light_mask = 512
+visibility_layer = 512
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_k43ep")
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel/MarginContainer/M2/TextureRect" unique_id=2177600]
+light_mask = 512
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pkg0t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eotul")
+value = 75.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/M2Panel/MarginContainer/M2/TextureRect/ProgressBar" unique_id=1519248838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "[1]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShiftPanel" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill" unique_id=1290244948]
+layout_mode = 2
+script = ExtResource("6_ihfm8")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel" unique_id=1612899838]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Shift" type="VBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel/MarginContainer" unique_id=365681180]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel/MarginContainer/Shift" unique_id=1615578523]
+layout_mode = 2
+text = "Shift"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel/MarginContainer/Shift" unique_id=619226040]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_pkg0t")
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel/MarginContainer/Shift/TextureRect" unique_id=1021616204]
+light_mask = 512
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pkg0t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eotul")
+value = 75.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/ShiftPanel/MarginContainer/Shift/TextureRect/ProgressBar" unique_id=1995252872]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "[1]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RPanel" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill" unique_id=982018887]
+layout_mode = 2
+script = ExtResource("8_lmxow")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel" unique_id=869151251]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="R" type="VBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel/MarginContainer" unique_id=1372133627]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel/MarginContainer/R" unique_id=1068414224]
+layout_mode = 2
+text = "R"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel/MarginContainer/R" unique_id=492132787]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("5_eotul")
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel/MarginContainer/R/TextureRect" unique_id=1098953291]
+light_mask = 512
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pkg0t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eotul")
+value = 75.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/RPanel/MarginContainer/R/TextureRect/ProgressBar" unique_id=1431154640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "[1]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QPanel" type="PanelContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill" unique_id=112297167]
+layout_mode = 2
+script = ExtResource("10_m4e0q")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel" unique_id=121117454]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Q" type="VBoxContainer" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel/MarginContainer" unique_id=1052149045]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel/MarginContainer/Q" unique_id=1852230596]
+layout_mode = 2
+text = "Q"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel/MarginContainer/Q" unique_id=540793548]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("6_k43ep")
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel/MarginContainer/Q/TextureRect" unique_id=2013639478]
+visible = false
+light_mask = 512
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pkg0t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eotul")
+value = 75.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealthSkill/Skill/QPanel/MarginContainer/Q/TextureRect/ProgressBar" unique_id=1483399330]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "[1]"
+horizontal_alignment = 1
+vertical_alignment = 1

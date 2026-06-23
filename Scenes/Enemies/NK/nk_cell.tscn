@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://cww88wltd11do"]
+
+[ext_resource type="Script" uid="uid://bmf7m1nm0lqpj" path="res://Scripts/Enemies/NK/nk_cell.gd" id="1_7xgdw"]
+[ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="2_ng5wj"]
+[ext_resource type="Texture2D" uid="uid://dau001mugh1fs" path="res://Assets/Sprites/Enemy/NK Cell/Animations/NKFire0000.png" id="3_kce8i"]
+[ext_resource type="Texture2D" uid="uid://b7uq2iv18e8qm" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0000.png" id="4_5p8ri"]
+[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="4_7ecrr"]
+[ext_resource type="Texture2D" uid="uid://qah2ekp85xcy" path="res://Assets/Sprites/Enemy/NK Cell/Animations/NKFire0001.png" id="4_momxu"]
+[ext_resource type="Texture2D" uid="uid://cdvrcbt6ky53t" path="res://Assets/Sprites/Enemy/NK Cell/Animations/NKFire0002.png" id="5_dccj7"]
+[ext_resource type="Texture2D" uid="uid://qe7786p2syy5" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0001.png" id="5_l5ihs"]
+[ext_resource type="Texture2D" uid="uid://bap1q6a7lohgy" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0002.png" id="6_kce8i"]
+[ext_resource type="Texture2D" uid="uid://c40k3inkhmky5" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0003.png" id="7_momxu"]
+[ext_resource type="Texture2D" uid="uid://b8m5n2br58qk7" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0004.png" id="8_dccj7"]
+[ext_resource type="Texture2D" uid="uid://65ibf1tmgoxh" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0005.png" id="9_v6den"]
+[ext_resource type="Texture2D" uid="uid://baesbddre63h2" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0006.png" id="10_dldoj"]
+[ext_resource type="Texture2D" uid="uid://c4kwp6tvvnj6f" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0007.png" id="11_fvo2p"]
+[ext_resource type="Texture2D" uid="uid://bbl253k6pabk" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0008.png" id="12_uvj66"]
+[ext_resource type="Texture2D" uid="uid://6lhk7k88su5g" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0009.png" id="13_fx7t4"]
+[ext_resource type="Texture2D" uid="uid://bxhs6lwefb8ul" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0010.png" id="14_fqkh5"]
+[ext_resource type="Texture2D" uid="uid://dygcelp6exm5p" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0011.png" id="15_2g877"]
+[ext_resource type="Texture2D" uid="uid://dllu7777gkwea" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0012.png" id="16_ya421"]
+[ext_resource type="Texture2D" uid="uid://dx7j4sl28e70o" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0013.png" id="17_6l515"]
+[ext_resource type="Texture2D" uid="uid://dkhts3l6ikckf" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0014.png" id="18_3kr64"]
+[ext_resource type="Texture2D" uid="uid://dwkr14q1604ur" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0015.png" id="19_bbl3a"]
+[ext_resource type="Texture2D" uid="uid://djt5pxnimau8e" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0016.png" id="20_3ppe1"]
+[ext_resource type="Texture2D" uid="uid://dxdwknghy0owe" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0017.png" id="21_nia6n"]
+[ext_resource type="Texture2D" uid="uid://dip4cemntai2r" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0018.png" id="22_84o7h"]
+[ext_resource type="Texture2D" uid="uid://dosmtwvttecmn" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0019.png" id="23_0wajl"]
+[ext_resource type="Texture2D" uid="uid://d1m0vlva4yf8r" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0020.png" id="24_18bp2"]
+[ext_resource type="Texture2D" uid="uid://bbj3db0lhueyk" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0021.png" id="25_kbxdf"]
+[ext_resource type="Texture2D" uid="uid://dk2lfd7mgemec" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0022.png" id="26_1hl6n"]
+[ext_resource type="Texture2D" uid="uid://b137n25brycjq" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0023.png" id="27_3unsd"]
+[ext_resource type="Texture2D" uid="uid://bp1o21ii8sqlg" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0024.png" id="28_7oxnl"]
+[ext_resource type="Texture2D" uid="uid://cka470mj6sdl0" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0025.png" id="29_bpqy0"]
+[ext_resource type="Texture2D" uid="uid://dlafg5g56mfq" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0026.png" id="30_rgkxr"]
+[ext_resource type="Texture2D" uid="uid://dus5oimrbpu1o" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0027.png" id="31_fsbyb"]
+[ext_resource type="Texture2D" uid="uid://k3vdlhsmdtph" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0028.png" id="32_yo2qv"]
+[ext_resource type="Texture2D" uid="uid://dwaqugfajnx7r" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0029.png" id="33_5sbsf"]
+[ext_resource type="Texture2D" uid="uid://co08osbrarcgf" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0030.png" id="34_vje4p"]
+[ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="37_kce8i"]
+[ext_resource type="AudioStream" uid="uid://dnsblk6t8ccnt" path="res://Assets/Sounds/EnemySFX/NK/NKFire1.wav" id="38_momxu"]
+[ext_resource type="AudioStream" uid="uid://dm8syrjy14ux7" path="res://Assets/Sounds/EnemySFX/NK/NKFire2.wav" id="39_dccj7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ecrr"]
+radius = 5.421076
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hoygw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kce8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_momxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dccj7")
+}],
+"loop": 1,
+"name": &"Firing",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5p8ri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_l5ihs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kce8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_momxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dccj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v6den")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dldoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_fvo2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_uvj66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fx7t4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_fqkh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2g877")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ya421")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6l515")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_3kr64")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_bbl3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_3ppe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_nia6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_84o7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0wajl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_18bp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_kbxdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_1hl6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_3unsd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_7oxnl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_bpqy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_rgkxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_fsbyb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_yo2qv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_5sbsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_vje4p")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 15.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_kce8i"]
+offsets = PackedFloat32Array(0, 0.75721157)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_momxu"]
+gradient = SubResource("Gradient_kce8i")
+width = 1028
+height = 1028
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="NKCell" type="CharacterBody2D" unique_id=1114206456 groups=["Enemy", "Poisonable", "Stunnable"]]
+collision_mask = 0
+script = ExtResource("1_7xgdw")
+attack_cooldown = 0.4
+M1_cooldown = 3.0
+m2_cooldown = 0.0
+recoil_decay = 0.75
+max_health = 125
+health = 125
+speed = 375
+stamina = 6
+stamina_max = 9
+stamina_regen_amount = 3
+stamina_regen_time = 3
+DEBUG = false
+
+[node name="Hitboxes" type="Node2D" parent="." unique_id=278723379]
+
+[node name="ShootingPoint" type="Marker2D" parent="Hitboxes" unique_id=1079836467]
+
+[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=44744672 groups=["Enemy", "Poisonable", "Stunnable"]]
+collision_mask = 192
+script = ExtResource("2_ng5wj")
+contact_damage = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=598472931]
+scale = Vector2(-9.407726, -9.334263)
+shape = SubResource("CircleShape2D_7ecrr")
+
+[node name="Logic" type="Node2D" parent="." unique_id=1744120665]
+
+[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=1358929639]
+
+[node name="Poision" type="Timer" parent="Logic" unique_id=693063422]
+wait_time = 8.0
+one_shot = true
+
+[node name="PoisionTick" type="Timer" parent="Logic" unique_id=844170264]
+wait_time = 0.25
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Logic" unique_id=846535981]
+avoidance_enabled = true
+avoidance_layers = 0
+avoidance_mask = 128
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1096676520]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=734297538]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_hoygw")
+animation = &"Idle"
+speed_scale = 0.5
+
+[node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("37_kce8i")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -160.0
+offset_top = -136.0
+offset_right = -160.0
+offset_bottom = -136.0
+grow_vertical = 1
+
+[node name="Lighting" type="Node2D" parent="Visuals" unique_id=1333049952]
+
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=1424062471]
+color = Color(0.53333336, 0.03137255, 0.03137255, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_momxu")
+
+[node name="Audio" type="Node2D" parent="." unique_id=1248073033]
+
+[node name="NkFire1" type="AudioStreamPlayer2D" parent="Audio" unique_id=171967557]
+stream = ExtResource("38_momxu")
+volume_db = -12.0
+attenuation = 0.5
+
+[node name="NkFire2" type="AudioStreamPlayer2D" parent="Audio" unique_id=1256758640]
+stream = ExtResource("39_dccj7")
+volume_db = -10.0
+attenuation = 0.5
+
+[node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=76541819]
+stream = ExtResource("4_7ecrr")
+attenuation = 0.008088019
+
+[connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
+[connection signal="timeout" from="Logic/Poision" to="." method="_on_poision_timeout"]
+[connection signal="timeout" from="Logic/PoisionTick" to="." method="_on_poision_tick_timeout"]
+[connection signal="velocity_computed" from="Logic/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

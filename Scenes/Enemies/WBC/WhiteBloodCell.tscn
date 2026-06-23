@@ -1,0 +1,263 @@
+[gd_scene format=3 uid="uid://dsy5cqt6lt6tw"]
+
+[ext_resource type="Script" uid="uid://dhus3tihmgvke" path="res://Scripts/Enemies/WBC/WhiteBloodCell.gd" id="1_j8s4y"]
+[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_lx85r"]
+[ext_resource type="Texture2D" uid="uid://cd8wc6ivtkwir" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/WBC_Cooldown0000.png" id="4_5pf1l"]
+[ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
+[ext_resource type="Texture2D" uid="uid://cctspg83xs77f" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0000.png" id="5_trqse"]
+[ext_resource type="Script" uid="uid://d3hi02ln3bpp7" path="res://Scripts/Enemies/WBC/DashHitbox.gd" id="5_wms1w"]
+[ext_resource type="Texture2D" uid="uid://d4bxfocqkrs74" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0001.png" id="6_155e2"]
+[ext_resource type="Texture2D" uid="uid://c8a4xx6snvymi" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/WBC_Charge0000.png" id="7_8oo1g"]
+[ext_resource type="Texture2D" uid="uid://dg2o4f7ssx1bi" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0000.png" id="8_jmffm"]
+[ext_resource type="Texture2D" uid="uid://pytqviwa11vt" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0001.png" id="9_nw8bq"]
+[ext_resource type="Texture2D" uid="uid://5tb6u620ji4r" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0002.png" id="10_ayots"]
+[ext_resource type="Texture2D" uid="uid://c6g6fqaj8qjk8" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0003.png" id="11_d5gl2"]
+[ext_resource type="Texture2D" uid="uid://dskgpalu16uxt" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0004.png" id="12_f0p1s"]
+[ext_resource type="Texture2D" uid="uid://bm7vwnqtpwvst" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0005.png" id="13_dh2xd"]
+[ext_resource type="Texture2D" uid="uid://btbew0av2bijk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0006.png" id="14_f16aw"]
+[ext_resource type="Texture2D" uid="uid://blyf2ufg3ivwk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0007.png" id="15_8e2cn"]
+[ext_resource type="Texture2D" uid="uid://bes7he2r2ap6v" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0008.png" id="16_63e5w"]
+[ext_resource type="Texture2D" uid="uid://bq8mrdg7woblf" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0009.png" id="17_intka"]
+[ext_resource type="Texture2D" uid="uid://b54kpywcgqkgx" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0010.png" id="18_iwl4q"]
+[ext_resource type="Texture2D" uid="uid://dsojo6qoppfce" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0011.png" id="19_je7l8"]
+[ext_resource type="Texture2D" uid="uid://b1ptnlf8ufy85" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0012.png" id="20_kktur"]
+[ext_resource type="Texture2D" uid="uid://c85343um02yfc" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0013.png" id="21_r3hif"]
+[ext_resource type="Texture2D" uid="uid://vvh764lmovjx" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0014.png" id="22_xlm8c"]
+[ext_resource type="Texture2D" uid="uid://cos6gyy78n0m" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0015.png" id="23_xb77r"]
+[ext_resource type="Texture2D" uid="uid://c25ym71wsj1v4" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0016.png" id="24_ipntf"]
+[ext_resource type="Texture2D" uid="uid://bnpsjctvxi60i" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0017.png" id="25_gnq2o"]
+[ext_resource type="Texture2D" uid="uid://bola176k2ikuy" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0018.png" id="26_bcwdl"]
+[ext_resource type="Texture2D" uid="uid://baqkaqbdvoc8s" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0019.png" id="27_aft5l"]
+[ext_resource type="Texture2D" uid="uid://c0dsxk41yrnf4" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0020.png" id="28_6jqqs"]
+[ext_resource type="Texture2D" uid="uid://q5rhv2l66xnw" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0021.png" id="29_23d5j"]
+[ext_resource type="Texture2D" uid="uid://5mfxt0p3vv4c" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0022.png" id="30_rsnli"]
+[ext_resource type="Texture2D" uid="uid://clbrx7i6mhqy0" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0023.png" id="31_elir5"]
+[ext_resource type="Texture2D" uid="uid://mhnffgcrvseo" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0024.png" id="32_lyycs"]
+[ext_resource type="Texture2D" uid="uid://sysrtugfnxsk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0025.png" id="33_fwqy7"]
+[ext_resource type="Texture2D" uid="uid://1a3mi03otl4p" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0026.png" id="34_vr3it"]
+[ext_resource type="Texture2D" uid="uid://cqtwbu2g2uxll" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0027.png" id="35_yq8yw"]
+[ext_resource type="Texture2D" uid="uid://db15syl5pupan" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0028.png" id="36_dpjjo"]
+[ext_resource type="Texture2D" uid="uid://daeitf628imuc" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0029.png" id="37_x0j6v"]
+[ext_resource type="Texture2D" uid="uid://pem6856gw51c" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0030.png" id="38_ixqb6"]
+[ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="39_5pf1l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0k1b"]
+radius = 5.421076
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_as13h"]
+radius = 57.035076
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7hyed"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5pf1l")
+}],
+"loop": 1,
+"name": &"Cooldown",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_trqse")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_155e2")
+}],
+"loop": 1,
+"name": &"Dash",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_8oo1g")
+}],
+"loop": 1,
+"name": &"DashCharge",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_jmffm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nw8bq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ayots")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_d5gl2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_f0p1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dh2xd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_f16aw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_8e2cn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_63e5w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_intka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_iwl4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_je7l8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_kktur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r3hif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_xlm8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_xb77r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ipntf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_gnq2o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bcwdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_aft5l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_6jqqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_23d5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_rsnli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_elir5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_lyycs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_fwqy7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_vr3it")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_yq8yw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_dpjjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_x0j6v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_ixqb6")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 15.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_5pf1l"]
+offsets = PackedFloat32Array(0, 0.71875)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_trqse"]
+gradient = SubResource("Gradient_5pf1l")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="WhiteBloodCell" type="CharacterBody2D" unique_id=440618188 groups=["Enemy", "Poisonable", "Stunnable"]]
+collision_mask = 0
+script = ExtResource("1_j8s4y")
+max_health = 125
+health = 125
+speed = 500
+stamina = 4
+stamina_max = 5
+stamina_regen_time = 3
+DEBUG = false
+
+[node name="Hitboxes" type="Node2D" parent="." unique_id=11108508]
+
+[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=316486858 groups=["Enemy"]]
+visible = false
+collision_mask = 128
+script = ExtResource("4_wrhn8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=1520582524]
+scale = Vector2(-9.407726, -9.334263)
+shape = SubResource("CircleShape2D_d0k1b")
+
+[node name="DashHitbox" type="Area2D" parent="Hitboxes" unique_id=1255662379]
+visible = false
+script = ExtResource("5_wms1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/DashHitbox" unique_id=2129704418]
+shape = SubResource("CircleShape2D_as13h")
+
+[node name="Logic" type="Node2D" parent="." unique_id=1923160558]
+
+[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=357024366]
+
+[node name="Poision" type="Timer" parent="Logic" unique_id=124065681]
+wait_time = 8.0
+one_shot = true
+
+[node name="PoisionTick" type="Timer" parent="Logic" unique_id=294961164]
+wait_time = 0.25
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Logic" unique_id=244149769]
+avoidance_enabled = true
+
+[node name="Visuals" type="Node2D" parent="." unique_id=415713344]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=1179813287]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7hyed")
+animation = &"Dash"
+frame_progress = 0.48022535
+speed_scale = 0.5
+
+[node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("39_5pf1l")]
+offset_left = -168.0
+offset_top = -144.0
+offset_right = -168.0
+offset_bottom = -144.0
+
+[node name="Lighting" type="Node2D" parent="Visuals" unique_id=1819602699]
+
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=479623133]
+color = Color(0.53333336, 0.03137255, 0.03137255, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_trqse")
+
+[node name="Audio" type="Node2D" parent="." unique_id=574078852]
+
+[node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1373009956]
+stream = ExtResource("3_lx85r")
+attenuation = 0.02368307
+
+[connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
+[connection signal="timeout" from="Logic/Poision" to="." method="_on_poision_timeout"]
+[connection signal="timeout" from="Logic/PoisionTick" to="." method="_on_poision_tick_timeout"]
+[connection signal="velocity_computed" from="Logic/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

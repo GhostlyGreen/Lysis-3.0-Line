@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://dsy5cqt6lt6tw"]
+
+[ext_resource type="Script" uid="uid://dhus3tihmgvke" path="res://Scripts/Enemies/WBC/WhiteBloodCell.gd" id="1_j8s4y"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="2_kog7k"]
+[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_lx85r"]
+[ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
+[ext_resource type="PackedScene" uid="uid://dmas4xxa86utg" path="res://Scenes/UI/Enemy/Healthbar.tscn" id="5_4s4il"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnru6"]
+
+[node name="WhiteBloodCell" type="CharacterBody2D" groups=["Enemy"]]
+collision_mask = 0
+script = ExtResource("1_j8s4y")
+speed = 400
+stamina = 4
+stamina_max = 5
+stamina_regen_time = 3
+DEBUG = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-7.6293945e-06, -7.6293945e-06)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_kog7k")
+
+[node name="Hitsound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_lx85r")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Enemy"]]
+collision_mask = 128
+script = ExtResource("4_wrhn8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+scale = Vector2(-9.407726, -9.334263)
+shape = SubResource("RectangleShape2D_dnru6")
+
+[node name="StaminaRegen" type="Timer" parent="."]
+
+[node name="Poision" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[node name="PoisionTick" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="Healthbar" parent="." instance=ExtResource("5_4s4il")]
+offset_left = -120.0
+offset_top = -129.0
+offset_right = 120.0
+offset_bottom = -112.0
+metadata/_edit_use_anchors_ = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[connection signal="timeout" from="StaminaRegen" to="." method="_on_stamina_regen_timeout"]
+[connection signal="timeout" from="Poision" to="." method="_on_poision_timeout"]
+[connection signal="timeout" from="PoisionTick" to="." method="_on_poision_tick_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

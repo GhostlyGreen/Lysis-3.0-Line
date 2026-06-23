@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://cqyv2c6dqf7m8"]
+
+[ext_resource type="Script" uid="uid://brudmbdoeh3ve" path="res://Scripts/Projectiles/Player/M2/M2projectile.gd" id="1_gidqq"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="1_h5han"]
+[ext_resource type="Script" uid="uid://3e1qv4odde8o" path="res://Scripts/Projectiles/Player/M2/M2hitbox.gd" id="2_gidqq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwjfe"]
+radius = 7.0
+height = 54.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xjhbe"]
+radius = 7.0
+height = 54.0
+
+[node name="M2Projectile" type="Area2D"]
+script = ExtResource("1_gidqq")
+speed = 4000
+max_range = 4000
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.12033603, 0.39653066)
+texture = ExtResource("1_h5han")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_gidqq")
+damage = 30
+
+[node name="Colision" type="CollisionShape2D" parent="Hitbox"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_nwjfe")
+
+[node name="Impact_Detector" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="Colision" type="CollisionShape2D" parent="Impact_Detector"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_xjhbe")

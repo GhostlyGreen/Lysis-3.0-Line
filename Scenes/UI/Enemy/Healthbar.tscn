@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dmas4xxa86utg"]
+
+[ext_resource type="Script" uid="uid://0833sk0kqvfm" path="res://healthbar.gd" id="1_1q7yv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ukwx5"]
+light_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g6hlh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajhpr"]
+bg_color = Color(0.8392766, 0.27958843, 0.28147125, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_koqfw"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gyva"]
+bg_color = Color(0.12591082, 0.12591085, 0.12591076, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 0.27450982)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prl5d"]
+bg_color = Color(0.92653525, 0.45094872, 0.38126633, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yxwhr"]
+light_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ukwx5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koqfw"]
+bg_color = Color(0.5647059, 0.2627451, 0.41568628, 1)
+
+[node name="Healthbar" type="ProgressBar" unique_id=1698622889]
+light_mask = 512
+visibility_layer = 512
+z_index = 1
+material = SubResource("CanvasItemMaterial_ukwx5")
+offset_right = 240.0
+offset_bottom = 8.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_g6hlh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ajhpr")
+value = 60.0
+show_percentage = false
+script = ExtResource("1_1q7yv")
+
+[node name="Damagebar" type="ProgressBar" parent="." unique_id=715906863]
+light_mask = 512
+visibility_layer = 512
+z_index = -1
+material = SubResource("CanvasItemMaterial_koqfw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_5gyva")
+theme_override_styles/fill = SubResource("StyleBoxFlat_prl5d")
+value = 80.0
+show_percentage = false
+
+[node name="Restrictivebar" type="ProgressBar" parent="." unique_id=1507035648]
+light_mask = 512
+visibility_layer = 512
+material = SubResource("CanvasItemMaterial_yxwhr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_ukwx5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_koqfw")
+value = 20.0
+fill_mode = 1
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="." unique_id=1746287317]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

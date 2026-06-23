@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://bs8snprorc5t1"]
+
+[ext_resource type="Script" uid="uid://csu01lk4pw5lq" path="res://Scripts/Player/Player.gd" id="1_88kja"]
+[ext_resource type="Texture2D" uid="uid://c8iox22xhi3lo" path="res://Assets/Sprites/Player/spritesheet(2).png" id="2_megsn"]
+[ext_resource type="Script" uid="uid://gnhn7aly7ak2" path="res://Scripts/Player/shooting_point.gd" id="3_it8n0"]
+[ext_resource type="Script" uid="uid://dtqxg0kqxjg6" path="res://Scripts/Player/hitbox.gd" id="3_megsn"]
+[ext_resource type="AudioStream" uid="uid://c3gven1cvibdh" path="res://Assets/Sounds/Player SFX/M1.wav" id="4_52ee3"]
+[ext_resource type="AudioStream" uid="uid://bwy73a17elldx" path="res://Assets/Sounds/Player SFX/M2.wav" id="5_bhhdu"]
+[ext_resource type="AudioStream" uid="uid://c41o8vpnsddfx" path="res://Assets/Sounds/Player SFX/Rrelease.wav" id="6_megsn"]
+[ext_resource type="AudioStream" uid="uid://smudycsnto8g" path="res://Assets/Sounds/Player SFX/Dash.mp3" id="7_yoq75"]
+[ext_resource type="PackedScene" uid="uid://csvawhlm6vtjl" path="res://Scenes/UI/Player/player_healthbar.tscn" id="8_bhhdu"]
+[ext_resource type="Texture2D" uid="uid://dgu7fbabwfp8w" path="res://Assets/VFX/brackeys_vfx_bundle/particles/alpha/star_01_a.png" id="10_yoq75"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8n0"]
+radius = 11.0
+height = 72.611206
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoq75"]
+atlas = ExtResource("2_megsn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksbbd"]
+atlas = ExtResource("2_megsn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glx4g"]
+atlas = ExtResource("2_megsn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miouo"]
+atlas = ExtResource("2_megsn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o3h8g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoq75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksbbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glx4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miouo")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_ksbbd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4853801, 0.6420582), 0.0, 0.0, 0, 0, Vector2(0.8245614, 0.033557057), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_glx4g"]
+curve = SubResource("Curve_ksbbd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_miouo"]
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.14999999
+scale_max = 0.22999999
+scale_curve = SubResource("CurveTexture_glx4g")
+color = Color(0.06302375, 0.815364, 0.81539387, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=1487040867 groups=["Ally"]]
+position = Vector2(0, 10)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_88kja")
+
+[node name="Hitboxes" type="Node2D" parent="." unique_id=2022673555]
+position = Vector2(0, -40)
+
+[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=1755012345]
+position = Vector2(0, 40)
+scale = Vector2(1, 0.99158233)
+collision_layer = 128
+script = ExtResource("3_megsn")
+
+[node name="Colision" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=1009176429]
+visible = false
+shape = SubResource("CapsuleShape2D_it8n0")
+
+[node name="ShootingPoint" type="Marker2D" parent="Hitboxes" unique_id=1503378912]
+position = Vector2(0, 40)
+script = ExtResource("3_it8n0")
+
+[node name="Logic" type="Node2D" parent="." unique_id=1127011452]
+position = Vector2(0, -20)
+
+[node name="DecayTick" type="Timer" parent="Logic" unique_id=655035442]
+wait_time = 0.125
+
+[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=2005075419]
+wait_time = 2.0
+one_shot = true
+
+[node name="M2Cooldown" type="Timer" parent="Logic" unique_id=1872725258]
+wait_time = 2.0
+one_shot = true
+
+[node name="RCooldown" type="Timer" parent="Logic" unique_id=1427290730]
+wait_time = 5.0
+one_shot = true
+
+[node name="MitosisCooldown" type="Timer" parent="Logic" unique_id=1221580679]
+wait_time = 25.0
+one_shot = true
+
+[node name="MioticDebuff" type="Timer" parent="Logic" unique_id=1246458219]
+wait_time = 15.0
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1324288112]
+avoidance_enabled = true
+
+[node name="Visuals" type="Node2D" parent="." unique_id=936419506]
+position = Vector2(0, -10)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1855767286]
+texture_filter = 1
+position = Vector2(0, 10)
+scale = Vector2(3.0654278, 3)
+sprite_frames = SubResource("SpriteFrames_o3h8g")
+animation = &"Idle"
+frame_progress = 0.3688899
+
+[node name="PlayerHealthbar" parent="Visuals" unique_id=585970584 instance=ExtResource("8_bhhdu")]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 180.0
+offset_bottom = -48.0
+scale = Vector2(0.5, 1)
+
+[node name="DashStartVFX" type="GPUParticles2D" parent="Visuals" unique_id=652531400]
+position = Vector2(0, 10)
+emitting = false
+amount = 5
+texture = ExtResource("10_yoq75")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_miouo")
+
+[node name="Camera2D" type="Camera2D" parent="Visuals" unique_id=454536947]
+position = Vector2(0, 10)
+scale = Vector2(1, 0.99158233)
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[node name="Audio" type="Node2D" parent="." unique_id=1234986198]
+position = Vector2(0, -30)
+
+[node name="M1" type="AudioStreamPlayer" parent="Audio" unique_id=564025333]
+stream = ExtResource("4_52ee3")
+volume_db = -12.0
+
+[node name="M2" type="AudioStreamPlayer" parent="Audio" unique_id=1720445786]
+stream = ExtResource("5_bhhdu")
+volume_db = -12.0
+
+[node name="Rrelease" type="AudioStreamPlayer" parent="Audio" unique_id=892896014]
+stream = ExtResource("6_megsn")
+
+[node name="Dash" type="AudioStreamPlayer" parent="Audio" unique_id=1021848235]
+stream = ExtResource("7_yoq75")
+volume_db = -8.0
+
+[connection signal="cleaved" from="." to="Visuals/PlayerHealthbar" method="_on_player_cleaved"]
+[connection signal="timeout" from="Logic/DecayTick" to="." method="_on_decay_tick_timeout"]
+[connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
+[connection signal="timeout" from="Logic/M2Cooldown" to="." method="_on_m_2_cooldown_timeout"]
+[connection signal="timeout" from="Logic/RCooldown" to="." method="_on_r_cooldown_timeout"]
+[connection signal="timeout" from="Logic/MitosisCooldown" to="." method="_on_mitosis_cooldown_timeout"]
+[connection signal="timeout" from="Logic/MioticDebuff" to="." method="_on_miotic_debuff_timeout"]
+[connection signal="timeout" from="Logic/MioticDebuff" to="Visuals/PlayerHealthbar" method="_on_miotic_debuff_timeout"]

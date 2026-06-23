@@ -1,0 +1,18 @@
+# --- Defines projectile speed, range, and measures travel distance
+class_name Projectile
+extends Area2D
+
+@export var player = false
+
+@export var speed = 2000
+@export var max_range = 1250
+var travelled_distance = 0
+
+func _ready() -> void:
+	if player == true:
+		add_to_group("Marking")
+		collision_layer = 7
+
+func _on_hitbox_remove_mother_projectile() -> void:
+	queue_free()
+	# When something triggers the remover mother projectile signal (I.E Pierce cap, delete projectile)

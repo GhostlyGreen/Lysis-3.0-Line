@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cf60h8rqyfdka"]
+
+[ext_resource type="Script" uid="uid://4o2keiuo6jcv" path="res://Scripts/Projectiles/Player/R/r_projectile.gd" id="1_wsxsi"]
+[ext_resource type="Texture2D" uid="uid://cudxsy6dmtm23" path="res://Assets/Sprites/R.png" id="2_204ey"]
+[ext_resource type="Script" uid="uid://cbgkca5jaebas" path="res://Scripts/Projectiles/Player/R/Rhitbox.gd" id="3_ye7aq"]
+[ext_resource type="Script" uid="uid://xrl00w6eqfgd" path="res://Scripts/impact_detector.gd" id="4_y7thy"]
+[ext_resource type="AudioStream" uid="uid://kaxvykh2hacd" path="res://Assets/Sounds/Player SFX/Rexplode.mp3" id="5_85ob8"]
+[ext_resource type="Texture2D" uid="uid://cgif5tkjd0ite" path="res://Assets/Sprites/VFX/PoisonBubble.png" id="6_204ey"]
+[ext_resource type="Texture2D" uid="uid://cenqjeak6n155" path="res://Assets/VFX/Original/BubbleVFX.png" id="7_tcx4a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ye7aq"]
+radius = 173.04623
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7thy"]
+radius = 37.12142
+
+[sub_resource type="Curve" id="Curve_tcx4a"]
+_data = [Vector2(0, 1), 0.0, -2.3926175, 0, 0, Vector2(1, 0), 0.21940196, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_iaaju"]
+curve = SubResource("Curve_tcx4a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wp38b"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 2000.0
+gravity = Vector3(0, 0, 0)
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_iaaju")
+
+[sub_resource type="Curve" id="Curve_iaaju"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wp38b"]
+curve = SubResource("Curve_iaaju")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2gxef"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 2000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_curve = SubResource("CurveTexture_wp38b")
+
+[sub_resource type="Gradient" id="Gradient_tcx4a"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iaaju"]
+gradient = SubResource("Gradient_tcx4a")
+width = 325
+height = 325
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="rProjectile" type="Area2D" unique_id=1135260714]
+script = ExtResource("1_wsxsi")
+metadata/_custom_type_script = "uid://bc0he8rps446c"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2079716659]
+scale = Vector2(4, 4)
+texture = ExtResource("2_204ey")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=393841427 groups=["Poisoning"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_ye7aq")
+damage = 20
+pierce_cap = 999
+
+[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=1664675951]
+shape = SubResource("CircleShape2D_ye7aq")
+disabled = true
+
+[node name="Impact_Detector" type="Area2D" parent="." unique_id=286930256 groups=["Poisoning"]]
+collision_layer = 0
+script = ExtResource("4_y7thy")
+damage = 5
+
+[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=1033885468]
+visible = false
+shape = SubResource("CircleShape2D_y7thy")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=563027703]
+stream = ExtResource("5_85ob8")
+
+[node name="ExplosionVFX1" type="GPUParticles2D" parent="." unique_id=637965978]
+self_modulate = Color(2.1710093, 2.1710093, 2.1710093, 1)
+emitting = false
+amount = 40
+texture = ExtResource("6_204ey")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_wp38b")
+
+[node name="ExplosionVFX2" type="GPUParticles2D" parent="." unique_id=1950195667]
+emitting = false
+amount = 10
+texture = ExtResource("7_tcx4a")
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2gxef")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=58099671]
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+color = Color(0.4509804, 0.7647059, 0.38431373, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_iaaju")
