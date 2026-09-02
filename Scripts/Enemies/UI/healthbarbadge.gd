@@ -5,6 +5,10 @@ extends Healthbar
 var damage: float
 
 func _set_health(new_health):
+	if not is_node_ready():
+		call_deferred("_set_health", new_health)
+		return
+	
 	var prev_health = health
 	health = clamp(new_health, 0, max_value)
 	value = health

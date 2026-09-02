@@ -5,10 +5,16 @@ extends Node2D
 @onready var sweep_indicator = $RmcSweepIndicator
 @onready var sustain_indicator = $RmcSustainIndicator
 
+@onready var hitsound = $Hitsound
+
 @onready var Dash = $RmcDash
 @onready var Burst = $BurstLaser
 @onready var Sweep = $SweepLaser
 @onready var Sustain = $SustainLaser
+
+func play_sound(sound):
+	sound.pitch_scale = get_modifier()
+	sound.play()
 
 func play_dash_indicator():
 	dash_indicator.play()

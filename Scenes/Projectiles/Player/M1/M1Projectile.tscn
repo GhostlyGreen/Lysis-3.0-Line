@@ -55,7 +55,7 @@ texture = ExtResource("2_htr3b")
 visible = false
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
-collision_layer = 64
+collision_layer = 66
 script = ExtResource("3_htr3b")
 damage = 10
 
@@ -68,7 +68,7 @@ shape = SubResource("CapsuleShape2D_md71n")
 visible = false
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
-collision_layer = 2
+collision_layer = 66
 
 [node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=852969281]
 rotation = 0.7853982

@@ -84,12 +84,10 @@ func attack_select():
 				attacking = true
 				
 				var available_lasers = get_available_lasers()
-				print(available_lasers)
 				if available_lasers.is_empty():
 					can_attack = true
 					return
 				var choice = available_lasers[randi() % available_lasers.size()] # Weight this later
-				print(choice)
 				if choice.is_ready == true:
 					choice.start_laser()
 					Rstamina -= RSTAMINACOST

@@ -56,7 +56,7 @@ height = 325
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="rProjectile" type="Area2D" unique_id=1135260714]
+[node name="rProjectile" type="Area2D" unique_id=1135260714 groups=["Poisoning"]]
 script = ExtResource("1_wsxsi")
 metadata/_custom_type_script = "uid://bc0he8rps446c"
 

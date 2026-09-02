@@ -1,9 +1,15 @@
 extends Node2D
 @onready var music = $AudioStreamPlayer
 func spawn_3():
-	var new_mob = preload("res://Scenes/Enemies/RogueMast/RogueMast.tscn").instantiate()
+	var new_mob = preload("res://Scenes/Enemies/WBC/WhiteBloodCell.tscn").instantiate()
+	var new_mob2 = preload("res://Scenes/Enemies/NK/nk_cell.tscn").instantiate()
+	var new_mob3 = preload("res://Scenes/Enemies/Mast/mast_cell.tscn").instantiate()
 	add_child(new_mob)
+	add_child(new_mob2)
+	add_child(new_mob3)
 	new_mob.global_position = Vector2.ZERO
+	new_mob2.global_position = Vector2.ZERO
+	new_mob3.global_position = Vector2.ZERO
 
 func _ready() -> void:
 	music.play()

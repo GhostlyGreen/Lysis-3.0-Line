@@ -1,56 +1,121 @@
 [gd_scene format=3 uid="uid://ou70mot2ddqc"]
 
 [ext_resource type="Script" uid="uid://cs2nurpsjpdh" path="res://Scripts/Enemies/BaseEnemy/Enemy.gd" id="1_q5777"]
+[ext_resource type="Script" uid="uid://bas1huv16odhv" path="res://Scripts/Enemies/BaseEnemy/controllers.gd" id="2_dxg5h"]
 [ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="2_f2o8y"]
 [ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_g87xl"]
+[ext_resource type="Script" uid="uid://vg00xgr5sag" path="res://Scripts/Enemies/BaseEnemy/movement_rotation.gd" id="3_itvn2"]
+[ext_resource type="Script" uid="uid://bs85sem3h828j" path="res://Scenes/Enemies/Base Enemy/stats.gd" id="4_f2o8y"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_q5777"]
-[ext_resource type="PackedScene" uid="uid://dmas4xxa86utg" path="res://Scenes/UI/Enemy/Healthbar.tscn" id="5_1bkkh"]
+[ext_resource type="Script" uid="uid://cfp0hrdnne8k6" path="res://Scripts/Enemies/BaseEnemy/status_effects.gd" id="5_g87xl"]
+[ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="5_q5777"]
+[ext_resource type="Script" uid="uid://cjmh2uk7owc80" path="res://Scenes/Enemies/Base Enemy/audio.gd" id="8_1bkkh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxoup"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f2o8y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dnru6"]
 
 [node name="Dummy" type="CharacterBody2D" unique_id=1708503612]
 script = ExtResource("1_q5777")
-speed = 300
-stamina = 4
-stamina_max = 5
-stamina_regen_time = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1168317502]
-position = Vector2(-7.6293945e-06, -7.6293945e-06)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("2_f2o8y")
+[node name="Controllers" type="Node2D" parent="." unique_id=2088877108]
+unique_name_in_owner = true
+script = ExtResource("2_dxg5h")
 
-[node name="Hitsound" type="AudioStreamPlayer" parent="." unique_id=18486403]
-stream = ExtResource("3_g87xl")
+[node name="Attack_Behavior" type="Node2D" parent="Controllers" unique_id=1502253945]
+unique_name_in_owner = true
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1806044199]
+[node name="Movement_Rotation" type="Node2D" parent="Controllers" unique_id=2006859063]
+unique_name_in_owner = true
+script = ExtResource("3_itvn2")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Controllers/Movement_Rotation" unique_id=1396052270]
+avoidance_enabled = true
+
+[node name="Animation" type="Node2D" parent="Controllers" unique_id=2003429016]
+unique_name_in_owner = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Controllers/Animation" unique_id=1218555667]
+sprite_frames = SubResource("SpriteFrames_dxoup")
+
+[node name="TargetTimer" type="Timer" parent="Controllers" unique_id=922347337]
+wait_time = 0.35
+
+[node name="Combat" type="Node" parent="." unique_id=1746324776]
+unique_name_in_owner = true
+
+[node name="Hitbox" type="Area2D" parent="Combat" unique_id=1806044199]
+collision_mask = 194
 script = ExtResource("4_q5777")
 damage = 25
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1425990193]
+[node name="Hitboxshape" type="CollisionShape2D" parent="Combat/Hitbox" unique_id=1425990193]
 scale = Vector2(-9.407726, -9.334263)
 shape = SubResource("RectangleShape2D_dnru6")
 
-[node name="StaminaRegen" type="Timer" parent="." unique_id=1072969842]
+[node name="ShootingPoint" type="Marker2D" parent="Combat" unique_id=426618671]
+unique_name_in_owner = true
 
-[node name="Poision" type="Timer" parent="." unique_id=1375545307]
+[node name="Attacks" type="Node" parent="Combat" unique_id=1586798283]
+
+[node name="Stats" type="Node" parent="." unique_id=529253900]
+unique_name_in_owner = true
+script = ExtResource("4_f2o8y")
+max_health = 10000
+health = 10000
+
+[node name="MstaminaRegen" type="Timer" parent="Stats" unique_id=1118127889]
+one_shot = true
+
+[node name="RstaminaRegen" type="Timer" parent="Stats" unique_id=571944554]
+one_shot = true
+
+[node name="StatusEffects" type="Node" parent="." unique_id=138093567]
+script = ExtResource("5_g87xl")
+
+[node name="PoisonTick" type="Timer" parent="StatusEffects" unique_id=32024217]
+wait_time = 0.25
+
+[node name="Poison" type="Timer" parent="StatusEffects" unique_id=1375545307]
 wait_time = 8.0
 one_shot = true
 
-[node name="PoisionTick" type="Timer" parent="." unique_id=32024217]
-wait_time = 0.25
+[node name="Visuals" type="Node" parent="." unique_id=2020418686]
+unique_name_in_owner = true
 
-[node name="Healthbar" parent="." unique_id=24051114 instance=ExtResource("5_1bkkh")]
-offset_left = -120.0
-offset_top = -129.0
-offset_right = 120.0
-offset_bottom = -112.0
-metadata/_edit_use_anchors_ = true
+[node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("5_q5777")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -160.0
+offset_top = -132.0
+offset_right = -160.0
+offset_bottom = -132.0
+grow_horizontal = 1
+grow_vertical = 1
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1396052270]
-avoidance_enabled = true
+[node name="Audio" type="Node" parent="." unique_id=926012715]
+unique_name_in_owner = true
+script = ExtResource("8_1bkkh")
 
-[connection signal="timeout" from="StaminaRegen" to="." method="_on_stamina_regen_timeout"]
-[connection signal="timeout" from="Poision" to="." method="_on_poision_timeout"]
-[connection signal="timeout" from="PoisionTick" to="." method="_on_poision_tick_timeout"]
-[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[node name="Hitsound" type="AudioStreamPlayer" parent="Audio" unique_id=18486403]
+stream = ExtResource("3_g87xl")
+volume_db = -16.0
+
+[connection signal="velocity_computed" from="Controllers/Movement_Rotation/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Controllers/TargetTimer" to="Controllers" method="_on_target_timer_timeout"]
+[connection signal="timeout" from="Stats/MstaminaRegen" to="Stats" method="_on_mstamina_regen_timeout"]
+[connection signal="timeout" from="Stats/RstaminaRegen" to="Stats" method="_on_rstamina_regen_timeout"]
+[connection signal="timeout" from="StatusEffects/PoisonTick" to="." method="_on_poision_tick_timeout"]
+[connection signal="timeout" from="StatusEffects/PoisonTick" to="StatusEffects" method="_on_poision_tick_timeout"]
+[connection signal="timeout" from="StatusEffects/Poison" to="." method="_on_poision_timeout"]
+[connection signal="timeout" from="StatusEffects/Poison" to="StatusEffects" method="_on_poision_timeout"]

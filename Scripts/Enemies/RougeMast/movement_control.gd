@@ -62,4 +62,3 @@ func rotation_calculator(delta) -> float:
 		has_rotation_output = true
 	
 	return rotation
-#NOTE This may not work properly

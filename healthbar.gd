@@ -5,10 +5,13 @@ class_name  Healthbar
 @onready var timer = $Timer
 
 var health := 0.0 : set = _set_health
-	
 
 
 func _set_health(new_health):
+	if not is_node_ready():
+		call_deferred("_set_health", new_health)
+		return
+	
 	var prev_health = health
 	health = clamp(new_health, 0, max_value)
 	value = health
@@ -21,6 +24,9 @@ func _set_health(new_health):
 		damagebar.value = health
 
 func init_health(_health):
+	if not is_node_ready():
+		call_deferred("init_health", _health)
+		return
 	max_value = _health
 	health = _health
 	value = health

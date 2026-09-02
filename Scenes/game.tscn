@@ -3,10 +3,6 @@
 [ext_resource type="Script" uid="uid://bgm01lvao88k" path="res://Scripts/Game/game.gd" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs8snprorc5t1" path="res://Scenes/Player.tscn" id="1_ebmjs"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://doc7wv6xey4ck" path="res://Scenes/Enemies/Mast/mast_cell.tscn" id="4_3dryh"]
-[ext_resource type="PackedScene" uid="uid://cww88wltd11do" path="res://Scenes/Enemies/NK/nk_cell.tscn" id="5_wowpa"]
-[ext_resource type="PackedScene" uid="uid://dsy5cqt6lt6tw" path="res://Scenes/Enemies/WBC/WhiteBloodCell.tscn" id="6_1l0tm"]
-[ext_resource type="PackedScene" uid="uid://5rso8x15bm0n" path="res://Scenes/Enemies/RogueMast/RogueMast.tscn" id="7_v158k"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
@@ -55,24 +51,3 @@ position = Vector2(-1002, -505)
 energy = 0.75
 blend_mode = 1
 range_item_cull_mask = 127
-
-[node name="Mast Cell" parent="." unique_id=979405766 instance=ExtResource("4_3dryh")]
-position = Vector2(-1154, -209)
-
-[node name="NKCell" parent="." unique_id=1114206456 instance=ExtResource("5_wowpa")]
-position = Vector2(-786, -561)
-
-[node name="NKCell2" parent="." unique_id=469059780 instance=ExtResource("5_wowpa")]
-position = Vector2(-370, -793)
-
-[node name="WhiteBloodCell" parent="." unique_id=440618188 instance=ExtResource("6_1l0tm")]
-position = Vector2(-826, -1)
-
-[node name="WhiteBloodCell2" parent="." unique_id=1030720060 instance=ExtResource("6_1l0tm")]
-position = Vector2(-522, -121)
-
-[node name="WhiteBloodCell3" parent="." unique_id=1968803041 instance=ExtResource("6_1l0tm")]
-position = Vector2(-282, -345)
-
-[node name="RogueMast" parent="." unique_id=818377660 instance=ExtResource("7_v158k")]
-position = Vector2(-1410, -521)

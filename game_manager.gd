@@ -1,10 +1,13 @@
 extends Node
 
-var mark_target: Node2D = null 
+var mark_target: Node = null
 
-func apply_mark(target: Node2D):
+func apply_mark(target: Node) -> void:
 	if mark_target and is_instance_valid(mark_target):
-		mark_target.remove_mark()
-		
+		if mark_target.has_method("remove_mark"):
+			mark_target.remove_mark()
+
 	mark_target = target
-	target.apply_mark()
+
+	if target.has_method("apply_mark"):
+		target.apply_mark()

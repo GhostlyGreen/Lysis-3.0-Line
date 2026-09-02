@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dsy5cqt6lt6tw"]
 
 [ext_resource type="Script" uid="uid://dhus3tihmgvke" path="res://Scripts/Enemies/WBC/WhiteBloodCell.gd" id="1_j8s4y"]
+[ext_resource type="Script" uid="uid://e8ythn4cq8c5" path="res://Scripts/Enemies/WBC/controllers.gd" id="2_8oo1g"]
+[ext_resource type="Script" uid="uid://dx4pnoosfo576" path="res://Scripts/Enemies/WBC/movement_rotation.gd" id="2_155e2"]
+[ext_resource type="Script" uid="uid://csu83kqd3pbm4" path="res://Scripts/Enemies/WBC/attack_behavior.gd" id="3_ayots"]
 [ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_lx85r"]
 [ext_resource type="Texture2D" uid="uid://cd8wc6ivtkwir" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/WBC_Cooldown0000.png" id="4_5pf1l"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
+[ext_resource type="Script" uid="uid://bpbjpb4xwx4ks" path="res://Scripts/Enemies/WBC/animation.gd" id="5_d5gl2"]
 [ext_resource type="Texture2D" uid="uid://cctspg83xs77f" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0000.png" id="5_trqse"]
 [ext_resource type="Script" uid="uid://d3hi02ln3bpp7" path="res://Scripts/Enemies/WBC/DashHitbox.gd" id="5_wms1w"]
 [ext_resource type="Texture2D" uid="uid://d4bxfocqkrs74" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0001.png" id="6_155e2"]
@@ -40,12 +44,12 @@
 [ext_resource type="Texture2D" uid="uid://daeitf628imuc" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0029.png" id="37_x0j6v"]
 [ext_resource type="Texture2D" uid="uid://pem6856gw51c" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0030.png" id="38_ixqb6"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="39_5pf1l"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_d0k1b"]
-radius = 5.421076
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_as13h"]
-radius = 57.035076
+[ext_resource type="Script" uid="uid://bplwsdk63sur2" path="res://Scripts/Enemies/WBC/stats.gd" id="39_trqse"]
+[ext_resource type="Script" uid="uid://cjuvbb4chd855" path="res://Scripts/Enemies/WBC/status_effects.gd" id="42_jmffm"]
+[ext_resource type="Script" uid="uid://dx8gn2000sp1y" path="res://Scripts/Enemies/WBC/audio.gd" id="44_nw8bq"]
+[ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="46_f16aw"]
+[ext_resource type="AudioStream" uid="uid://cqvorcauhmdx2" path="res://Assets/Sounds/EnemySFX/WBC/DashCharge.wav" id="47_dh2xd"]
+[ext_resource type="AudioStream" uid="uid://c1daebgof76nq" path="res://Assets/Sounds/EnemySFX/WBC/Dash.wav" id="48_f16aw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7hyed"]
 animations = [{
@@ -175,12 +179,50 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_5pf1l"]
+[sub_resource type="Curve" id="Curve_8e2cn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.339942, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f16aw"]
+curve = SubResource("Curve_8e2cn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dxoup"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(15, 40, 1)
+spread = 10.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 3000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_f16aw")
+color = Color(0.5764706, 0.13725491, 0.13725491, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf2hq"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -5000.0
+linear_accel_max = -4500.0
+scale_min = 4.0
+scale_max = 6.0
+color = Color(0.7137255, 0.29803923, 0.22745098, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0k1b"]
+radius = 5.421076
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_as13h"]
+radius = 57.035076
+
+[sub_resource type="Gradient" id="Gradient_8e2cn"]
 offsets = PackedFloat32Array(0, 0.71875)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_trqse"]
-gradient = SubResource("Gradient_5pf1l")
+gradient = SubResource("Gradient_8e2cn")
 width = 512
 height = 512
 fill = 1
@@ -189,54 +231,111 @@ fill_from = Vector2(0.5, 0.5)
 [node name="WhiteBloodCell" type="CharacterBody2D" unique_id=440618188 groups=["Enemy", "Poisonable", "Stunnable"]]
 collision_mask = 0
 script = ExtResource("1_j8s4y")
-max_health = 125
-health = 125
-speed = 500
-stamina = 4
-stamina_max = 5
-stamina_regen_time = 3
-DEBUG = false
 
-[node name="Hitboxes" type="Node2D" parent="." unique_id=11108508]
+[node name="Controllers" type="Node2D" parent="." unique_id=1173338067]
+unique_name_in_owner = true
+script = ExtResource("2_8oo1g")
 
-[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=316486858 groups=["Enemy"]]
+[node name="Attack_Behavior" type="Node2D" parent="Controllers" unique_id=262464480]
+unique_name_in_owner = true
+script = ExtResource("3_ayots")
+
+[node name="Movement_Rotation" type="Node2D" parent="Controllers" unique_id=741607454]
+unique_name_in_owner = true
+script = ExtResource("2_155e2")
+radius = 50.0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Controllers/Movement_Rotation" unique_id=244149769]
+avoidance_enabled = true
+
+[node name="Animation" type="Node2D" parent="Controllers" unique_id=1341780780]
+unique_name_in_owner = true
+script = ExtResource("5_d5gl2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Controllers/Animation" unique_id=1721739503]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7hyed")
+animation = &"Dash"
+speed_scale = 0.5
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=1344565501]
+self_modulate = Color(4.2973084, 4.2973084, 4.2973084, 1)
+position = Vector2(-8.25, 0)
+rotation = -3.1415925
+scale = Vector2(0.25, 0.25)
+emitting = false
+amount = 16
+texture = ExtResource("46_f16aw")
+lifetime = 0.15000000000000002
+process_material = SubResource("ParticleProcessMaterial_dxoup")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=187460071]
+self_modulate = Color(3.113703, 3.113703, 3.113703, 1)
+emitting = false
+amount = 20
+texture = ExtResource("46_f16aw")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.86
+process_material = SubResource("ParticleProcessMaterial_yf2hq")
+
+[node name="TargetTimer" type="Timer" parent="Controllers" unique_id=1042426083]
+wait_time = 0.35
+
+[node name="Combat" type="Node2D" parent="." unique_id=76788117]
+
+[node name="Hitbox" type="Area2D" parent="Combat" unique_id=543930494 groups=["Enemy"]]
+unique_name_in_owner = true
 visible = false
 collision_mask = 128
 script = ExtResource("4_wrhn8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=1520582524]
+[node name="Hitboxshape" type="CollisionShape2D" parent="Combat/Hitbox" unique_id=1474564003]
 scale = Vector2(-9.407726, -9.334263)
 shape = SubResource("CircleShape2D_d0k1b")
 
-[node name="DashHitbox" type="Area2D" parent="Hitboxes" unique_id=1255662379]
+[node name="DashHitbox" type="Area2D" parent="Combat" unique_id=377387273 groups=["Enemy"]]
+unique_name_in_owner = true
 visible = false
 script = ExtResource("5_wms1w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/DashHitbox" unique_id=2129704418]
+[node name="Dashhitboxshape" type="CollisionShape2D" parent="Combat/DashHitbox" unique_id=603999734]
 shape = SubResource("CircleShape2D_as13h")
 
-[node name="Logic" type="Node2D" parent="." unique_id=1923160558]
+[node name="ShootingPoint" type="Marker2D" parent="Combat" unique_id=1589272007]
+unique_name_in_owner = true
 
-[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=357024366]
+[node name="Attacks" type="Node" parent="Combat" unique_id=792934322]
 
-[node name="Poision" type="Timer" parent="Logic" unique_id=124065681]
+[node name="Stats" type="Node" parent="." unique_id=1036913899 groups=["Poisonable", "Stunnable"]]
+unique_name_in_owner = true
+script = ExtResource("39_trqse")
+DASH_STAMINA_COST = 1
+max_health = 120
+health = 120
+Mstamina_max = 2
+Mstamina = 1
+Mstamina_regen_amount = 1
+Rstamina = 0
+Rstamina_max = 0
+Rstamina_regen_amount = 0
+Rstamina_regen_time = 999
+
+[node name="MstaminaRegen" type="Timer" parent="Stats" unique_id=1642749672]
+
+[node name="RstaminaRegen" type="Timer" parent="Stats" unique_id=65066655]
+
+[node name="StatusEffects" type="Node" parent="." unique_id=753618919]
+script = ExtResource("42_jmffm")
+
+[node name="PoisonTick" type="Timer" parent="StatusEffects" unique_id=294961164]
+wait_time = 0.25
+
+[node name="Poison" type="Timer" parent="StatusEffects" unique_id=124065681]
 wait_time = 8.0
 one_shot = true
 
-[node name="PoisionTick" type="Timer" parent="Logic" unique_id=294961164]
-wait_time = 0.25
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Logic" unique_id=244149769]
-avoidance_enabled = true
-
-[node name="Visuals" type="Node2D" parent="." unique_id=415713344]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=1179813287]
-scale = Vector2(4, 4)
-sprite_frames = SubResource("SpriteFrames_7hyed")
-animation = &"Dash"
-frame_progress = 0.48022535
-speed_scale = 0.5
+[node name="Visuals" type="Node2D" parent="." unique_id=1037245016]
 
 [node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("39_5pf1l")]
 offset_left = -168.0
@@ -244,20 +343,32 @@ offset_top = -144.0
 offset_right = -168.0
 offset_bottom = -144.0
 
-[node name="Lighting" type="Node2D" parent="Visuals" unique_id=1819602699]
+[node name="Lighting" type="Node2D" parent="Visuals" unique_id=105198277]
 
-[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=479623133]
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=2065883996]
 color = Color(0.53333336, 0.03137255, 0.03137255, 1)
-energy = 0.25
+energy = 0.5
 texture = SubResource("GradientTexture2D_trqse")
 
-[node name="Audio" type="Node2D" parent="." unique_id=574078852]
+[node name="Audio" type="Node2D" parent="." unique_id=1340293530]
+unique_name_in_owner = true
+script = ExtResource("44_nw8bq")
 
-[node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1373009956]
+[node name="DashCharge" type="AudioStreamPlayer2D" parent="Audio" unique_id=1587781566]
+stream = ExtResource("47_dh2xd")
+
+[node name="Dash" type="AudioStreamPlayer2D" parent="Audio" unique_id=1236724308]
+stream = ExtResource("48_f16aw")
+volume_db = -6.0
+
+[node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1930192345]
 stream = ExtResource("3_lx85r")
 attenuation = 0.02368307
 
-[connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
-[connection signal="timeout" from="Logic/Poision" to="." method="_on_poision_timeout"]
-[connection signal="timeout" from="Logic/PoisionTick" to="." method="_on_poision_tick_timeout"]
-[connection signal="velocity_computed" from="Logic/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="velocity_computed" from="Controllers/Movement_Rotation/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="velocity_computed" from="Controllers/Movement_Rotation/NavigationAgent2D" to="Controllers/Movement_Rotation" method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Controllers/TargetTimer" to="Controllers" method="_on_target_timer_timeout"]
+[connection signal="timeout" from="Stats/MstaminaRegen" to="Stats" method="_on_mstamina_regen_timeout"]
+[connection signal="timeout" from="Stats/RstaminaRegen" to="Stats" method="_on_rstamina_regen_timeout"]
+[connection signal="timeout" from="StatusEffects/PoisonTick" to="StatusEffects" method="_on_poison_tick_timeout"]
+[connection signal="timeout" from="StatusEffects/Poison" to="StatusEffects" method="_on_poison_timeout"]
