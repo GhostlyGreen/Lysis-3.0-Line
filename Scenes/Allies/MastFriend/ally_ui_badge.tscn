@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bosq8ycrx3ftt"]
+
+[ext_resource type="PackedScene" uid="uid://csvawhlm6vtjl" path="res://Scenes/UI/Player/player_healthbar.tscn" id="1_nowlc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nwcae"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nwcae"]
+light_mode = 1
+
+[node name="EnemyUiBadge" type="Control" unique_id=1404899375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1284501280]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nwcae")
+
+[node name="OuterMargin" type="MarginContainer" parent="Panel" unique_id=1875832805]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="StatusHealth" type="VBoxContainer" parent="Panel/OuterMargin" unique_id=599498823]
+layout_mode = 2
+
+[node name="StatusCombo" type="HBoxContainer" parent="Panel/OuterMargin/StatusHealth" unique_id=858535375]
+layout_mode = 2
+
+[node name="Status" type="HBoxContainer" parent="Panel/OuterMargin/StatusHealth/StatusCombo" unique_id=1338142466]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/OuterMargin/StatusHealth/StatusCombo/Status" unique_id=420623939]
+visible = false
+material = SubResource("CanvasItemMaterial_nwcae")
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "[Status Effects]"
+
+[node name="Healthbar" parent="Panel/OuterMargin/StatusHealth" unique_id=1590176801 instance=ExtResource("1_nowlc")]
+custom_minimum_size = Vector2(300, 12.5)
+layout_mode = 2

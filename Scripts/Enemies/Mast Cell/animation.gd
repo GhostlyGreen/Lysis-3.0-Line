@@ -44,7 +44,7 @@ func _on_animation_state_changed(state: AnimationStates) -> void:
 			sprite.play("Dash")
 
 func _process(delta: float) -> void:
-	if movement.movement_locked == false and movement.rotation_locked == false:
+	if movement.movement_locked == false and movement.rotation_locked == false and controller.target != null:
 		sprite.rotation = get_angle_to(controller.target.global_position)
 		shootingPoint.rotation = get_angle_to(controller.target.global_position)
 

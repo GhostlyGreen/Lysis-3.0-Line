@@ -6,7 +6,7 @@ extends Node2D
 @onready var animation = %Animation
 @onready var audioplayer = %Audio
 
-@onready var hitbox_script = $"../../Combat/Hitboxes/Hitbox"
+@onready var hitbox_script = $"../../Combat/Hitboxes/FiringHitbox"
 
 @onready var dash_indicator = $"../../Combat/Hitboxes/ShootingPoint/Dash Indicator"
 @onready var M2indicator = $"../../Combat/Hitboxes/ShootingPoint/LaserIndicator"
@@ -58,7 +58,7 @@ func start_dash():
 func update_dash(delta):
 	if audioplayer.dash.playing == false:
 		audioplayer.play_sound(audioplayer.dash)
-	hitbox_script.contact_damage = 40
+	hitbox_script.contact_damage = 60
 	stats.dash_time_elapsed += delta
 	stats.dash_velocity *= stats.DASH_DECAY
 	movement.dash_velocity = stats.direction * stats.dash_velocity

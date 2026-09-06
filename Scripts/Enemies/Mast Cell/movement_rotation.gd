@@ -9,7 +9,8 @@ func _physics_process(delta: float) -> void:
 	
 	var axis = (nav2d.get_next_path_position() - global_position).normalized()
 	var intended_velocity = axis * stats.speed
-	nav2d.target_position = controllers.target.global_position
+	if controllers.target != null:
+		nav2d.target_position = controllers.target.global_position
 	nav2d.set_velocity(intended_velocity)
 
 

@@ -1,4 +1,4 @@
-extends Laser
+extends AllyLaser
 
 @onready var nozzle = $NozzleParticles
 @onready var impact = $ImpactParticles

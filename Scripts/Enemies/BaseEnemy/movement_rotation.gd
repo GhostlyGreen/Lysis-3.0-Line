@@ -7,7 +7,7 @@ extends Node2D
 @onready var shootingPoint = %ShootingPoint
 @export var base_speed_multiplier = 1.0
 @export var debuff_speed_multiplier = 1.0
-
+@export var recoil_multiplier = 1.0
 @export_category("Nav2D Setup")
 @export var avoidance_enabled:= true
 @export var radius := 75.0
@@ -55,7 +55,7 @@ func movement_calculator(delta) -> Vector2:
 	var final = Vector2.ZERO
 	
 	
-	final += recoil_velocity
+	final += (recoil_velocity * recoil_multiplier)
 	final += Aux3_velocity
 	final += Aux4_velocity
 	if movement_locked:

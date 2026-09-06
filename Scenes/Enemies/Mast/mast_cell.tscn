@@ -327,6 +327,7 @@ target_position = Vector2(4000, 0)
 collision_mask = 128
 collide_with_areas = true
 script = ExtResource("3_wh8lo")
+damage = 60.0
 cast_speed = 40000.0
 metadata/_edit_lock_ = true
 
@@ -372,13 +373,12 @@ target_position = Vector2(96, 0)
 collision_mask = 128
 collide_with_areas = true
 script = ExtResource("5_hexvy")
-damage = 0
 metadata/_edit_lock_ = true
 
 [node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/LaserIndicator" unique_id=1209713349]
 points = PackedVector2Array(0, 0, 4000, 0)
 width = 3.0
-default_color = Color(0.71, 0.44966665, 0, 1)
+default_color = Color(0.70980394, 0.4509804, 0, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -421,10 +421,10 @@ one_shot = true
 [node name="Visuals" type="Node2D" parent="." unique_id=1599300374]
 
 [node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("28_0atar")]
-offset_left = -160.0
-offset_top = -152.0
-offset_right = -160.0
-offset_bottom = -152.0
+offset_left = -150.0
+offset_top = -120.0
+offset_right = -150.0
+offset_bottom = -120.0
 script = ExtResource("36_d42kr")
 label_settings = ExtResource("37_5usbl")
 
@@ -472,5 +472,3 @@ attenuation = 0.75
 [connection signal="timeout" from="Stats/RstaminaRegen" to="Stats" method="_on_rstamina_regen_timeout"]
 [connection signal="timeout" from="StatusEffects/PoisonTick" to="StatusEffects" method="_on_poison_tick_timeout"]
 [connection signal="timeout" from="StatusEffects/Poison" to="StatusEffects" method="_on_poison_timeout"]
-
-[editable path="Visuals/EnemyUiBadge"]
