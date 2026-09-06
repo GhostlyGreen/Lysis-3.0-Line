@@ -49,6 +49,7 @@ DEBUG=""
 Ally="Allied entities"
 Marking=""
 "Ignores I Frames"=""
+ally_projectile=""
 
 [input]
 

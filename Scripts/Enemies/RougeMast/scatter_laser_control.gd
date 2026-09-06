@@ -5,6 +5,8 @@ extends Node2D
 @onready var duration_timer = $ScatterLaserTimer
 @onready var cooldown_timer = $ScatterLaserCooldown
 
+@onready var control = %Controllers
+
 @onready var scatter_laser = %ScatterLaser
 @onready var scatter_indicator = %ScatterIndicator
 @onready var shooting_point = %ShootingPoint
@@ -63,6 +65,7 @@ func _on_scatter_laser_warmup_timeout() -> void:
 	animation_control.animation_state = animation_control.animation_status.OPEN
 	await animation_step
 	scatter_laser_started.emit()
+	
 	
 	scatter_indicator.visible = false
 	var center_angle = 0

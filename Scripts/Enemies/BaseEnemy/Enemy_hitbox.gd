@@ -22,6 +22,10 @@ func _ready() -> void:
 
 func on_area_entered(area: Area2D) -> void:
 	if area is PHitbox and not area.is_in_group("Enemy"):
+		if area.is_in_group("ally_projectile"):
+			area.pierce += 1
+			
+		
 		stats.take_damage(area.damage)
 		if area.is_in_group("Poisoning"):
 			effects.is_poisoned = true

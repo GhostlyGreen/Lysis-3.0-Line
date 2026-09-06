@@ -4,6 +4,9 @@ class_name  Healthbar
 @onready var restrict = $Restrictivebar
 @onready var timer = $Timer
 
+var tween: Tween
+var tween2: Tween
+
 var health := 0.0 : set = _set_health
 
 
@@ -14,6 +17,7 @@ func _set_health(new_health):
 	
 	var prev_health = health
 	health = clamp(new_health, 0, max_value)
+
 	value = health
 
 	if health < prev_health:
@@ -35,7 +39,12 @@ func init_health(_health):
 	restrict.value = 0
 
 func _on_timer_timeout() -> void:
-	damagebar.value = health
+	if tween and tween.is_valid():
+		tween.kill()
+	tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(damagebar, "value", health, .25)
 
 
 func _on_player_cleaved(amount) -> void:

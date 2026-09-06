@@ -48,7 +48,9 @@
 [ext_resource type="Script" uid="uid://cjuvbb4chd855" path="res://Scripts/Enemies/WBC/status_effects.gd" id="42_jmffm"]
 [ext_resource type="Script" uid="uid://dx8gn2000sp1y" path="res://Scripts/Enemies/WBC/audio.gd" id="44_nw8bq"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="46_f16aw"]
+[ext_resource type="Script" uid="uid://4gvmrg2p2nd2" path="res://Scripts/Enemies/BaseEnemy/enemy_ui_badge.gd" id="47_8e2cn"]
 [ext_resource type="AudioStream" uid="uid://cqvorcauhmdx2" path="res://Assets/Sounds/EnemySFX/WBC/DashCharge.wav" id="47_dh2xd"]
+[ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="48_63e5w"]
 [ext_resource type="AudioStream" uid="uid://c1daebgof76nq" path="res://Assets/Sounds/EnemySFX/WBC/Dash.wav" id="48_f16aw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7hyed"]
@@ -217,17 +219,6 @@ radius = 5.421076
 [sub_resource type="CircleShape2D" id="CircleShape2D_as13h"]
 radius = 57.035076
 
-[sub_resource type="Gradient" id="Gradient_8e2cn"]
-offsets = PackedFloat32Array(0, 0.71875)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_trqse"]
-gradient = SubResource("Gradient_8e2cn")
-width = 512
-height = 512
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [node name="WhiteBloodCell" type="CharacterBody2D" unique_id=440618188 groups=["Enemy", "Poisonable", "Stunnable"]]
 collision_mask = 0
 script = ExtResource("1_j8s4y")
@@ -342,13 +333,10 @@ offset_left = -168.0
 offset_top = -144.0
 offset_right = -168.0
 offset_bottom = -144.0
+script = ExtResource("47_8e2cn")
+label_settings = ExtResource("48_63e5w")
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=105198277]
-
-[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=2065883996]
-color = Color(0.53333336, 0.03137255, 0.03137255, 1)
-energy = 0.5
-texture = SubResource("GradientTexture2D_trqse")
 
 [node name="Audio" type="Node2D" parent="." unique_id=1340293530]
 unique_name_in_owner = true

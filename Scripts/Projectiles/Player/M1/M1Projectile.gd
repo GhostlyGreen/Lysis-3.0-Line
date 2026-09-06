@@ -19,5 +19,5 @@ func _physics_process(delta: float) -> void:
 	var movement = direction * speed * delta # calculates per-frame movement
 	position += movement # Applies movement
 	travelled_distance += movement.length() # measures travel distance
-	if travelled_distance > max_range:
+	if travelled_distance > max_range or pierce_count > pierce_cap:
 		queue_free()

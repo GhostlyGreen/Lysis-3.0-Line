@@ -3,15 +3,22 @@
 [ext_resource type="Script" uid="uid://bgm01lvao88k" path="res://Scripts/Game/game.gd" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs8snprorc5t1" path="res://Scenes/Player.tscn" id="1_ebmjs"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://5rso8x15bm0n" path="res://Scenes/Enemies/RogueMast/RogueMast.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://doc7wv6xey4ck" path="res://Scenes/Enemies/Mast/mast_cell.tscn" id="5_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://dsy5cqt6lt6tw" path="res://Scenes/Enemies/WBC/WhiteBloodCell.tscn" id="6_v158k"]
+[ext_resource type="PackedScene" uid="uid://cww88wltd11do" path="res://Scenes/Enemies/NK/nk_cell.tscn" id="7_h4fw4"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
 ambient_light_source = 1
 ambient_light_color = Color(0.9924182, 0.37873113, 0.8072668, 1)
-ambient_light_energy = 16.0
 tonemap_mode = 3
+tonemap_exposure = 0.5
 glow_enabled = true
-glow_intensity = 0.8
+glow_normalized = true
+glow_intensity = 0.5
+glow_bloom = 0.15
+glow_blend_mode = 0
 glow_hdr_luminance_cap = 36.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_i6g32"]
@@ -46,8 +53,27 @@ stream = ExtResource("3_wrm1d")
 volume_db = -80.0
 autoplay = true
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1752809955]
-position = Vector2(-1002, -505)
-energy = 0.75
-blend_mode = 1
-range_item_cull_mask = 127
+[node name="RogueMast" parent="." unique_id=818377660 instance=ExtResource("4_3dryh")]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1966469734]
+visible = false
+color = Color(0.1749846, 0.17498463, 0.17498457, 1)
+blend_mode = 2
+
+[node name="WhiteBloodCell" parent="." unique_id=440618188 instance=ExtResource("6_v158k")]
+position = Vector2(-82, 223)
+
+[node name="WhiteBloodCell2" parent="." unique_id=444655161 instance=ExtResource("6_v158k")]
+position = Vector2(30, 359)
+
+[node name="WhiteBloodCell3" parent="." unique_id=2046260294 instance=ExtResource("6_v158k")]
+position = Vector2(126, 223)
+
+[node name="NKCell" parent="." unique_id=1114206456 instance=ExtResource("7_h4fw4")]
+position = Vector2(262, -153)
+
+[node name="NKCell2" parent="." unique_id=197788972 instance=ExtResource("7_h4fw4")]
+position = Vector2(134, -209)
+
+[node name="Mast Cell" parent="." unique_id=979405766 instance=ExtResource("5_1l0tm")]
+position = Vector2(502, -153)

@@ -1,31 +1,27 @@
-class_name Movement_Control
-extends Node
+extends movement_and_rotation
 
+@onready var controllers = %Controllers
 @onready var boss = $"../.."
 @onready var sustain = $"../AttackControl/SustainLaser"
 @onready var sweep = $"../AttackControl/SweepLaser"
 
-@export var base_speed_multiplier = 1.0
-@export var debuff_speed_multiplier = 1.0
-
-var navigation_velocity := Vector2.ZERO
-var dash_velocity := Vector2.ZERO
-var recoil_velocity := Vector2.ZERO
 
 
 
-var movement_locked = false
+
 
 var sweep_rotation = 0
 var sustain_rotation = 0
 var navigation_rotation = 0
 
-var rotation_set = false
-var rotation_amount = 0
 
-var rotation_locked = false
-
-var has_rotation_output = false
+func _physics_process(delta: float) -> void:
+	super(delta)
+	
+	var axis = (nav2d.get_next_path_position() - global_position).normalized()
+	var intended_velocity = axis * stats.speed
+	nav2d.target_position = controllers.target.global_position
+	nav2d.set_velocity(intended_velocity)
 
 func movement_calculator(_delta) -> Vector2:
 	var final = Vector2.ZERO

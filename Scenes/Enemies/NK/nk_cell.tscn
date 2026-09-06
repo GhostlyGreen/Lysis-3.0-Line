@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://du8iec13lx5dd" path="res://Scripts/Enemies/NK/animation.gd" id="5_ya421"]
 [ext_resource type="Texture2D" uid="uid://bqu8uq0ixhlbn" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Fire/NKFire0000.png" id="6_sbv74"]
 [ext_resource type="Texture2D" uid="uid://ds8l8r34260e6" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Fire/NKFire0001.png" id="7_hoygw"]
+[ext_resource type="Script" uid="uid://4gvmrg2p2nd2" path="res://Scripts/Enemies/BaseEnemy/enemy_ui_badge.gd" id="15_hoygw"]
+[ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="16_t5liq"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="37_kce8i"]
 [ext_resource type="AudioStream" uid="uid://dnsblk6t8ccnt" path="res://Assets/Sounds/EnemySFX/NK/NKFire1.wav" id="38_momxu"]
 [ext_resource type="AudioStream" uid="uid://dm8syrjy14ux7" path="res://Assets/Sounds/EnemySFX/NK/NKFire2.wav" id="39_dccj7"]
@@ -64,17 +66,6 @@ color = Color(0.6784314, 0.28627452, 0.8745098, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ecrr"]
 radius = 5.421076
-
-[sub_resource type="Gradient" id="Gradient_hoygw"]
-offsets = PackedFloat32Array(0, 0.71875)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_7oxnl"]
-gradient = SubResource("Gradient_hoygw")
-width = 512
-height = 512
-fill = 1
-fill_from = Vector2(0.5, 0.5)
 
 [node name="NKCell" type="CharacterBody2D" unique_id=1114206456 groups=["Enemy", "Poisonable", "Stunnable"]]
 collision_mask = 0
@@ -183,13 +174,10 @@ offset_left = -168.0
 offset_top = -144.0
 offset_right = -168.0
 offset_bottom = -144.0
+script = ExtResource("15_hoygw")
+label_settings = ExtResource("16_t5liq")
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=308322438]
-
-[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=112160395]
-color = Color(0.77254903, 0.38431373, 0.8509804, 1)
-energy = 0.5
-texture = SubResource("GradientTexture2D_7oxnl")
 
 [node name="Audio" type="Node2D" parent="." unique_id=758879509]
 unique_name_in_owner = true

@@ -86,6 +86,7 @@ enum ControlMode { PLAYER, FOLLOW }
 var control_mode: ControlMode = ControlMode.PLAYER
 var follow_target: CharacterBody2D
 
+var autonM2_CD: float = 2.0
 var decay = false
 var miotic = false
 var chase = true
@@ -240,7 +241,7 @@ func AutonM1():
 		new_bullet.global_position = $Hitboxes/ShootingPoint.global_position + M1_offset # Spawn bullet at shooting point
 		new_bullet.global_rotation = $Hitboxes/ShootingPoint.global_rotation # set rotation to rotation of setting point
 		can_attack = false 
-		await get_tree().create_timer(attack_cooldown).timeout # M1 cooldown
+		await get_tree().create_timer(attack_cooldown * randf_range(0.9, 1.1)).timeout # M1 cooldown
 		can_attack = true
 
 func M2():
@@ -256,8 +257,8 @@ func M2():
 	new_bullet.global_rotation = $Hitboxes/ShootingPoint.global_rotation
 	can_attack = false
 	m2Out.emit()
-	M2_Cooldown.start()
-	await get_tree().create_timer(attack_cooldown).timeout
+	M2_Cooldown.start(autonM2_CD * randf_range(0.9, 1.1))
+	await get_tree().create_timer(attack_cooldown * randf_range(0.9, 1.1)).timeout
 	can_attack = true
 	M2_Charges -= 1
 

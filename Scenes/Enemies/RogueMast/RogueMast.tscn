@@ -2,8 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://ben51m25pbxt8" path="res://Assets/Sprites/Enemy/RogueMast/RogueMast.png" id="1_771sf"]
 [ext_resource type="Script" uid="uid://bqhtiruayc25q" path="res://Scripts/Enemies/RougeMast/rogue_mast.gd" id="1_goyxq"]
+[ext_resource type="Script" uid="uid://db0y4rcfn3fp8" path="res://Scripts/Enemies/RougeMast/controller.gd" id="2_4imq5"]
+[ext_resource type="Script" uid="uid://cw64aowroy3f6" path="res://Scripts/Enemies/RougeMast/stats.gd" id="2_804au"]
 [ext_resource type="Script" uid="uid://bkpyonjeny6wo" path="res://Scripts/Enemies/RougeMast/RMhitbox.gd" id="2_crknp"]
 [ext_resource type="Script" uid="uid://bqphbkivm60pk" path="res://Scripts/Enemies/RougeMast/attack_control.gd" id="2_x1myo"]
+[ext_resource type="Script" uid="uid://b1sor6grixat2" path="res://Scripts/Enemies/RougeMast/status_effects.gd" id="3_5hrwt"]
 [ext_resource type="Script" uid="uid://cwfmm56ig6kuo" path="res://Scripts/Enemies/RougeMast/dashcontrol.gd" id="3_6gy46"]
 [ext_resource type="Script" uid="uid://bqkcjvkq3poos" path="res://Scripts/Enemies/RougeMast/scatter_laser.gd" id="3_hkcji"]
 [ext_resource type="Texture2D" uid="uid://byhsvmmlq6el1" path="res://Assets/VFX/Original/GeneralBubble.png" id="4_2h73e"]
@@ -36,11 +39,13 @@
 [ext_resource type="AudioStream" uid="uid://b3ha6opb06s2w" path="res://Assets/Sounds/EnemySFX/RMC/DashIndicator.wav" id="34_40hgl"]
 [ext_resource type="AudioStream" uid="uid://fiuxfrpwn0uk" path="res://Assets/Sounds/EnemySFX/RMC/RMCScatterIndicator.mp3" id="35_804au"]
 [ext_resource type="AudioStream" uid="uid://coxy3x6ktncut" path="res://Assets/Sounds/EnemySFX/RMC/RMCSweepIndicator.mp3" id="36_5hrwt"]
+[ext_resource type="LabelSettings" uid="uid://co1qbhyab1di8" path="res://Resources/new_label_settings.tres" id="36_dyg71"]
 [ext_resource type="AudioStream" uid="uid://xeoyt34c3gcy" path="res://Assets/Sounds/EnemySFX/RMC/RMCSustain_indicator.mp3" id="37_vw747"]
 [ext_resource type="AudioStream" uid="uid://bos3o6gka4x2c" path="res://Assets/Sounds/EnemySFX/RMC/RMCDash.wav" id="38_4imq5"]
 [ext_resource type="AudioStream" uid="uid://d20b4dwdrm48e" path="res://Assets/Sounds/EnemySFX/RMC/BurstLaser.wav" id="39_dyg71"]
 [ext_resource type="AudioStream" uid="uid://p8jdd8um0osi" path="res://Assets/Sounds/EnemySFX/RMC/SweepLaser.wav" id="40_bd2yp"]
 [ext_resource type="AudioStream" uid="uid://8j5x0mfhen40" path="res://Assets/Sounds/EnemySFX/RMC/SustainLaser.wav" id="41_jt4gu"]
+[ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="65_7kl6s"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ovbuk"]
 animations = [{
@@ -96,6 +101,10 @@ animations = [{
 radius = 80.0
 height = 400.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7xafo"]
+radius = 48.0
+height = 176.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4xxi"]
 
 [sub_resource type="Gradient" id="Gradient_hkcji"]
@@ -124,7 +133,8 @@ color = Color(0.5882353, 0.2627451, 0.7490196, 1)
 lifetime_randomness = 0.5
 particle_flag_disable_z = true
 spread = 25.0
-initial_velocity_min = -600.0
+initial_velocity_min = -1000.0
+initial_velocity_max = -300.0
 gravity = Vector3(0, 0, 0)
 scale_min = 3.0
 scale_max = 5.0
@@ -147,8 +157,8 @@ spread = 60.0
 initial_velocity_min = 100.0
 initial_velocity_max = 1000.0
 gravity = Vector3(0, 0, 0)
-linear_accel_min = -2500.0
-linear_accel_max = -2500.0
+linear_accel_min = -100.0
+linear_accel_max = -2.2351742e-06
 scale_min = 3.0
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_it247")
@@ -159,6 +169,9 @@ color_ramp = SubResource("GradientTexture1D_kvgfy")
 [sub_resource type="Gradient" id="Gradient_qwuw4"]
 offsets = PackedFloat32Array(0, 0.9748858)
 colors = PackedColorArray(0.6881637, 0.31210768, 0.8739263, 1, 1.1638972, 0.33476165, 0.19883779, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dyg71"]
+load_path = "res://.godot/imported/GeneralBubble.png-bd1e6f78868248cfca45f3eb1877060b.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xl6xb"]
 animations = [{
@@ -183,142 +196,148 @@ animations = [{
 "speed": 25.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_crknp"]
+[sub_resource type="Gradient" id="Gradient_dyg71"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.68509614)
+offsets = PackedFloat32Array(0, 0.65209126)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_hkcji"]
-gradient = SubResource("Gradient_crknp")
-width = 1028
-height = 1028
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_0atar"]
-offsets = PackedFloat32Array(0, 0.75240386)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2h73e"]
-gradient = SubResource("Gradient_0atar")
-width = 128
-height = 128
-use_hdr = true
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dyg71"]
+gradient = SubResource("Gradient_dyg71")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
 [node name="RogueMast" type="CharacterBody2D" unique_id=818377660 groups=["Ignores I Frames"]]
 collision_mask = 128
 script = ExtResource("1_goyxq")
-max_health = 4000
-health = 4000
-speed = 250
 
-[node name="Behaviors" type="Node" parent="." unique_id=1027826782]
+[node name="Controllers" type="Node2D" parent="." unique_id=245214267]
+unique_name_in_owner = true
+script = ExtResource("2_4imq5")
 
-[node name="AttackControl" type="Node" parent="Behaviors" unique_id=1739209608]
+[node name="AttackControl" type="Node" parent="Controllers" unique_id=1317257661]
 unique_name_in_owner = true
 script = ExtResource("2_x1myo")
 
-[node name="RStaminaRegen" type="Timer" parent="Behaviors/AttackControl" unique_id=443537772]
+[node name="RStaminaRegen" type="Timer" parent="Controllers/AttackControl" unique_id=976731069]
 one_shot = true
 
-[node name="MStaminaRegen" type="Timer" parent="Behaviors/AttackControl" unique_id=1345800704]
+[node name="MStaminaRegen" type="Timer" parent="Controllers/AttackControl" unique_id=867368714]
 one_shot = true
 
-[node name="AttackReset" type="Timer" parent="Behaviors/AttackControl" unique_id=555793490]
+[node name="AttackReset" type="Timer" parent="Controllers/AttackControl" unique_id=962883753]
 wait_time = 0.5
 one_shot = true
 
-[node name="Dash" type="Node2D" parent="Behaviors/AttackControl" unique_id=1018938645]
+[node name="Dash" type="Node2D" parent="Controllers/AttackControl" unique_id=714852540]
 script = ExtResource("3_6gy46")
 dash_speed = 9000
 dash_velocity = 9000
 
-[node name="Cooldown" type="Timer" parent="Behaviors/AttackControl/Dash" unique_id=284033612]
+[node name="Cooldown" type="Timer" parent="Controllers/AttackControl/Dash" unique_id=863803724]
 one_shot = true
 
-[node name="SustainLaser" type="Node2D" parent="Behaviors/AttackControl" unique_id=306499771 groups=["Laser"]]
+[node name="SustainLaser" type="Node2D" parent="Controllers/AttackControl" unique_id=1578287300 groups=["Laser"]]
 script = ExtResource("4_owkwg")
 
-[node name="SustainLaserWarmup" type="Timer" parent="Behaviors/AttackControl/SustainLaser" unique_id=1733616127]
+[node name="SustainLaserWarmup" type="Timer" parent="Controllers/AttackControl/SustainLaser" unique_id=258588685]
 wait_time = 10.0
 one_shot = true
 
-[node name="SustainLaserTimer" type="Timer" parent="Behaviors/AttackControl/SustainLaser" unique_id=797015011]
+[node name="SustainLaserTimer" type="Timer" parent="Controllers/AttackControl/SustainLaser" unique_id=296073058]
 wait_time = 10.0
 one_shot = true
 
-[node name="SustainLaserCooldown" type="Timer" parent="Behaviors/AttackControl/SustainLaser" unique_id=203257954]
+[node name="SustainLaserCooldown" type="Timer" parent="Controllers/AttackControl/SustainLaser" unique_id=276388571]
 wait_time = 25.0
 one_shot = true
 
-[node name="ScatterLaser" type="Node2D" parent="Behaviors/AttackControl" unique_id=1262847527 groups=["Laser"]]
+[node name="ScatterLaser" type="Node2D" parent="Controllers/AttackControl" unique_id=1795795024 groups=["Laser"]]
 script = ExtResource("5_ivmsv")
 
-[node name="ScatterLaserWarmup" type="Timer" parent="Behaviors/AttackControl/ScatterLaser" unique_id=266346527]
+[node name="ScatterLaserWarmup" type="Timer" parent="Controllers/AttackControl/ScatterLaser" unique_id=741227339]
 wait_time = 0.5
 one_shot = true
 
-[node name="ScatterLaserTimer" type="Timer" parent="Behaviors/AttackControl/ScatterLaser" unique_id=1828200268]
+[node name="ScatterLaserTimer" type="Timer" parent="Controllers/AttackControl/ScatterLaser" unique_id=788555985]
 wait_time = 0.5
 one_shot = true
 
-[node name="ScatterLaserCooldown" type="Timer" parent="Behaviors/AttackControl/ScatterLaser" unique_id=1535640817]
+[node name="ScatterLaserCooldown" type="Timer" parent="Controllers/AttackControl/ScatterLaser" unique_id=739540656]
 wait_time = 0.5
 one_shot = true
 
-[node name="SweepLaser" type="Node2D" parent="Behaviors/AttackControl" unique_id=677185612 groups=["Laser"]]
+[node name="SweepLaser" type="Node2D" parent="Controllers/AttackControl" unique_id=539827079 groups=["Laser"]]
 script = ExtResource("6_03xvn")
 
-[node name="SweepLaserWarmup" type="Timer" parent="Behaviors/AttackControl/SweepLaser" unique_id=993067632]
+[node name="SweepLaserWarmup" type="Timer" parent="Controllers/AttackControl/SweepLaser" unique_id=590750453]
 wait_time = 10.0
 one_shot = true
 
-[node name="SweepLaserTimer" type="Timer" parent="Behaviors/AttackControl/SweepLaser" unique_id=821870499]
+[node name="SweepLaserTimer" type="Timer" parent="Controllers/AttackControl/SweepLaser" unique_id=1361675442]
 wait_time = 0.8
 one_shot = true
 
-[node name="SweepLaserCooldown" type="Timer" parent="Behaviors/AttackControl/SweepLaser" unique_id=1512957481]
+[node name="SweepLaserCooldown" type="Timer" parent="Controllers/AttackControl/SweepLaser" unique_id=237456965]
 wait_time = 10.0
 one_shot = true
 
-[node name="MovementControl" type="Node" parent="Behaviors" unique_id=1914579972]
+[node name="MovementControl" type="Node2D" parent="Controllers" unique_id=179415496]
 unique_name_in_owner = true
 script = ExtResource("7_e8lqp")
 
-[node name="AnimationControl" type="Node2D" parent="Behaviors" unique_id=1205449776]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Controllers/MovementControl" unique_id=608824058]
+avoidance_enabled = true
+
+[node name="AnimationControl" type="Node2D" parent="Controllers" unique_id=846063747]
 unique_name_in_owner = true
 script = ExtResource("8_sgwop")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Behaviors/AnimationControl" unique_id=561790201]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Controllers/AnimationControl" unique_id=1197230366]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_ovbuk")
-animation = &"Idle"
+animation = &"Close"
+frame = 3
+frame_progress = 1.0
 
-[node name="SustainIndicator" type="Sprite2D" parent="Behaviors/AnimationControl" unique_id=831387191]
+[node name="SustainIndicator" type="Sprite2D" parent="Controllers/AnimationControl" unique_id=402303311]
+unique_name_in_owner = true
 visible = false
 scale = Vector2(4, 4)
 texture = ExtResource("18_en7u3")
 
-[node name="Hitboxes" type="Node2D" parent="." unique_id=124917445]
+[node name="TargetTimer" type="Timer" parent="Controllers" unique_id=1191947172]
+wait_time = 0.35
 
-[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=631283477]
+[node name="Combat" type="Node2D" parent="." unique_id=973712779]
+
+[node name="Hitboxes" type="Node2D" parent="Combat" unique_id=124917445]
+
+[node name="Hitbox" type="Area2D" parent="Combat/Hitboxes" unique_id=631283477]
 collision_mask = 192
 script = ExtResource("2_crknp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=410804051]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitboxes/Hitbox" unique_id=410804051]
 position = Vector2(16, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_crknp")
 
-[node name="ShootingPoint" type="Marker2D" parent="Hitboxes" unique_id=208080370]
+[node name="FiringHitbox" type="Area2D" parent="Combat/Hitboxes" unique_id=956012750 groups=["Enemy", "Poisonable", "Stunnable"]]
+collision_mask = 192
+script = ExtResource("65_7kl6s")
+contact_damage = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitboxes/FiringHitbox" unique_id=111093523]
+position = Vector2(-16, 0)
+shape = SubResource("CapsuleShape2D_7xafo")
+disabled = true
+
+[node name="ShootingPoint" type="Marker2D" parent="Combat/Hitboxes" unique_id=208080370]
 unique_name_in_owner = true
 position = Vector2(24, 0)
 
-[node name="Lasers" type="Node2D" parent="Hitboxes/ShootingPoint" unique_id=222275491]
+[node name="Lasers" type="Node2D" parent="Combat/Hitboxes/ShootingPoint" unique_id=222275491]
 
-[node name="ScatterLaser" type="ShapeCast2D" parent="Hitboxes/ShootingPoint/Lasers" unique_id=1484739879]
+[node name="ScatterLaser" type="ShapeCast2D" parent="Combat/Hitboxes/ShootingPoint/Lasers" unique_id=1484739879]
 unique_name_in_owner = true
 self_modulate = Color(2.1168277, 2.1168277, 2.1168277, 1)
 shape = SubResource("RectangleShape2D_b4xxi")
@@ -327,7 +346,7 @@ collision_mask = 128
 collide_with_areas = true
 script = ExtResource("3_hkcji")
 
-[node name="Line2D" type="Line2D" parent="Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=681922339]
+[node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=681922339]
 self_modulate = Color(3.5185068, 1.7070324, 4.415934, 1)
 light_mask = 256
 visibility_layer = 256
@@ -336,7 +355,7 @@ gradient = SubResource("Gradient_hkcji")
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="NozzleParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=443178688]
+[node name="NozzleParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=443178688]
 position = Vector2(8, 0)
 emitting = false
 texture = ExtResource("4_2h73e")
@@ -345,16 +364,15 @@ explosiveness = 0.8
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_mfsvm")
 
-[node name="ImpactParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=765538789]
+[node name="ImpactParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=765538789]
 position = Vector2(8, 0)
 emitting = false
 texture = ExtResource("4_2h73e")
 lifetime = 0.75
-explosiveness = 0.5
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_xl6xb")
 
-[node name="BeamParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=1766675531]
+[node name="BeamParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=1766675531]
 position = Vector2(8, -3)
 emitting = false
 amount = 60
@@ -363,7 +381,7 @@ lifetime = 0.75
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_gc1lb")
 
-[node name="SweepLaser" type="ShapeCast2D" parent="Hitboxes/ShootingPoint/Lasers" unique_id=485119396 groups=["Ignores I Frames"]]
+[node name="SweepLaser" type="ShapeCast2D" parent="Combat/Hitboxes/ShootingPoint/Lasers" unique_id=485119396 groups=["Ignores I Frames"]]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_vnqnt")
 target_position = Vector2(4000, 20)
@@ -373,7 +391,7 @@ script = ExtResource("4_qwuw4")
 cast_speed = 6500.0
 thickness = 20
 
-[node name="Line2D" type="Line2D" parent="Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=1219318477]
+[node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=1219318477]
 self_modulate = Color(3.545198, 3.545198, 3.545198, 1)
 points = PackedVector2Array(0, 0, 4000, 0)
 width = 20.0
@@ -381,7 +399,7 @@ gradient = SubResource("Gradient_qwuw4")
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="NozzleParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=6103634]
+[node name="NozzleParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=6103634]
 position = Vector2(8, 0)
 emitting = false
 texture = ExtResource("4_2h73e")
@@ -390,7 +408,7 @@ explosiveness = 0.8
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_mfsvm")
 
-[node name="ImpactParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=787241389]
+[node name="ImpactParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=787241389]
 position = Vector2(8, 0)
 emitting = false
 texture = ExtResource("4_2h73e")
@@ -399,7 +417,7 @@ explosiveness = 0.5
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_xl6xb")
 
-[node name="BeamParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=851490301]
+[node name="BeamParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=851490301]
 position = Vector2(8, -3)
 emitting = false
 amount = 60
@@ -408,7 +426,7 @@ lifetime = 0.75
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_gc1lb")
 
-[node name="SustainLaser" type="ShapeCast2D" parent="Hitboxes/ShootingPoint/Lasers" unique_id=407651601 groups=["Ignores I Frames"]]
+[node name="SustainLaser" type="ShapeCast2D" parent="Combat/Hitboxes/ShootingPoint/Lasers" unique_id=407651601 groups=["Ignores I Frames"]]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_vnqnt")
 target_position = Vector2(4000, 20)
@@ -416,41 +434,44 @@ collision_mask = 128
 collide_with_areas = true
 script = ExtResource("6_b4xxi")
 
-[node name="Line2D" type="Line2D" parent="Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=843812499]
+[node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=843812499]
 points = PackedVector2Array(0, 0, 4000, 0)
 gradient = SubResource("Gradient_qwuw4")
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="NozzleParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=1242682376]
+[node name="NozzleParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=1242682376]
 position = Vector2(8, 0)
+rotation = 3.1415927
 emitting = false
-texture = ExtResource("4_2h73e")
+amount = 10
+texture = SubResource("CompressedTexture2D_dyg71")
 lifetime = 0.5
-explosiveness = 0.8
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_mfsvm")
 
-[node name="ImpactParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=1199644389]
+[node name="ImpactParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=1199644389]
 position = Vector2(8, 0)
 emitting = false
-texture = ExtResource("4_2h73e")
+amount = 16
+texture = SubResource("CompressedTexture2D_dyg71")
 lifetime = 0.75
-explosiveness = 0.5
 randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_xl6xb")
 
-[node name="BeamParticles" type="GPUParticles2D" parent="Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=2017025478]
+[node name="BeamParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=2017025478]
 visible = false
 position = Vector2(8, -3)
-amount = 120
-texture = ExtResource("4_2h73e")
+emitting = false
+amount = 200
+texture = SubResource("CompressedTexture2D_dyg71")
 lifetime = 0.15000000000000002
+visibility_rect = Rect2(-1500, -100, 3000, 200)
 process_material = SubResource("ParticleProcessMaterial_gc1lb")
 
-[node name="Indicators" type="Node2D" parent="Hitboxes/ShootingPoint" unique_id=1882525171]
+[node name="Indicators" type="Node2D" parent="Combat/Hitboxes/ShootingPoint" unique_id=1882525171]
 
-[node name="ScatterIndicator" type="Polygon2D" parent="Hitboxes/ShootingPoint/Indicators" unique_id=1486908591]
+[node name="ScatterIndicator" type="Polygon2D" parent="Combat/Hitboxes/ShootingPoint/Indicators" unique_id=1486908591]
 unique_name_in_owner = true
 visible = false
 light_mask = 512
@@ -462,14 +483,14 @@ uv = PackedVector2Array(-312, -8, 8, -8, 8, -79.99999)
 vertex_colors = PackedColorArray(1, 0.59999996, 0, 1, 0.62100786, 0.37457618, 0, 0, 0.61048543, 0.36839637, 0, 0)
 script = ExtResource("4_t83en")
 
-[node name="SweepIndicator" type="Sprite2D" parent="Hitboxes/ShootingPoint/Indicators" unique_id=957235940]
+[node name="SweepIndicator" type="Sprite2D" parent="Combat/Hitboxes/ShootingPoint/Indicators" unique_id=957235940]
 unique_name_in_owner = true
 visible = false
 position = Vector2(640, 0)
 scale = Vector2(10, 4)
 texture = ExtResource("7_vnqnt")
 
-[node name="DashIndicator" type="AnimatedSprite2D" parent="Hitboxes/ShootingPoint/Indicators" unique_id=1251826404]
+[node name="DashIndicator" type="AnimatedSprite2D" parent="Combat/Hitboxes/ShootingPoint/Indicators" unique_id=1251826404]
 unique_name_in_owner = true
 visible = false
 light_mask = 512
@@ -479,39 +500,56 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_xl6xb")
 frame_progress = 0.45622006
 
-[node name="Logic" type="Node2D" parent="." unique_id=1105349750]
-light_mask = 512
-visibility_layer = 512
+[node name="Attacks" type="Node" parent="Combat" unique_id=1760520433]
 
-[node name="Poision" type="Timer" parent="Logic" unique_id=1516922717]
+[node name="AttackReset" type="Timer" parent="Combat/Attacks" unique_id=1318102514]
+wait_time = 0.5
+one_shot = true
+
+[node name="Stats" type="Node" parent="." unique_id=606359833]
+unique_name_in_owner = true
+script = ExtResource("2_804au")
+max_health = 4000
+health = 4000
+speed = 200.0
+
+[node name="MstaminaRegen" type="Timer" parent="Stats" unique_id=2121902372]
+
+[node name="RstaminaRegen" type="Timer" parent="Stats" unique_id=2023262487]
+
+[node name="AttackReset" type="Timer" parent="Stats" unique_id=764389678]
+wait_time = 0.5
+one_shot = true
+
+[node name="StatusEffects" type="Node" parent="." unique_id=966538207]
+script = ExtResource("3_5hrwt")
+
+[node name="PoisonTick" type="Timer" parent="StatusEffects" unique_id=1279307759]
+wait_time = 0.25
+
+[node name="Poison" type="Timer" parent="StatusEffects" unique_id=702811700]
 wait_time = 8.0
 one_shot = true
 
-[node name="PoisionTick" type="Timer" parent="Logic" unique_id=355036357]
-wait_time = 0.25
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Logic" unique_id=608824058]
-avoidance_enabled = true
+[node name="Behaviors" type="Node" parent="." unique_id=1027826782]
 
 [node name="Visuals" type="Node2D" parent="." unique_id=848991704]
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=2144343681]
-
-[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=1532740610]
 visible = false
-position = Vector2(-48, 0)
-color = Color(0.6651851, 0, 0.6651851, 1)
-energy = 1.33
-blend_mode = 2
-shadow_enabled = true
-texture = SubResource("GradientTexture2D_hkcji")
 
-[node name="PointLight2D2" type="PointLight2D" parent="Visuals/Lighting" unique_id=2140515755]
-position = Vector2(-8, 0)
-scale = Vector2(6.0624995, 5.40625)
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=297280075]
+position = Vector2(-49, 0)
+scale = Vector2(8, 8)
 color = Color(0.34509805, 0.13725491, 0.54901963, 1)
-range_item_cull_mask = 127
-texture = SubResource("GradientTexture2D_2h73e")
+texture = SubResource("GradientTexture2D_dyg71")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Visuals/Lighting" unique_id=1764172133]
+position = Vector2(-49, 0)
+scale = Vector2(16, 16)
+color = Color(0.54901963, 0.13725491, 0.13725491, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_dyg71")
 
 [node name="UI" type="CanvasLayer" parent="Visuals" unique_id=1581822133]
 
@@ -528,6 +566,7 @@ offset_bottom = 149.0
 grow_vertical = 1
 UIname = "Rogue Mast Cell"
 UItitle = "The Sanguine Pirate"
+label_settings = ExtResource("36_dyg71")
 
 [node name="Audio" type="Node2D" parent="." unique_id=1448729505]
 unique_name_in_owner = true
@@ -580,39 +619,33 @@ stream = ExtResource("41_jt4gu")
 volume_db = -4.0
 attenuation = 0.75
 
-[connection signal="timeout" from="Behaviors/AttackControl/RStaminaRegen" to="." method="_on_r_stamina_regen_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/RStaminaRegen" to="Behaviors/AttackControl" method="_on_r_stamina_regen_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/MStaminaRegen" to="." method="_on_m_stamina_regen_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/MStaminaRegen" to="Behaviors/AttackControl" method="_on_m_stamina_regen_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/AttackReset" to="." method="_on_attack_reset_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/AttackReset" to="Behaviors/AttackControl" method="_on_attack_reset_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/Dash/Cooldown" to="Behaviors/AttackControl/Dash" method="_on_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SustainLaser/SustainLaserWarmup" to="." method="_on_sustain_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SustainLaser/SustainLaserWarmup" to="Behaviors/AttackControl/SustainLaser" method="_on_sustain_laser_warmup_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SustainLaser/SustainLaserTimer" to="." method="_on_sustain_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SustainLaser/SustainLaserTimer" to="Behaviors/AttackControl/SustainLaser" method="_on_sustain_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SustainLaser/SustainLaserCooldown" to="Behaviors/AttackControl/SustainLaser" method="_on_sustain_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserWarmup" to="." method="_on_scatter_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserWarmup" to="Behaviors/AttackControl/ScatterLaser" method="_on_scatter_laser_warmup_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserTimer" to="." method="_on_scatter_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserTimer" to="Behaviors/AttackControl/ScatterLaser" method="_on_scatter_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserCooldown" to="." method="_on_scatter_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/ScatterLaser/ScatterLaserCooldown" to="Behaviors/AttackControl/ScatterLaser" method="_on_scatter_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserWarmup" to="." method="_on_sweep_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserWarmup" to="Behaviors/AttackControl/SweepLaser" method="_on_sweep_laser_warmup_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserTimer" to="." method="_on_sweep_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserTimer" to="Behaviors/AttackControl/SweepLaser" method="_on_sweep_laser_timer_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserCooldown" to="." method="_on_sweep_laser_cooldown_timeout"]
-[connection signal="timeout" from="Behaviors/AttackControl/SweepLaser/SweepLaserCooldown" to="Behaviors/AttackControl/SweepLaser" method="_on_sweep_laser_cooldown_timeout"]
-[connection signal="animation_finished" from="Behaviors/AnimationControl/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="animation_finished" from="Behaviors/AnimationControl/AnimatedSprite2D" to="Behaviors/AttackControl/SustainLaser" method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="animation_finished" from="Behaviors/AnimationControl/AnimatedSprite2D" to="Behaviors/AttackControl/ScatterLaser" method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="animation_finished" from="Behaviors/AnimationControl/AnimatedSprite2D" to="Behaviors/AttackControl/SweepLaser" method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="animation_finished" from="Behaviors/AnimationControl/AnimatedSprite2D" to="Behaviors/AnimationControl" method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="visibility_changed" from="Hitboxes/ShootingPoint/Indicators/ScatterIndicator" to="Hitboxes/ShootingPoint/Indicators/ScatterIndicator" method="_on_visibility_changed"]
-[connection signal="animation_finished" from="Hitboxes/ShootingPoint/Indicators/DashIndicator" to="." method="_on_dash_indicator_animation_finished"]
-[connection signal="animation_finished" from="Hitboxes/ShootingPoint/Indicators/DashIndicator" to="Behaviors/AttackControl" method="_on_dash_indicator_animation_finished"]
-[connection signal="frame_changed" from="Hitboxes/ShootingPoint/Indicators/DashIndicator" to="Behaviors/AttackControl/Dash" method="_on_dash_indicator_frame_changed"]
-[connection signal="timeout" from="Logic/Poision" to="." method="_on_poision_timeout"]
-[connection signal="timeout" from="Logic/PoisionTick" to="." method="_on_poision_tick_timeout"]
-[connection signal="velocity_computed" from="Logic/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Controllers/AttackControl/RStaminaRegen" to="Controllers/AttackControl" method="_on_r_stamina_regen_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/MStaminaRegen" to="Controllers/AttackControl" method="_on_m_stamina_regen_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/AttackReset" to="Controllers/AttackControl" method="_on_attack_reset_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/Dash/Cooldown" to="Controllers/AttackControl/Dash" method="_on_cooldown_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SustainLaser/SustainLaserWarmup" to="Controllers/AttackControl/SustainLaser" method="_on_sustain_laser_warmup_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SustainLaser/SustainLaserTimer" to="Controllers/AttackControl/SustainLaser" method="_on_sustain_laser_timer_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SustainLaser/SustainLaserCooldown" to="Controllers/AttackControl/SustainLaser" method="_on_sustain_laser_cooldown_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/ScatterLaser/ScatterLaserWarmup" to="Controllers/AttackControl/ScatterLaser" method="_on_scatter_laser_warmup_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/ScatterLaser/ScatterLaserTimer" to="Controllers/AttackControl/ScatterLaser" method="_on_scatter_laser_timer_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/ScatterLaser/ScatterLaserCooldown" to="Controllers/AttackControl/ScatterLaser" method="_on_scatter_laser_cooldown_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SweepLaser/SweepLaserWarmup" to="Controllers/AttackControl/SweepLaser" method="_on_sweep_laser_warmup_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SweepLaser/SweepLaserTimer" to="Controllers/AttackControl/SweepLaser" method="_on_sweep_laser_timer_timeout"]
+[connection signal="timeout" from="Controllers/AttackControl/SweepLaser/SweepLaserCooldown" to="Controllers/AttackControl/SweepLaser" method="_on_sweep_laser_cooldown_timeout"]
+[connection signal="velocity_computed" from="Controllers/MovementControl/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="animation_finished" from="Controllers/AnimationControl/AnimatedSprite2D" to="Controllers/AttackControl/SustainLaser" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Controllers/AnimationControl/AnimatedSprite2D" to="Controllers/AttackControl/ScatterLaser" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Controllers/AnimationControl/AnimatedSprite2D" to="Controllers/AttackControl/SweepLaser" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Controllers/AnimationControl/AnimatedSprite2D" to="Controllers/AnimationControl" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="Controllers/TargetTimer" to="Controllers" method="_on_target_timer_timeout"]
+[connection signal="visibility_changed" from="Combat/Hitboxes/ShootingPoint/Indicators/ScatterIndicator" to="Combat/Hitboxes/ShootingPoint/Indicators/ScatterIndicator" method="_on_visibility_changed"]
+[connection signal="animation_finished" from="Combat/Hitboxes/ShootingPoint/Indicators/DashIndicator" to="." method="_on_dash_indicator_animation_finished"]
+[connection signal="animation_finished" from="Combat/Hitboxes/ShootingPoint/Indicators/DashIndicator" to="Controllers/AttackControl" method="_on_dash_indicator_animation_finished"]
+[connection signal="frame_changed" from="Combat/Hitboxes/ShootingPoint/Indicators/DashIndicator" to="Controllers/AttackControl/Dash" method="_on_dash_indicator_frame_changed"]
+[connection signal="timeout" from="Stats/MstaminaRegen" to="Stats" method="_on_mstamina_regen_timeout"]
+[connection signal="timeout" from="Stats/RstaminaRegen" to="Stats" method="_on_rstamina_regen_timeout"]
+[connection signal="timeout" from="Stats/AttackReset" to="Controllers/AttackControl" method="_on_attack_reset_timeout"]
+[connection signal="timeout" from="StatusEffects/PoisonTick" to="StatusEffects" method="_on_poison_tick_timeout"]
+[connection signal="timeout" from="StatusEffects/Poison" to="StatusEffects" method="_on_poison_timeout"]
+
+[editable path="Visuals/UI/BossUiBadge"]

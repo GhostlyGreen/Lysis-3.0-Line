@@ -162,17 +162,15 @@ scale_max = 8.0
 scale_curve = SubResource("CurveTexture_glx4g")
 color = Color(0.06302375, 0.815364, 0.81539387, 1)
 
-[sub_resource type="Gradient" id="Gradient_yoq75"]
-offsets = PackedFloat32Array(0, 0.75721157)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_yf2hq"]
+offsets = PackedFloat32Array(0, 0.0057034222, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0.112426035, 0.112426035, 0.112426035, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ksbbd"]
-gradient = SubResource("Gradient_yoq75")
-width = 512
-height = 512
-use_hdr = true
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxoup"]
+gradient = SubResource("Gradient_yf2hq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8993174, 0.29180887)
 
 [node name="Player" type="CharacterBody2D" unique_id=1487040867 groups=["Ally"]]
 position = Vector2(968, 526)
@@ -279,13 +277,14 @@ position_smoothing_enabled = true
 position_smoothing_speed = 2.0
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=446294074]
+visible = false
 
-[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=1797359409]
-energy = 0.5
-range_item_cull_mask = 127
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=1550401304]
+scale = Vector2(8, 8)
+color = Color(0.22745098, 0.6509804, 0.5803922, 1)
 shadow_enabled = true
-shadow_item_cull_mask = 127
-texture = SubResource("GradientTexture2D_ksbbd")
+shadow_item_cull_mask = 511
+texture = SubResource("GradientTexture2D_dxoup")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Visuals" unique_id=46992441]
 

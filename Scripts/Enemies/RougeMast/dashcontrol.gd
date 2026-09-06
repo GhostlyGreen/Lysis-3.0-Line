@@ -7,6 +7,7 @@ extends Node2D
 @onready var audio = %Audio
 @onready var cooldown = $Cooldown
 
+@onready var control = %Controllers
 
 @export var dash_speed = 7500
 @export var dash_velocity = 7500
@@ -37,7 +38,7 @@ func start_dash():
 	animation_control.animation_state = animation_control.animation_status.DASH_INDICATE
 	
 	dash_start_position = RogueMast.global_position
-	dash_target = RogueMast.target.global_position
+	dash_target = control.target.global_position
 	direction = (dash_target - dash_start_position).normalized()
 	
 	

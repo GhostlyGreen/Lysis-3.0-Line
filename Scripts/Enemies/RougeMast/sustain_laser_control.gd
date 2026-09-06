@@ -5,6 +5,8 @@ extends Node2D
 @onready var duration_timer = $SustainLaserTimer
 @onready var cooldown_timer = $SustainLaserCooldown
 
+@onready var control = %Controllers
+
 @onready var sustain_laser = %SustainLaser
 
 @onready var shooting_point = %ShootingPoint
@@ -45,7 +47,7 @@ func start_laser():
 
 func track_target(delta):
 	var rotation_rate = PI/3.5
-	var angle = boss.get_angle_to(boss.target.global_position)
+	var angle = boss.get_angle_to(control.target.global_position)
 	if angle > 0:
 		movement_control.sustain_rotation = rotation_rate
 	else:
