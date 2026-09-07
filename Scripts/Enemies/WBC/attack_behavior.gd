@@ -9,12 +9,16 @@ extends Node2D
 @onready var hitbox = $"../../Combat/Hitbox/Hitboxshape"
 @onready var dash_hitbox = $"../../Combat/DashHitbox/Dashhitboxshape"
 
+@onready var WBC = get_parent().get_parent()
+
 var is_dashing = false
 var dash_time_elapsed = 0.0
 
 func start_dash():
 	if controllers.target == null:
 		return
+
+	
 	
 	stats.spend_Mstamina(stats.DASH_STAMINA_COST)
 	controllers.direction = (controllers.target.global_position - global_position).normalized()
@@ -26,6 +30,14 @@ func start_dash():
 	stats.is_actionable = false # these used to be in the phys process node
 	movement.movement_locked = true
 	await get_tree().create_timer(0.3).timeout
+	
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BOUNCE)
+	tween.set_ease(Tween.EASE_OUT)
+	
+	WBC.scale = Vector2(1,0.75)
+	tween.tween_property(WBC, "scale", Vector2(1.0,1.0), 1.0)
+	
 	movement.movement_locked = false
 	is_dashing = true # Regulatory var -> true
 	Audio.play_sound(Audio.dash)

@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://cnhthmddtthvk" path="res://Assets/Sprites/Player/Move/frame0010.png" id="29_fvoow"]
 [ext_resource type="Texture2D" uid="uid://dmcj64x16q506" path="res://Assets/Sprites/Player/Move/frame0011.png" id="30_v5fqo"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="32_hkrn1"]
+[ext_resource type="PackedScene" uid="uid://ckg722gs1jrp6" path="res://Scenes/ghost.tscn" id="32_wpo1r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8n0"]
 radius = 11.0
@@ -238,6 +239,9 @@ avoidance_enabled = true
 avoidance_layers = 128
 avoidance_mask = 128
 
+[node name="GhostTime" type="Timer" parent="Logic" unique_id=382930896]
+wait_time = 0.035
+
 [node name="Visuals" type="Node2D" parent="." unique_id=936419506]
 position = Vector2(0, -10)
 
@@ -260,6 +264,8 @@ lifetime = 0.75
 one_shot = true
 explosiveness = 0.65
 process_material = SubResource("ParticleProcessMaterial_miouo")
+
+[node name="Ghost" parent="Visuals" unique_id=1457336780 instance=ExtResource("32_wpo1r")]
 
 [node name="PlayerHealthbar" parent="Visuals" unique_id=585970584 instance=ExtResource("8_bhhdu")]
 z_index = -1
@@ -334,3 +340,4 @@ current = true
 [connection signal="timeout" from="Logic/MitosisCooldown" to="." method="_on_mitosis_cooldown_timeout"]
 [connection signal="timeout" from="Logic/MioticDebuff" to="." method="_on_miotic_debuff_timeout"]
 [connection signal="timeout" from="Logic/MioticDebuff" to="Visuals/PlayerHealthbar" method="_on_miotic_debuff_timeout"]
+[connection signal="timeout" from="Logic/GhostTime" to="." method="_on_ghost_time_timeout"]

@@ -5,12 +5,9 @@
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="2_ng5wj"]
 [ext_resource type="Script" uid="uid://dlu6yspm2wnq4" path="res://Scripts/Enemies/NK/attack_behavior.gd" id="3_fqkh5"]
 [ext_resource type="Script" uid="uid://dvrhvyiwkmjaf" path="res://Scripts/Enemies/NK/movement_rotation.gd" id="4_2g877"]
-[ext_resource type="Texture2D" uid="uid://b7uq2iv18e8qm" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0000.png" id="4_5p8ri"]
 [ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="4_7ecrr"]
-[ext_resource type="Texture2D" uid="uid://qe7786p2syy5" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Idle/NKIdle0001.png" id="5_l5ihs"]
 [ext_resource type="Script" uid="uid://du8iec13lx5dd" path="res://Scripts/Enemies/NK/animation.gd" id="5_ya421"]
-[ext_resource type="Texture2D" uid="uid://bqu8uq0ixhlbn" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Fire/NKFire0000.png" id="6_sbv74"]
-[ext_resource type="Texture2D" uid="uid://ds8l8r34260e6" path="res://Assets/Sprites/Enemy/NK Cell/Animations/Fire/NKFire0001.png" id="7_hoygw"]
+[ext_resource type="Texture2D" uid="uid://dgfrw77vwjsiq" path="res://Assets/Sprites/Enemy/NK Cell/spritesheet.png" id="6_xu1pw"]
 [ext_resource type="Script" uid="uid://4gvmrg2p2nd2" path="res://Scripts/Enemies/BaseEnemy/enemy_ui_badge.gd" id="15_hoygw"]
 [ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="16_t5liq"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="37_kce8i"]
@@ -21,14 +18,26 @@
 [ext_resource type="Script" uid="uid://cjuvbb4chd855" path="res://Scripts/Enemies/WBC/status_effects.gd" id="43_84o7h"]
 [ext_resource type="Script" uid="uid://cbuk4it4u2tsx" path="res://Scripts/Enemies/NK/audio.gd" id="45_ya421"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbv74"]
+atlas = ExtResource("6_xu1pw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoygw"]
+atlas = ExtResource("6_xu1pw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5liq"]
+atlas = ExtResource("6_xu1pw")
+region = Rect2(64, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_hoygw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_sbv74")
+"texture": SubResource("AtlasTexture_sbv74")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_hoygw")
+"texture": SubResource("AtlasTexture_hoygw")
 }],
 "loop": 1,
 "name": &"Firing",
@@ -36,10 +45,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_5p8ri")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_l5ihs")
+"texture": SubResource("AtlasTexture_t5liq")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -99,8 +105,8 @@ script = ExtResource("5_ya421")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_hoygw")
-animation = &"Idle"
-frame_progress = 0.057843376
+animation = &"Firing"
+frame_progress = 0.6116434
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=639276191]

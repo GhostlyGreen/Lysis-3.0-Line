@@ -5,44 +5,10 @@
 [ext_resource type="Script" uid="uid://dx4pnoosfo576" path="res://Scripts/Enemies/WBC/movement_rotation.gd" id="2_155e2"]
 [ext_resource type="Script" uid="uid://csu83kqd3pbm4" path="res://Scripts/Enemies/WBC/attack_behavior.gd" id="3_ayots"]
 [ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_lx85r"]
-[ext_resource type="Texture2D" uid="uid://cd8wc6ivtkwir" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/WBC_Cooldown0000.png" id="4_5pf1l"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
 [ext_resource type="Script" uid="uid://bpbjpb4xwx4ks" path="res://Scripts/Enemies/WBC/animation.gd" id="5_d5gl2"]
-[ext_resource type="Texture2D" uid="uid://cctspg83xs77f" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0000.png" id="5_trqse"]
 [ext_resource type="Script" uid="uid://d3hi02ln3bpp7" path="res://Scripts/Enemies/WBC/DashHitbox.gd" id="5_wms1w"]
-[ext_resource type="Texture2D" uid="uid://d4bxfocqkrs74" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Dash/WBC_Dash0001.png" id="6_155e2"]
-[ext_resource type="Texture2D" uid="uid://c8a4xx6snvymi" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/WBC_Charge0000.png" id="7_8oo1g"]
-[ext_resource type="Texture2D" uid="uid://dg2o4f7ssx1bi" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0000.png" id="8_jmffm"]
-[ext_resource type="Texture2D" uid="uid://pytqviwa11vt" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0001.png" id="9_nw8bq"]
-[ext_resource type="Texture2D" uid="uid://5tb6u620ji4r" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0002.png" id="10_ayots"]
-[ext_resource type="Texture2D" uid="uid://c6g6fqaj8qjk8" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0003.png" id="11_d5gl2"]
-[ext_resource type="Texture2D" uid="uid://dskgpalu16uxt" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0004.png" id="12_f0p1s"]
-[ext_resource type="Texture2D" uid="uid://bm7vwnqtpwvst" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0005.png" id="13_dh2xd"]
-[ext_resource type="Texture2D" uid="uid://btbew0av2bijk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0006.png" id="14_f16aw"]
-[ext_resource type="Texture2D" uid="uid://blyf2ufg3ivwk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0007.png" id="15_8e2cn"]
-[ext_resource type="Texture2D" uid="uid://bes7he2r2ap6v" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0008.png" id="16_63e5w"]
-[ext_resource type="Texture2D" uid="uid://bq8mrdg7woblf" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0009.png" id="17_intka"]
-[ext_resource type="Texture2D" uid="uid://b54kpywcgqkgx" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0010.png" id="18_iwl4q"]
-[ext_resource type="Texture2D" uid="uid://dsojo6qoppfce" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0011.png" id="19_je7l8"]
-[ext_resource type="Texture2D" uid="uid://b1ptnlf8ufy85" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0012.png" id="20_kktur"]
-[ext_resource type="Texture2D" uid="uid://c85343um02yfc" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0013.png" id="21_r3hif"]
-[ext_resource type="Texture2D" uid="uid://vvh764lmovjx" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0014.png" id="22_xlm8c"]
-[ext_resource type="Texture2D" uid="uid://cos6gyy78n0m" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0015.png" id="23_xb77r"]
-[ext_resource type="Texture2D" uid="uid://c25ym71wsj1v4" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0016.png" id="24_ipntf"]
-[ext_resource type="Texture2D" uid="uid://bnpsjctvxi60i" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0017.png" id="25_gnq2o"]
-[ext_resource type="Texture2D" uid="uid://bola176k2ikuy" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0018.png" id="26_bcwdl"]
-[ext_resource type="Texture2D" uid="uid://baqkaqbdvoc8s" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0019.png" id="27_aft5l"]
-[ext_resource type="Texture2D" uid="uid://c0dsxk41yrnf4" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0020.png" id="28_6jqqs"]
-[ext_resource type="Texture2D" uid="uid://q5rhv2l66xnw" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0021.png" id="29_23d5j"]
-[ext_resource type="Texture2D" uid="uid://5mfxt0p3vv4c" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0022.png" id="30_rsnli"]
-[ext_resource type="Texture2D" uid="uid://clbrx7i6mhqy0" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0023.png" id="31_elir5"]
-[ext_resource type="Texture2D" uid="uid://mhnffgcrvseo" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0024.png" id="32_lyycs"]
-[ext_resource type="Texture2D" uid="uid://sysrtugfnxsk" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0025.png" id="33_fwqy7"]
-[ext_resource type="Texture2D" uid="uid://1a3mi03otl4p" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0026.png" id="34_vr3it"]
-[ext_resource type="Texture2D" uid="uid://cqtwbu2g2uxll" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0027.png" id="35_yq8yw"]
-[ext_resource type="Texture2D" uid="uid://db15syl5pupan" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0028.png" id="36_dpjjo"]
-[ext_resource type="Texture2D" uid="uid://daeitf628imuc" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0029.png" id="37_x0j6v"]
-[ext_resource type="Texture2D" uid="uid://pem6856gw51c" path="res://Assets/Sprites/Enemy/White Blood Cell/Animations/Idle/WBC_Idle0030.png" id="38_ixqb6"]
+[ext_resource type="Texture2D" uid="uid://bwsetdbnpwy6n" path="res://Assets/Sprites/Enemy/White Blood Cell/WBC.png" id="6_bll6t"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="39_5pf1l"]
 [ext_resource type="Script" uid="uid://bplwsdk63sur2" path="res://Scripts/Enemies/WBC/stats.gd" id="39_trqse"]
 [ext_resource type="Script" uid="uid://cjuvbb4chd855" path="res://Scripts/Enemies/WBC/status_effects.gd" id="42_jmffm"]
@@ -53,11 +19,39 @@
 [ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="48_63e5w"]
 [ext_resource type="AudioStream" uid="uid://c1daebgof76nq" path="res://Assets/Sounds/EnemySFX/WBC/Dash.wav" id="48_f16aw"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_htou6"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4ouh"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47xd"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vu4xp"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nonpd"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtx1y"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rakq1"]
+atlas = ExtResource("6_bll6t")
+region = Rect2(32, 32, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_7hyed"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_5pf1l")
+"texture": SubResource("AtlasTexture_htou6")
 }],
 "loop": 1,
 "name": &"Cooldown",
@@ -65,10 +59,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_trqse")
+"texture": SubResource("AtlasTexture_a4ouh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_155e2")
+"texture": SubResource("AtlasTexture_p47xd")
 }],
 "loop": 1,
 "name": &"Dash",
@@ -76,7 +70,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_8oo1g")
+"texture": SubResource("AtlasTexture_vu4xp")
 }],
 "loop": 1,
 "name": &"DashCharge",
@@ -84,101 +78,83 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_jmffm")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_nw8bq")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_ayots")
+"texture": SubResource("AtlasTexture_vtx1y")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_d5gl2")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_f0p1s")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_dh2xd")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_f16aw")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_8e2cn")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_63e5w")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("17_intka")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("18_iwl4q")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("19_je7l8")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_kktur")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_r3hif")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("22_xlm8c")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("23_xb77r")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("24_ipntf")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("25_gnq2o")
+"texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("26_bcwdl")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("27_aft5l")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("28_6jqqs")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("29_23d5j")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("30_rsnli")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("31_elir5")
+"texture": SubResource("AtlasTexture_rakq1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("32_lyycs")
-}, {
-"duration": 1.0,
-"texture": ExtResource("33_fwqy7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("34_vr3it")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_yq8yw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_dpjjo")
-}, {
-"duration": 1.0,
-"texture": ExtResource("37_x0j6v")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_ixqb6")
+"texture": SubResource("AtlasTexture_rakq1")
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 15.0
+"speed": 7.5
 }]
 
 [sub_resource type="Curve" id="Curve_8e2cn"]
@@ -246,7 +222,7 @@ script = ExtResource("5_d5gl2")
 [node name="Sprite" type="AnimatedSprite2D" parent="Controllers/Animation" unique_id=1721739503]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_7hyed")
-animation = &"Dash"
+animation = &"Idle"
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=1344565501]

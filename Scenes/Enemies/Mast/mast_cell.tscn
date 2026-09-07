@@ -290,8 +290,6 @@ position = Vector2(-8, 0)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_4gg2u")
 animation = &"Close"
-frame = 7
-frame_progress = 1.0
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=1664263811]

@@ -15,6 +15,7 @@ extends CharacterBody2D
 @onready var mitosisCooldown = $Logic/MitosisCooldown
 @onready var decayTick = $Logic/DecayTick
 @onready var mioticDebuff = $Logic/MioticDebuff
+@onready var ghostTimer = $Logic/GhostTime
 
 @onready var Nav2d = $Logic/NavigationAgent2D
 #endregion
@@ -33,9 +34,12 @@ extends CharacterBody2D
 @onready var RSFX = $Audio/Rrelease
 #endregion
  
+const GhostScene = preload("res://Scenes/ghost.tscn")
+
 #region PLAYER VARIABLES
 @export_category("Player Variables")
-@export var speed = 600.0
+@export var base_speed = 600.0
+var speed = base_speed 
 @export var R_health_max = 100.0
 var health_max = R_health_max
 var _health = 100.0
@@ -126,6 +130,7 @@ func _ready():
 func start_dash():
 	if stamina > 0: #  Can you dash?
 		is_dashing = true # Regulatory var -> true
+		ghostTimer.start()
 		stamina -= 1 # Reduce Stamina
 		shiftOut.emit()
 		stamina_changed.emit() # Stamina has changed
@@ -134,6 +139,23 @@ func start_dash():
 		DashSFX.pitch_scale = randf_range(0.85,1.15)
 		DashSFX.play()
 		DashStartVFX.emitting = true
+
+		var tween = create_tween()
+		tween.set_trans(Tween.TRANS_BOUNCE)
+		tween.set_ease(Tween.EASE_OUT)
+
+		var tween2 = create_tween()
+		tween2.set_trans(Tween.TRANS_BACK)
+		tween2.set_ease(Tween.EASE_OUT)
+		
+
+
+
+		scale = Vector2(1.5,0.75)
+		tween.tween_property(self, "scale", Vector2(1.0,1.0), 1.0)
+
+		Camera.zoom = Vector2(0.65,0.65)
+		tween2.tween_property(Camera, "zoom", Vector2(0.75,0.75), 1.0)
 
 func run_i_time():
 	set_deferred("Colision.disabled", true)
@@ -153,9 +175,11 @@ func player_movement(delta):
 		dash_time_elapsed += delta # Updates dash time elapsed
 		dash_velocity *= 0.9 # Exponentially decreases dash velocity
 		velocity = direction * dash_velocity # applies dash movement
-		if dash_velocity < (speed + 400) or dash_time_elapsed > dash_duration: # terminates dash
+		if dash_velocity < (base_speed + 400) or dash_time_elapsed > dash_duration:
 			is_dashing = false
 			Hitbox.disabled = false
+			ghostTimer.stop()
+			
 	else: 
 		velocity = direction * speed # applies movement
 		Sprite.play("Moving")
@@ -212,6 +236,12 @@ func cleave(amount):
 	badge_healthbar.health = health
 	cleaved.emit(amount)  
 # ATTACKS -----------------------------------------
+
+func instance_ghost():
+	var ghost = GhostScene.instantiate()
+	get_tree().current_scene.add_child(ghost)
+	ghost.global_rotation = Sprite.global_rotation
+	ghost.global_position = Sprite.global_position
 
 func M1():
 	const MOUSE1 = preload("res://Scenes/Projectiles/Player/M1/M1Projectile.tscn") # File location of M1 scene
@@ -302,15 +332,20 @@ func Mitosis():
 	decay = true
 	get_tree().current_scene.add_child(new_mob)
 	
-	new_mob.global_position = $Hitboxes/ShootingPoint.global_position
-	#new_mob.global_rotation = $Hitboxes/ShootingPoint.global_rotation # set rotation to rotation of setting point
 	new_mob.global_position = global_position
 	new_mob.miotic = true
 	new_mob.Mitosis_Charges = 0
-	new_mob.mitosisCooldown.start()
-
 	control_mode = ControlMode.FOLLOW
-	new_mob.start_dash()
+	
+	
+	var cam = Camera
+	new_mob.get_node("Visuals/Camera2D").queue_free()   
+	cam.reparent(new_mob)
+	cam.make_current()
+	new_mob.Camera = cam             
+	
+	new_mob.start_dash()   
+	
 	cleave(2)
 	clone = true
 	new_mob.cleave(2)
@@ -320,16 +355,10 @@ func Mitosis():
 	
 	follow_target = new_mob
 	new_mob.Hitbox.disabled = true
-	speed *= 1.35
-	
+	speed *= 1.35   
 	attack_cooldown *= 0.9
-	
 	new_mob.mitosisCooldown.start()
 	
-	# transfer camera
-	var cam = Camera
-	cam.reparent(new_mob)
-	cam.make_current()
 	call_deferred("emit_signal", "MOut")
 	badge.visible = false
 
@@ -417,3 +446,7 @@ func _on_area_2d_area_entered(_area: Area2D) -> void:
 func _on_area_2d_area_exited(_area: Area2D) -> void:
 	chase = true
 #endregion -----------------------------------------------------------------------------------------
+
+
+func _on_ghost_time_timeout() -> void:
+	instance_ghost()
