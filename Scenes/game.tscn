@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bgm01lvao88k" path="res://Scripts/Game/game.gd" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs8snprorc5t1" path="res://Scenes/Player.tscn" id="1_ebmjs"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://dsy5cqt6lt6tw" path="res://Scenes/Enemies/WBC/WhiteBloodCell.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://dsy5cqt6lt6tw" path="res://Scenes/Enemies/WBC/WhiteBloodCell.tscn" id="4_3dryh"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
@@ -55,4 +55,4 @@ visible = false
 color = Color(0.1749846, 0.17498463, 0.17498457, 1)
 blend_mode = 2
 
-[node name="WhiteBloodCell" parent="." unique_id=440618188 instance=ExtResource("5_wowpa")]
+[node name="WhiteBloodCell" parent="." unique_id=440618188 instance=ExtResource("4_3dryh")]

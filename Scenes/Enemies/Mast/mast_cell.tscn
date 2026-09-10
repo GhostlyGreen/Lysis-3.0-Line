@@ -13,11 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://b2b0oksddm2cb" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0000.png" id="19_45mji"]
 [ext_resource type="Texture2D" uid="uid://6rmucr7syvg0" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0001.png" id="20_x8t30"]
 [ext_resource type="Texture2D" uid="uid://do0lted6smotu" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0002.png" id="21_1nxqt"]
+[ext_resource type="AnimationLibrary" uid="uid://ue41ip5bp5t7" path="res://Resources/AnimationLib/Base.res" id="22_1nxqt"]
 [ext_resource type="Texture2D" uid="uid://dle45k0bgd18d" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0003.png" id="22_kn780"]
 [ext_resource type="Texture2D" uid="uid://iy858l6obqe7" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0004.png" id="23_0atar"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="28_0atar"]
 [ext_resource type="AudioStream" uid="uid://be788yxj4u6vm" path="res://Assets/Sounds/EnemySFX/Mast/Dash.wav" id="29_ttcyc"]
-[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="29_vnuh0"]
 [ext_resource type="AudioStream" uid="uid://rombg30n4qx7" path="res://Assets/Sounds/EnemySFX/Mast/MastIndicator.mp3" id="30_gtd82"]
 [ext_resource type="AudioStream" uid="uid://b1qvaxj3a3t3i" path="res://Assets/Sounds/EnemySFX/Mast/DashIndicator.wav" id="31_ttcyc"]
 [ext_resource type="Script" uid="uid://del08il4re1xy" path="res://Scripts/Enemies/Mast Cell/stats.gd" id="32_jt81g"]
@@ -289,7 +289,9 @@ texture_filter = 1
 position = Vector2(-8, 0)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_4gg2u")
-animation = &"Close"
+animation = &"Open"
+frame = 4
+frame_progress = 1.0
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=1664263811]
@@ -462,6 +464,13 @@ color = Color(0.34509805, 0.13725491, 0.54901963, 1)
 range_item_cull_mask = 127
 texture = SubResource("GradientTexture2D_gtd82")
 
+[node name="AnimationPlayerHolder" type="Node" parent="Visuals" unique_id=1749563877]
+
+[node name="Animation1" type="AnimationPlayer" parent="Visuals/AnimationPlayerHolder" unique_id=195976893]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries/Base = ExtResource("22_1nxqt")
+
 [node name="Audio" type="Node2D" parent="." unique_id=1648287182]
 unique_name_in_owner = true
 position = Vector2(8, 0)
@@ -472,7 +481,7 @@ stream = ExtResource("29_ttcyc")
 attenuation = 0.75
 
 [node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1606008613]
-stream = ExtResource("29_vnuh0")
+volume_db = -16.0
 max_distance = 8100.0
 attenuation = 1.0717726e-05
 

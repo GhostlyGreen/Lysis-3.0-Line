@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://e8ythn4cq8c5" path="res://Scripts/Enemies/WBC/controllers.gd" id="2_8oo1g"]
 [ext_resource type="Script" uid="uid://dx4pnoosfo576" path="res://Scripts/Enemies/WBC/movement_rotation.gd" id="2_155e2"]
 [ext_resource type="Script" uid="uid://csu83kqd3pbm4" path="res://Scripts/Enemies/WBC/attack_behavior.gd" id="3_ayots"]
-[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_lx85r"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
 [ext_resource type="Script" uid="uid://bpbjpb4xwx4ks" path="res://Scripts/Enemies/WBC/animation.gd" id="5_d5gl2"]
 [ext_resource type="Script" uid="uid://d3hi02ln3bpp7" path="res://Scripts/Enemies/WBC/DashHitbox.gd" id="5_wms1w"]
 [ext_resource type="Texture2D" uid="uid://bwsetdbnpwy6n" path="res://Assets/Sprites/Enemy/White Blood Cell/WBC.png" id="6_bll6t"]
+[ext_resource type="AnimationLibrary" uid="uid://ue41ip5bp5t7" path="res://Resources/AnimationLib/Base.res" id="15_bll6t"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="39_5pf1l"]
 [ext_resource type="Script" uid="uid://bplwsdk63sur2" path="res://Scripts/Enemies/WBC/stats.gd" id="39_trqse"]
 [ext_resource type="Script" uid="uid://cjuvbb4chd855" path="res://Scripts/Enemies/WBC/status_effects.gd" id="42_jmffm"]
@@ -253,7 +253,6 @@ wait_time = 0.35
 
 [node name="Hitbox" type="Area2D" parent="Combat" unique_id=543930494 groups=["Enemy"]]
 unique_name_in_owner = true
-visible = false
 collision_mask = 128
 script = ExtResource("4_wrhn8")
 
@@ -304,6 +303,9 @@ one_shot = true
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1037245016]
 
+[node name="Ghost_Timer" type="Timer" parent="Visuals" unique_id=635560469]
+wait_time = 0.05
+
 [node name="EnemyUiBadge" parent="Visuals" unique_id=1404899375 instance=ExtResource("39_5pf1l")]
 offset_left = -168.0
 offset_top = -144.0
@@ -313,6 +315,13 @@ script = ExtResource("47_8e2cn")
 label_settings = ExtResource("48_63e5w")
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=105198277]
+
+[node name="AnimationPlayerHolder" type="Node" parent="Visuals" unique_id=982503206]
+
+[node name="Animation1" type="AnimationPlayer" parent="Visuals/AnimationPlayerHolder" unique_id=1091476687]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries/Base = ExtResource("15_bll6t")
 
 [node name="Audio" type="Node2D" parent="." unique_id=1340293530]
 unique_name_in_owner = true
@@ -326,7 +335,7 @@ stream = ExtResource("48_f16aw")
 volume_db = -6.0
 
 [node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1930192345]
-stream = ExtResource("3_lx85r")
+volume_db = -16.0
 attenuation = 0.02368307
 
 [connection signal="velocity_computed" from="Controllers/Movement_Rotation/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
@@ -336,3 +345,4 @@ attenuation = 0.02368307
 [connection signal="timeout" from="Stats/RstaminaRegen" to="Stats" method="_on_rstamina_regen_timeout"]
 [connection signal="timeout" from="StatusEffects/PoisonTick" to="StatusEffects" method="_on_poison_tick_timeout"]
 [connection signal="timeout" from="StatusEffects/Poison" to="StatusEffects" method="_on_poison_timeout"]
+[connection signal="timeout" from="Visuals/Ghost_Timer" to="Controllers/Attack_Behavior" method="_on_ghost_timer_timeout"]

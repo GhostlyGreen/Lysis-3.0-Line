@@ -37,7 +37,6 @@
 [ext_resource type="Texture2D" uid="uid://cnhthmddtthvk" path="res://Assets/Sprites/Player/Move/frame0010.png" id="29_fvoow"]
 [ext_resource type="Texture2D" uid="uid://dmcj64x16q506" path="res://Assets/Sprites/Player/Move/frame0011.png" id="30_v5fqo"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="32_hkrn1"]
-[ext_resource type="PackedScene" uid="uid://ckg722gs1jrp6" path="res://Scenes/ghost.tscn" id="32_wpo1r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8n0"]
 radius = 11.0
@@ -45,6 +44,61 @@ height = 72.611206
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yoq75"]
 radius = 320.09998
+
+[sub_resource type="Animation" id="Animation_hkrn1"]
+resource_name = "IFrames"
+length = 0.16667000869251786
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wpo1r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pqity"]
+resource_name = "TakeDamage"
+length = 0.03333666840530932
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pqity"]
+_data = {
+&"IFrames": SubResource("Animation_hkrn1"),
+&"RESET": SubResource("Animation_wpo1r"),
+&"TakeDamage": SubResource("Animation_pqity")
+}
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_o3h8g"]
 animations = [{
@@ -245,6 +299,9 @@ wait_time = 0.035
 [node name="Visuals" type="Node2D" parent="." unique_id=936419506]
 position = Vector2(0, -10)
 
+[node name="Animations" type="AnimationPlayer" parent="Visuals" unique_id=1298704794]
+libraries/ = SubResource("AnimationLibrary_pqity")
+
 [node name="Sprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1855767286]
 texture_filter = 1
 position = Vector2(0, 10)
@@ -264,8 +321,6 @@ lifetime = 0.75
 one_shot = true
 explosiveness = 0.65
 process_material = SubResource("ParticleProcessMaterial_miouo")
-
-[node name="Ghost" parent="Visuals" unique_id=1457336780 instance=ExtResource("32_wpo1r")]
 
 [node name="PlayerHealthbar" parent="Visuals" unique_id=585970584 instance=ExtResource("8_bhhdu")]
 z_index = -1

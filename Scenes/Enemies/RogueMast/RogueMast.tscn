@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://cwfmm56ig6kuo" path="res://Scripts/Enemies/RougeMast/dashcontrol.gd" id="3_6gy46"]
 [ext_resource type="Script" uid="uid://bqkcjvkq3poos" path="res://Scripts/Enemies/RougeMast/scatter_laser.gd" id="3_hkcji"]
 [ext_resource type="Texture2D" uid="uid://byhsvmmlq6el1" path="res://Assets/VFX/Original/GeneralBubble.png" id="4_2h73e"]
-[ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="4_crknp"]
 [ext_resource type="Script" uid="uid://calvtm1vhw5r7" path="res://Scripts/Enemies/RougeMast/sustain_laser_control.gd" id="4_owkwg"]
 [ext_resource type="Script" uid="uid://crrlw8jimbqux" path="res://Scenes/Enemies/RogueMast/sweep_laser.gd" id="4_qwuw4"]
 [ext_resource type="Script" uid="uid://cmpjm5c35qqcf" path="res://Scripts/Enemies/RougeMast/scatter_indicator.gd" id="4_t83en"]
@@ -573,7 +572,7 @@ unique_name_in_owner = true
 script = ExtResource("32_dqvr5")
 
 [node name="Hitsound" type="AudioStreamPlayer2D" parent="Audio" unique_id=1970638102]
-stream = ExtResource("4_crknp")
+volume_db = -16.0
 
 [node name="DashIndicator" type="AudioStreamPlayer2D" parent="Audio" unique_id=293739936]
 stream = ExtResource("34_40hgl")

@@ -5,6 +5,7 @@ extends Node
 @onready var RstaminaRegen = $RstaminaRegen
 @onready var audioplayer = %Audio
 @onready var healthbar = $"../Visuals/EnemyUiBadge/Panel/OuterMargin/StatusHealth/Healthbar"
+@onready var hurt = %Animation1
 
 @export_category("Health")
 @export var max_health: int = 100
@@ -84,6 +85,10 @@ signal MstaminaChanged(New_Mstamina)
 signal RstaminaChanged(New_Rstamina)
 signal HealthChanged(New_Health)
 
+const SCALE = 0.0005
+const MIN_FREEZE = 0.005
+const MAX_FREEZE = 0.15
+
 func _ready():
 	MstaminaChanged.connect(_on_Mstamina_changed)
 	RstaminaChanged.connect(_on_Rstamina_changed)
@@ -93,11 +98,21 @@ func _ready():
 	if Rstamina < Rstamina_max:
 		RstaminaRegen.start(Rstamina_regen_time)
 
+func get_hitstop_time(damage:float) -> float:
+	var t = clamp(sqrt(damage) * SCALE, MIN_FREEZE, MAX_FREEZE)
+	return t 
+
 func take_damage(amount):
 	health -= amount
 	if amount > 0:
 			took_damage.emit(amount)
+			Engine.time_scale = 0.02
 			audioplayer.play_sound(audioplayer.hitsound)
+			hurt.play("Base/TakeDamage")
+			await get_tree().create_timer(get_hitstop_time(amount), true, false, true).timeout # ignore_time_scale = true
+			Engine.time_scale = 1.0
+
+			
 	if health <= 0:
 		Died.emit()
 func heal(amount):

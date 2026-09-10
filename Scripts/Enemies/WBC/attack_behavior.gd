@@ -4,17 +4,24 @@ extends Node2D
 @onready var controllers = %Controllers
 @onready var movement = %Movement_Rotation
 @onready var animation = %Animation
+
 @onready var Audio = %Audio
+
+
 
 @onready var hitbox = $"../../Combat/Hitbox/Hitboxshape"
 @onready var dash_hitbox = $"../../Combat/DashHitbox/Dashhitboxshape"
+@onready var ghost_time = $"../../Visuals/Ghost_Timer"
 
 @onready var WBC = get_parent().get_parent()
+
+
 
 var is_dashing = false
 var dash_time_elapsed = 0.0
 
 func start_dash():
+
 	if controllers.target == null:
 		return
 
@@ -31,6 +38,7 @@ func start_dash():
 	movement.movement_locked = true
 	await get_tree().create_timer(0.3).timeout
 	
+	ghost_time.start()
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BOUNCE)
 	tween.set_ease(Tween.EASE_OUT)
@@ -61,6 +69,7 @@ func _physics_process(delta: float) -> void:
 			animation.hide_dash_particles()
 			dash_hitbox.disabled = true
 			movement.movement_locked = true
+			ghost_time.stop()
 			animation.play_animation("Cooldown")
 			await get_tree().create_timer(0.25).timeout
 			movement.movement_locked = false

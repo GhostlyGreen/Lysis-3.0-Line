@@ -19,7 +19,7 @@ func explode():
 	projectile_sprite.visible = false
 	play_impact_sound()
 	await get_tree().process_frame
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2, true, false, true).timeout
 	queue_free() # removes child
 
 func _ready():
@@ -28,7 +28,7 @@ func _ready():
 	look_at(target) # rotation and alignment
 	
 	collision.disabled = true
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.05, true, false, true).timeout
 	collision.disabled = false
 	# makes sure projectile doesnt colide with player
 func _on_impact_detector_body_entered(body: Node2D) -> void:
@@ -37,7 +37,7 @@ func _on_impact_detector_body_entered(body: Node2D) -> void:
 	else: 
 		collision.set_disabled(false)
 		speed = 0
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.1, true, false, true).timeout
 		collision.set_disabled(true)
 		explode()
 

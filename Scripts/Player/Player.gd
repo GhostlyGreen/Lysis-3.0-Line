@@ -109,6 +109,8 @@ signal cleaved
 
 @onready var badge_healthbar = $Visuals/CanvasLayer/PlayerHealthbar/Panel/OuterMargin/StatusHealthSkill/Healthbar
 @onready var badge = $Visuals/CanvasLayer
+@onready var Animations = $Visuals/Animations
+
 
 signal m2Out
 signal shiftOut
@@ -118,6 +120,9 @@ signal rOut
 #region FUNCTIONS #---------------------------------------------------------------------------------
 
 # LIFE CYCLE ---------------------------------------
+
+
+
 
 func _ready():
 	healthbar.init_health(health)
@@ -129,6 +134,10 @@ func _ready():
 
 func start_dash():
 	if stamina > 0: #  Can you dash?
+		Engine.time_scale = 0.05
+		await get_tree().create_timer(0.05, true, false, true).timeout
+		Engine.time_scale = 1.0
+		
 		is_dashing = true # Regulatory var -> true
 		ghostTimer.start()
 		stamina -= 1 # Reduce Stamina
@@ -160,9 +169,11 @@ func start_dash():
 func run_i_time():
 	set_deferred("Colision.disabled", true)
 	can_take_damage = false
+	Animations.play("IFrames")
 	await get_tree().create_timer(I_Time).timeout
 	set_deferred("Colision.disabled", false)
 	can_take_damage = true
+	Animations.play("RESET")
 
 func player_movement(delta):
 	var direction = Input.get_vector("move_left","move_right","move_up","move_down") # Gets velocity vector
@@ -171,11 +182,13 @@ func player_movement(delta):
 		# Dash Logic
 	if Input.is_action_just_pressed("Shift"): # Calls dash function
 		start_dash()
-	if is_dashing: 
-		dash_time_elapsed += delta # Updates dash time elapsed
-		dash_velocity *= 0.9 # Exponentially decreases dash velocity
-		velocity = direction * dash_velocity # applies dash movement
-		if dash_velocity < (base_speed + 400) or dash_time_elapsed > dash_duration:
+	if is_dashing:
+		dash_time_elapsed += delta
+		var decay_rate = 0.95 if miotic else 0.9
+		var end_threshold = speed + 400 if miotic else base_speed + 400
+		dash_velocity *= decay_rate
+		velocity = direction * dash_velocity
+		if dash_velocity < end_threshold or dash_time_elapsed > dash_duration:
 			is_dashing = false
 			Hitbox.disabled = false
 			ghostTimer.stop()
@@ -239,6 +252,7 @@ func cleave(amount):
 
 func instance_ghost():
 	var ghost = GhostScene.instantiate()
+	
 	get_tree().current_scene.add_child(ghost)
 	ghost.global_rotation = Sprite.global_rotation
 	ghost.global_position = Sprite.global_position
