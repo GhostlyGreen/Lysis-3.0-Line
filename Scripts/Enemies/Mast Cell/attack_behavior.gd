@@ -89,8 +89,8 @@ func M2_open():
 	await get_tree().create_timer(stats.laser_warmup).timeout
 	animation.animation_state = animation.AnimationStates.OPEN
 	movement.rotation_locked = true ### NOTE CONNECT THIS TO THE SPRITE ROTATION
-	await animation.step 
-	M2()
+	#await animation.step 
+	#M2()
 
 func M2(): # Ranged
 	audioplayer.play_sound(audioplayer.laser)
@@ -106,7 +106,7 @@ func M2(): # Ranged
 	stats.spend_Rstamina(4)
 	stats.attack_mode = stats.AttackModes.IDLE
 	animation.animation_state = animation.AnimationStates.CLOSE
-	await animation.step 
+	
 	stats.speed *= 2
 	movement.movement_locked = false
 	stats.attack_reset()

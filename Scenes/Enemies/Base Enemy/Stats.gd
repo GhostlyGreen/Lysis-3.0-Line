@@ -1,5 +1,5 @@
-class_name Stats
 extends Node
+class_name Stats
 
 @onready var MstaminaRegen = $MstaminaRegen
 @onready var RstaminaRegen = $RstaminaRegen
