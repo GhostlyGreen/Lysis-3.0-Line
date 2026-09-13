@@ -5,6 +5,7 @@ extends Node2D
 @onready var movement = %Movement_Rotation
 @onready var animation = %Animation
 @onready var audioplayer = %Audio
+@onready var animationPlayer = %Animation1
 
 @onready var hitbox_script = $"../../Combat/Hitboxes/Hitbox"
 
@@ -98,8 +99,9 @@ func M2(): # Ranged
 	M2laser.is_casting = true
 	movement.movement_locked = true
 	movement.recoil(1500)
-	await get_tree().create_timer(0.25).timeout
+	animation.animation_state = animation.AnimationStates.CLOSE
 	
+func M2_reset():
 	M2laser.is_casting = false
 	stats.warming_up = false
 	movement.rotation_locked = false

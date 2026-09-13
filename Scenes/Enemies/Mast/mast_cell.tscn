@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dle45k0bgd18d" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0003.png" id="22_kn780"]
 [ext_resource type="Texture2D" uid="uid://iy858l6obqe7" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0004.png" id="23_0atar"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="28_0atar"]
+[ext_resource type="AudioStream" uid="uid://dqm3qo73tqlwr" path="res://Assets/Sounds/EnemySFX/Mast/wind.mp3" id="28_kn780"]
 [ext_resource type="AudioStream" uid="uid://be788yxj4u6vm" path="res://Assets/Sounds/EnemySFX/Mast/Dash.wav" id="29_ttcyc"]
 [ext_resource type="AudioStream" uid="uid://rombg30n4qx7" path="res://Assets/Sounds/EnemySFX/Mast/MastIndicator.mp3" id="30_gtd82"]
 [ext_resource type="AudioStream" uid="uid://b1qvaxj3a3t3i" path="res://Assets/Sounds/EnemySFX/Mast/DashIndicator.wav" id="31_ttcyc"]
@@ -341,6 +342,34 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4, 6]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%Attack_Behavior")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"M2_reset"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%Audio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_wind"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_gtd82"]
 resource_name = "Dash"
@@ -439,6 +468,20 @@ tracks/2/keys = {
 "values": [{
 "args": [],
 "method": &"M2"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%Audio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_wind"
 }]
 }
 
@@ -664,6 +707,14 @@ libraries/Base = ExtResource("22_1nxqt")
 libraries/Mast = SubResource("AnimationLibrary_kn780")
 speed_scale = 0.5
 
+[node name="FXAnim" type="AnimationPlayer" parent="Visuals/AnimationPlayerHolder" unique_id=42496577]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_1nxqt")
+libraries/Base = ExtResource("22_1nxqt")
+libraries/Mast = SubResource("AnimationLibrary_kn780")
+speed_scale = 0.5
+
 [node name="Audio" type="Node2D" parent="." unique_id=1648287182]
 unique_name_in_owner = true
 position = Vector2(8, 0)
@@ -691,6 +742,9 @@ attenuation = 0.75
 stream = ExtResource("33_v14t5")
 volume_db = -18.0
 attenuation = 0.75
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=1251626675]
+stream = ExtResource("28_kn780")
 
 [connection signal="velocity_computed" from="Controllers/Movement_Rotation/NavigationAgent2D" to="Controllers/Movement_Rotation" method="_on_navigation_agent_2d_velocity_computed"]
 [connection signal="animation_finished" from="Controllers/Animation/Sprite" to="Controllers/Animation" method="_on_sprite_animation_finished"]

@@ -318,7 +318,7 @@ label_settings = ExtResource("48_63e5w")
 
 [node name="AnimationPlayerHolder" type="Node" parent="Visuals" unique_id=982503206]
 
-[node name="Animation1" type="AnimationPlayer" parent="Visuals/AnimationPlayerHolder" unique_id=1091476687]
+[node name="FXAnim" type="AnimationPlayer" parent="Visuals/AnimationPlayerHolder" unique_id=1091476687]
 unique_name_in_owner = true
 root_node = NodePath("../..")
 libraries/Base = ExtResource("15_bll6t")
