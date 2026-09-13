@@ -5,6 +5,7 @@ extends Node2D
 @onready var movement = %Movement_Rotation
 @onready var animation = %Animation
 @onready var audioplayer = %Audio
+@onready var animationPlayer = %Animation1
 
 @onready var hitbox_script = $"../../Combat/Hitboxes/Hitbox"
 
@@ -89,8 +90,8 @@ func M2_open():
 	await get_tree().create_timer(stats.laser_warmup).timeout
 	animation.animation_state = animation.AnimationStates.OPEN
 	movement.rotation_locked = true ### NOTE CONNECT THIS TO THE SPRITE ROTATION
-	await animation.step 
-	M2()
+	#await animation.step 
+	#M2()
 
 func M2(): # Ranged
 	audioplayer.play_sound(audioplayer.laser)
@@ -98,15 +99,16 @@ func M2(): # Ranged
 	M2laser.is_casting = true
 	movement.movement_locked = true
 	movement.recoil(1500)
-	await get_tree().create_timer(0.25).timeout
+	animation.animation_state = animation.AnimationStates.CLOSE
 	
+func M2_reset():
 	M2laser.is_casting = false
 	stats.warming_up = false
 	movement.rotation_locked = false
 	stats.spend_Rstamina(4)
 	stats.attack_mode = stats.AttackModes.IDLE
 	animation.animation_state = animation.AnimationStates.CLOSE
-	await animation.step 
+	
 	stats.speed *= 2
 	movement.movement_locked = false
 	stats.attack_reset()

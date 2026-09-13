@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Director_enemy_card" format=3 uid="uid://qqj2ry3rbnhe"]
+
+[ext_resource type="Script" uid="uid://dm5nca7xkfh26" path="res://Scripts/Game/DirectorEnemyCard.gd" id="1_je1rq"]
+[ext_resource type="PackedScene" uid="uid://dsy5cqt6lt6tw" path="res://Scenes/Enemies/WBC/WhiteBloodCell.tscn" id="1_m5am4"]
+
+[resource]
+script = ExtResource("1_je1rq")
+scene = ExtResource("1_m5am4")
+weight = 50.0
+metadata/_custom_type_script = "uid://dm5nca7xkfh26"

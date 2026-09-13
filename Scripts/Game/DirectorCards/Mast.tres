@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Director_enemy_card" format=3 uid="uid://cj6tehti35m31"]
+
+[ext_resource type="PackedScene" uid="uid://doc7wv6xey4ck" path="res://Scenes/Enemies/Mast/mast_cell.tscn" id="1_jb8dt"]
+[ext_resource type="Script" uid="uid://dm5nca7xkfh26" path="res://Scripts/Game/DirectorEnemyCard.gd" id="1_womig"]
+
+[resource]
+script = ExtResource("1_womig")
+scene = ExtResource("1_jb8dt")
+weight = 20.0
+cost = 4
+metadata/_custom_type_script = "uid://dm5nca7xkfh26"

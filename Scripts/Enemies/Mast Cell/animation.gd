@@ -11,6 +11,8 @@ extends Node2D
 @onready var hitbox = $"../../Combat/Hitboxes/Hitbox/CollisionShape2D"
 @onready var firing_hitbox = $"../../Combat/Hitboxes/FiringHitbox/CollisionShape2D"
 
+@onready var animation = %Animation1
+
 signal indicator_step
 signal step
 
@@ -25,23 +27,23 @@ var animation_state: AnimationStates = AnimationStates.IDLE:
 func _on_animation_state_changed(state: AnimationStates) -> void:
 	match state:
 		AnimationStates.IDLE:
-			sprite.play("Idle - PLACEHOLDER")
+			animation.play("Mast/Idle")
 		AnimationStates.OPEN:
-			sprite.play("Open")
+			animation.play("Mast/Open")
 			hitbox.disabled = true
 			firing_hitbox.disabled = false
 		AnimationStates.CLOSE:
-			sprite.play("Close")
+			animation.play("Mast/Close")
 			hitbox.disabled = false
 			firing_hitbox.disabled = true
 		AnimationStates.INDICATE:
 			dash_indicator.visible = true
 			dash_indicator.play("default")
-			sprite.play("Idle - PLACEHOLDER")
+			animation.play("Mast/Idle")
 		AnimationStates.DASH:
 			dash_indicator.visible = false
 			dash_indicator.pause()
-			sprite.play("Dash")
+			animation.play("Mast/Dash")
 
 func _process(delta: float) -> void:
 	if movement.movement_locked == false and movement.rotation_locked == false:

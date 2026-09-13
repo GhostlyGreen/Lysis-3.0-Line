@@ -1,11 +1,11 @@
-class_name Stats
 extends Node
+class_name Stats
 
 @onready var MstaminaRegen = $MstaminaRegen
 @onready var RstaminaRegen = $RstaminaRegen
 @onready var audioplayer = %Audio
 @onready var healthbar = $"../Visuals/EnemyUiBadge/Panel/OuterMargin/StatusHealth/Healthbar"
-@onready var hurt = %Animation1
+@onready var hurt = %FXAnim
 
 @export_category("Health")
 @export var max_health: int = 100

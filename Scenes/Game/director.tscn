@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bwa78r7iclv3q"]
+
+[ext_resource type="Script" uid="uid://cddwt6oqutftl" path="res://Scripts/Game/director.gd" id="1_4tm5c"]
+
+[node name="EnemyDirector" type="Node2D" unique_id=26551003]
+script = ExtResource("1_4tm5c")
+
+[node name="CreditTimer" type="Timer" parent="." unique_id=1579329351]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1035658468]
+wait_time = 5.0
+
+[connection signal="timeout" from="CreditTimer" to="." method="_on_credit_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
