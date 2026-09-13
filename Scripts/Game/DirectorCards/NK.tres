@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Director_enemy_card" format=3 uid="uid://c36gwpjfrxvr"]
+
+[ext_resource type="Script" uid="uid://dm5nca7xkfh26" path="res://Scripts/Game/DirectorEnemyCard.gd" id="1_gwaii"]
+[ext_resource type="PackedScene" uid="uid://cww88wltd11do" path="res://Scenes/Enemies/NK/nk_cell.tscn" id="1_pifeg"]
+
+[resource]
+script = ExtResource("1_gwaii")
+scene = ExtResource("1_pifeg")
+weight = 35.0
+cost = 2
+metadata/_custom_type_script = "uid://dm5nca7xkfh26"

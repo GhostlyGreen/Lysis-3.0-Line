@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bgm01lvao88k" path="res://Scripts/Game/game.gd" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs8snprorc5t1" path="res://Scenes/Player.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://dowgha10t44l6" path="res://Scripts/Game/Level1EnemyDirector.gd" id="2_3dryh"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://cww88wltd11do" path="res://Scenes/Enemies/NK/nk_cell.tscn" id="4_3dryh"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
@@ -26,6 +26,16 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(
 position = Vector2(1002, 505)
 script = ExtResource("1_3dryh")
 
+[node name="EnemyDirector" type="Node2D" parent="." unique_id=232745083]
+script = ExtResource("2_3dryh")
+
+[node name="CreditTimer" type="Timer" parent="EnemyDirector" unique_id=182770502]
+autostart = true
+
+[node name="SpawnTimer" type="Timer" parent="EnemyDirector" unique_id=649551637]
+wait_time = 5.0
+autostart = true
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2100272676]
 environment = SubResource("Environment_1l0tm")
 
@@ -47,12 +57,8 @@ navigation_polygon = SubResource("NavigationPolygon_i6g32")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1221216715]
 stream = ExtResource("3_wrm1d")
-volume_db = -80.0
+volume_db = -16.0
 autoplay = true
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1966469734]
-visible = false
-color = Color(0.1749846, 0.17498463, 0.17498457, 1)
-blend_mode = 2
-
-[node name="NKCell" parent="." unique_id=1114206456 instance=ExtResource("4_3dryh")]
+[connection signal="timeout" from="EnemyDirector/CreditTimer" to="EnemyDirector" method="_on_credit_timer_timeout"]
+[connection signal="timeout" from="EnemyDirector/SpawnTimer" to="EnemyDirector" method="_on_spawn_timer_timeout"]
