@@ -4,13 +4,15 @@ class_name enemy_director
 @onready var level = get_tree().current_scene
 @onready var player = get_parent().get_node("Player")
 @onready var credit_timer = $CreditTimer
-var credit_timer_duration
+var credit_timer_duration = 3
 var credit_regen_amount = 1
 var credit_scale_factor := 1.0
 
 var credits := 2
 
 @onready var spawn_timer = $SpawnTimer
+@onready var label = $CanvasLayer/RichTextLabel
+
 var spawn_timer_duration
 const SPAWNTIMER_MIN = 9.0
 const SPAWNTIMER_MAX = 20.0
@@ -25,7 +27,8 @@ const MAX_RADIUS = 1200
 var Enemies = [
 	]
 
-
+func _ready() -> void:
+	credit_timer.wait_time = credit_timer_duration
 func choose_cards(pool):
 	var total_weight := 0.0
 	for card in pool:
@@ -61,6 +64,7 @@ func spawn_enemies():
 		var enemy_instance = enemy.scene.instantiate()
 		level.add_child(enemy_instance)
 		enemy_instance.global_position = location
+	label.text = str(credits) 
 
 func get_spawn_position() -> Vector2:
 	var angle = randf() * TAU
@@ -68,8 +72,9 @@ func get_spawn_position() -> Vector2:
 	return player.global_position + Vector2(cos(angle), sin(angle)) * radius
 
 func _on_credit_timer_timeout() -> void:
-	credits += int(2 * credit_scale_factor)
-	credit_scale_factor += 0.25
+	credits += int(1 * credit_scale_factor)
+	credit_scale_factor += 0.05
+	label.text = str(credits) 
 
 
 func _on_spawn_timer_timeout() -> void:

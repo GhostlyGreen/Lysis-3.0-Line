@@ -4,7 +4,10 @@ const WBC = preload("res://Scripts/Game/DirectorCards/WBC.tres")
 const NK = preload("res://Scripts/Game/DirectorCards/NK.tres")
 const MAST = preload("res://Scripts/Game/DirectorCards/Mast.tres")
 
+
+
 func _ready() -> void:
+	super()
 	Enemies.append(WBC)
 	Enemies.append(NK)
 	Enemies.append(MAST)

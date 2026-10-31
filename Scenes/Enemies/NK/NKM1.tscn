@@ -43,6 +43,7 @@ fill_from = Vector2(0.5, 0.5)
 collision_layer = 2
 collision_mask = 128
 script = ExtResource("1_qciaf")
+speed = 3500
 max_range = 3000
 metadata/_custom_type_script = "uid://dj20exu4eds0a"
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dy7irewcuads"
+path="res://.godot/imported/PierceM1.mp3-466f9550c1a84250b371cb65ce57c4e0.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Player SFX/PierceM1.mp3"
+dest_files=["res://.godot/imported/PierceM1.mp3-466f9550c1a84250b371cb65ce57c4e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

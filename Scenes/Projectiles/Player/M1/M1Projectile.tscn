@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bbyj8llafcird" path="res://Assets/Sprites/m1Default.png" id="2_htr3b"]
 [ext_resource type="Script" uid="uid://bwigqosw4cp8y" path="res://Scripts/Projectiles/Player/M1/M1hitbox.gd" id="3_htr3b"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="4_pr2bp"]
+[ext_resource type="Script" uid="uid://dsmprahebq0sb" path="res://Scenes/Projectiles/Player/M1/gpu_particles_2d_2.gd" id="5_0l7xe"]
+[ext_resource type="AudioStream" uid="uid://dy7irewcuads" path="res://Assets/Sounds/Player SFX/PierceM1.mp3" id="6_txkru"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md71n"]
 radius = 8.0
@@ -26,6 +28,34 @@ scale_max = 3.0
 scale_curve = SubResource("CurveTexture_0l7xe")
 color = Color(0.61960787, 0.89411765, 0.70980394, 1)
 
+[sub_resource type="Curve" id="Curve_txkru"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.4885845, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_txkru"]
+curve = SubResource("Curve_txkru")
+
+[sub_resource type="Curve" id="Curve_0l7xe"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56060606, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_181wt"]
+curve = SubResource("Curve_0l7xe")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_181wt"]
+particle_flag_disable_z = true
+spread = 25.0
+initial_velocity_min = 250.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+damping_min = 100.00001
+damping_max = 1000.00006
+scale_min = 0.5
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_181wt")
+color = Color(0.61960787, 0.89411765, 0.70980394, 1)
+alpha_curve = SubResource("CurveTexture_txkru")
+
 [sub_resource type="Gradient" id="Gradient_pr2bp"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
@@ -43,6 +73,7 @@ collision_layer = 2
 script = ExtResource("1_et8fp")
 player = true
 speed = 1250
+max_range = 3000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=235442897]
 texture_filter = 1
@@ -84,9 +115,30 @@ randomness = 1.0
 collision_base_size = 0.0
 process_material = SubResource("ParticleProcessMaterial_vinku")
 
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=414496904 groups=["Marking"]]
+self_modulate = Color(3.2944162, 3.2944162, 3.2944162, 1)
+position = Vector2(-16, 0)
+rotation = -3.1415925
+emitting = false
+amount = 10
+texture = ExtResource("4_pr2bp")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_181wt")
+script = ExtResource("5_0l7xe")
+
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1131350819]
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 color = Color(0.3372549, 0.7490196, 0.6117647, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_0l7xe")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1146939762]
+stream = ExtResource("6_txkru")
+bus = &"SFX"
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

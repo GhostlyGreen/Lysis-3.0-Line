@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://xrl00w6eqfgd" path="res://Scripts/impact_detector.gd" id="4_y7thy"]
 [ext_resource type="AudioStream" uid="uid://kaxvykh2hacd" path="res://Assets/Sounds/Player SFX/Rexplode.mp3" id="5_85ob8"]
 [ext_resource type="Texture2D" uid="uid://cgif5tkjd0ite" path="res://Assets/Sprites/VFX/PoisonBubble.png" id="6_204ey"]
-[ext_resource type="Texture2D" uid="uid://cenqjeak6n155" path="res://Assets/VFX/Original/BubbleVFX.png" id="7_tcx4a"]
+[ext_resource type="Texture2D" uid="uid://ynjy2q61ktii" path="res://Assets/Sprites/VFX/bUBBLEAlt.png" id="7_tcx4a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ye7aq"]
 radius = 173.04623
@@ -27,24 +27,34 @@ spread = 180.0
 initial_velocity_min = 1000.0
 initial_velocity_max = 2000.0
 gravity = Vector3(0, 0, 0)
+damping_min = 1000.00006
+damping_max = 2500.0
 scale_max = 10.0
 scale_curve = SubResource("CurveTexture_iaaju")
 
-[sub_resource type="Curve" id="Curve_iaaju"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+[sub_resource type="Gradient" id="Gradient_iaaju"]
+colors = PackedColorArray(0.09019608, 0.43137255, 0.019607844, 1, 0.39215687, 0.6627451, 0.15686275, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_204ey"]
+gradient = SubResource("Gradient_iaaju")
+
+[sub_resource type="Curve" id="Curve_204ey"]
+_data = [Vector2(0, 1), 0.0, -2.3926175, 0, 0, Vector2(1, 0), 0.21940196, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_wp38b"]
-curve = SubResource("Curve_iaaju")
+[sub_resource type="CurveTexture" id="CurveTexture_tcx4a"]
+curve = SubResource("Curve_204ey")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2gxef"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iaaju"]
 particle_flag_disable_z = true
 spread = 180.0
-initial_velocity_min = 1000.0
-initial_velocity_max = 2000.0
+initial_velocity_max = 1000.0
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 1.0000001
 gravity = Vector3(0, 0, 0)
-scale_min = 0.25
-scale_curve = SubResource("CurveTexture_wp38b")
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_tcx4a")
+color_ramp = SubResource("GradientTexture1D_204ey")
 
 [sub_resource type="Gradient" id="Gradient_tcx4a"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -65,6 +75,7 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_204ey")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=393841427 groups=["Poisoning"]]
+visible = false
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("3_ye7aq")
@@ -76,6 +87,7 @@ shape = SubResource("CircleShape2D_ye7aq")
 disabled = true
 
 [node name="Impact_Detector" type="Area2D" parent="." unique_id=286930256 groups=["Poisoning"]]
+visible = false
 collision_layer = 0
 script = ExtResource("4_y7thy")
 damage = 5
@@ -88,7 +100,7 @@ shape = SubResource("CircleShape2D_y7thy")
 stream = ExtResource("5_85ob8")
 
 [node name="ExplosionVFX1" type="GPUParticles2D" parent="." unique_id=637965978]
-self_modulate = Color(2.1710093, 2.1710093, 2.1710093, 1)
+self_modulate = Color(1.194, 1.194, 1.194, 1)
 emitting = false
 amount = 40
 texture = ExtResource("6_204ey")
@@ -96,12 +108,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_wp38b")
 
-[node name="ExplosionVFX2" type="GPUParticles2D" parent="." unique_id=1950195667]
+[node name="ExplosionVFX2" type="GPUParticles2D" parent="." unique_id=1016068095]
+self_modulate = Color(3.9755585, 3.978922, 3.9755585, 1)
 emitting = false
-amount = 10
+amount = 80
 texture = ExtResource("7_tcx4a")
+one_shot = true
 explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_2gxef")
+process_material = SubResource("ParticleProcessMaterial_iaaju")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=58099671]
 rotation = 1.5707964

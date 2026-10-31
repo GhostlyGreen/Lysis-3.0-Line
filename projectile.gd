@@ -3,8 +3,8 @@ class_name Projectile
 extends Area2D
 
 @export var player = false
-var pierce_count = 0
-var pierce_cap = 2
+@export var pierce_count = 0
+@export var pierce_cap = 2
 
 @export var speed = 2000
 @export var max_range = 1250

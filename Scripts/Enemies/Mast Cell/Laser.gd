@@ -91,7 +91,7 @@ func disappear() -> void:
 	if tween and tween.is_running():
 		tween.kill()
 	tween = create_tween()
-	tween.tween_property(line_2d, "width", 0.0, growth_time/2).from_current()
+	tween.tween_property(line_2d, "width", 0.0, growth_time/100).from_current()
 	tween.tween_callback(line_2d.hide)
 
 

@@ -19,7 +19,7 @@ func explode():
 	projectile_sprite.visible = false
 	play_impact_sound()
 	await get_tree().process_frame
-	await get_tree().create_timer(0.2, true, false, true).timeout
+	await get_tree().create_timer(1.5, true, false, true).timeout
 	queue_free() # removes child
 
 func _ready():
@@ -39,6 +39,7 @@ func _on_impact_detector_body_entered(body: Node2D) -> void:
 		speed = 0
 		await get_tree().create_timer(0.1, true, false, true).timeout
 		collision.set_disabled(true)
+		visible = false
 		explode()
 
 func play_impact_sound():
