@@ -115,7 +115,7 @@ signal cleaved
 signal m2Out
 signal shiftOut
 signal rOut
-#signal MOut
+signal MOut
 
 #region FUNCTIONS #---------------------------------------------------------------------------------
 
@@ -175,36 +175,7 @@ func run_i_time():
 	can_take_damage = true
 	Animations.play("RESET")
 
-func player_movement(delta):
-	var direction = Input.get_vector("move_left","move_right","move_up","move_down") # Gets velocity vector
-	if direction != Vector2.ZERO:
-		Sprite.rotation = direction.angle() + (3.14/2) # align the sprite
-		# Dash Logic
-	if Input.is_action_just_pressed("Shift"): # Calls dash function
-		start_dash()
-	if is_dashing:
-		dash_time_elapsed += delta
-		var decay_rate = 0.95 if miotic else 0.9
-		var end_threshold = speed + 400 if miotic else base_speed + 400
-		dash_velocity *= decay_rate
-		velocity = direction * dash_velocity
-		if dash_velocity < end_threshold or dash_time_elapsed > dash_duration:
-			is_dashing = false
-			Hitbox.disabled = false
-			ghostTimer.stop()
-			
-	else: 
-		velocity = direction * speed # applies movement
-		Sprite.play("Moving")
-		if direction == Vector2.ZERO and Sprite.animation != "Idle":
-			Sprite.play("Idle")
-	if is_dashing and miotic: 
-		dash_time_elapsed += delta # Updates dash time elapsed
-		dash_velocity *= 0.95 # Exponentially decreases dash velocity
-		velocity = direction * dash_velocity # applies dash movement
-		if (dash_velocity < (speed + 400) or dash_time_elapsed > dash_duration) and miotic:
-			is_dashing = false
-			Hitbox.disabled = false
+
 
 func follow_movement(_delta):
 	if follow_target == null:

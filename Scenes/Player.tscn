@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bs8snprorc5t1"]
 
 [ext_resource type="Script" uid="uid://csu01lk4pw5lq" path="res://Scripts/Player/Player.gd" id="1_88kja"]
+[ext_resource type="Script" uid="uid://5epdkpmkjkks" path="res://Scripts/Player/movement_rotation.gd" id="2_pqity"]
 [ext_resource type="Script" uid="uid://gnhn7aly7ak2" path="res://Scripts/Player/shooting_point.gd" id="3_it8n0"]
 [ext_resource type="Script" uid="uid://dtqxg0kqxjg6" path="res://Scripts/Player/hitbox.gd" id="3_megsn"]
 [ext_resource type="Texture2D" uid="uid://bgy8t1p4w21qa" path="res://Assets/Sprites/Player/Idle/frame0000.png" id="4_8flut"]
 [ext_resource type="AudioStream" uid="uid://c3gven1cvibdh" path="res://Assets/Sounds/Player SFX/M1.wav" id="4_52ee3"]
+[ext_resource type="Script" uid="uid://casj0vxoflkb2" path="res://Scripts/Player/stats.gd" id="4_wpo1r"]
 [ext_resource type="AudioStream" uid="uid://bwy73a17elldx" path="res://Assets/Sounds/Player SFX/M2.wav" id="5_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://brv1cgn8f1onb" path="res://Assets/Sprites/Player/Idle/frame0001.png" id="5_u7x0b"]
 [ext_resource type="AudioStream" uid="uid://c41o8vpnsddfx" path="res://Assets/Sounds/Player SFX/Rrelease.wav" id="6_megsn"]
@@ -232,69 +234,70 @@ position = Vector2(968, 526)
 collision_layer = 128
 collision_mask = 3
 script = ExtResource("1_88kja")
+base_speed = null
+R_health_max = null
+health = null
+M2_Charges_max = null
+M2_Charges = null
+R_Charges_max = null
+R_Charges = null
+Mitosis_Charges_max = null
+Mitosis_Charges = null
+dash_speed = null
+dash_duration = null
+stamina = null
+stamina_max = null
 
-[node name="Hitboxes" type="Node2D" parent="." unique_id=2022673555]
+[node name="Controllers" type="Node2D" parent="." unique_id=815398645]
+
+[node name="AttackBehavior" type="Node2D" parent="Controllers" unique_id=2071505949]
+
+[node name="MovementRotation" type="Node2D" parent="Controllers" unique_id=1108640346]
+script = ExtResource("2_pqity")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Controllers/MovementRotation" unique_id=830978311]
+avoidance_enabled = true
+avoidance_layers = 128
+avoidance_mask = 128
+
+[node name="Animation" type="Node2D" parent="Controllers" unique_id=294475819]
+
+[node name="Combat" type="Node2D" parent="." unique_id=894103290]
+
+[node name="Hitboxes" type="Node2D" parent="Combat" unique_id=2022673555]
 visible = false
 position = Vector2(0, -40)
 
-[node name="Hitbox" type="Area2D" parent="Hitboxes" unique_id=1755012345]
+[node name="Hitbox" type="Area2D" parent="Combat/Hitboxes" unique_id=1755012345]
 position = Vector2(0, 40)
 scale = Vector2(1, 0.99158233)
 collision_layer = 128
 collision_mask = 3
 script = ExtResource("3_megsn")
 
-[node name="Colision" type="CollisionShape2D" parent="Hitboxes/Hitbox" unique_id=1009176429]
+[node name="Colision" type="CollisionShape2D" parent="Combat/Hitboxes/Hitbox" unique_id=1009176429]
 visible = false
 shape = SubResource("CapsuleShape2D_it8n0")
 
-[node name="ShootingPoint" type="Marker2D" parent="Hitboxes" unique_id=1503378912]
+[node name="ShootingPoint" type="Marker2D" parent="Combat/Hitboxes" unique_id=1503378912]
 position = Vector2(0, 40)
 script = ExtResource("3_it8n0")
 
-[node name="Area2D" type="Area2D" parent="Hitboxes" unique_id=179982375]
+[node name="Area2D" type="Area2D" parent="Combat/Hitboxes" unique_id=179982375]
 collision_layer = 0
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes/Area2D" unique_id=1594392373]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitboxes/Area2D" unique_id=1594392373]
 visible = false
 position = Vector2(0, 30)
 shape = SubResource("CircleShape2D_yoq75")
 
-[node name="Logic" type="Node2D" parent="." unique_id=1127011452]
-visible = false
-position = Vector2(0, -20)
+[node name="Stats" type="Node" parent="." unique_id=1276493674]
+script = ExtResource("4_wpo1r")
 
-[node name="DecayTick" type="Timer" parent="Logic" unique_id=655035442]
-wait_time = 0.125
+[node name="Items" type="Node" parent="Stats" unique_id=565481258]
 
-[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=2005075419]
-wait_time = 2.0
-one_shot = true
-
-[node name="M2Cooldown" type="Timer" parent="Logic" unique_id=1872725258]
-wait_time = 2.0
-one_shot = true
-
-[node name="RCooldown" type="Timer" parent="Logic" unique_id=1427290730]
-wait_time = 8.0
-one_shot = true
-
-[node name="MitosisCooldown" type="Timer" parent="Logic" unique_id=1221580679]
-wait_time = 25.0
-one_shot = true
-
-[node name="MioticDebuff" type="Timer" parent="Logic" unique_id=1246458219]
-wait_time = 15.0
-one_shot = true
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Logic" unique_id=1324288112]
-avoidance_enabled = true
-avoidance_layers = 128
-avoidance_mask = 128
-
-[node name="GhostTime" type="Timer" parent="Logic" unique_id=382930896]
-wait_time = 0.035
+[node name="StatusEffects" type="Node" parent="." unique_id=1074806543]
 
 [node name="Visuals" type="Node2D" parent="." unique_id=936419506]
 position = Vector2(0, -10)
@@ -385,9 +388,39 @@ volume_db = -8.0
 [node name="AudioListener2D" type="AudioListener2D" parent="Audio" unique_id=1492266321]
 current = true
 
+[node name="Logic" type="Node2D" parent="." unique_id=1127011452]
+visible = false
+position = Vector2(0, -20)
+
+[node name="DecayTick" type="Timer" parent="Logic" unique_id=655035442]
+wait_time = 0.125
+
+[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=2005075419]
+wait_time = 2.0
+one_shot = true
+
+[node name="M2Cooldown" type="Timer" parent="Logic" unique_id=1872725258]
+wait_time = 2.0
+one_shot = true
+
+[node name="RCooldown" type="Timer" parent="Logic" unique_id=1427290730]
+wait_time = 8.0
+one_shot = true
+
+[node name="MitosisCooldown" type="Timer" parent="Logic" unique_id=1221580679]
+wait_time = 25.0
+one_shot = true
+
+[node name="MioticDebuff" type="Timer" parent="Logic" unique_id=1246458219]
+wait_time = 15.0
+one_shot = true
+
+[node name="GhostTime" type="Timer" parent="Logic" unique_id=382930896]
+wait_time = 0.035
+
 [connection signal="cleaved" from="." to="Visuals/PlayerHealthbar" method="_on_player_cleaved"]
-[connection signal="area_entered" from="Hitboxes/Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Hitboxes/Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="Logic/DecayTick" to="." method="_on_decay_tick_timeout"]
 [connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
 [connection signal="timeout" from="Logic/M2Cooldown" to="." method="_on_m_2_cooldown_timeout"]

@@ -133,7 +133,7 @@ func _on_Rstamina_changed(_new_value):
 
 func _on_mstamina_regen_timeout() -> void:
 	Mstamina += Mstamina_regen_amount
-	print(Mstamina)
+
 func _on_rstamina_regen_timeout() -> void:
 	Rstamina += Rstamina_regen_amount
 
