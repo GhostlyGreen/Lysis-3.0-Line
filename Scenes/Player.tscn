@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bs8snprorc5t1"]
 
 [ext_resource type="Script" uid="uid://csu01lk4pw5lq" path="res://Scripts/Player/Player.gd" id="1_88kja"]
+[ext_resource type="Script" uid="uid://ch2s6e1h1uhrv" path="res://Scripts/Player/controllers.gd" id="2_opqna"]
 [ext_resource type="Script" uid="uid://5epdkpmkjkks" path="res://Scripts/Player/movement_rotation.gd" id="2_pqity"]
 [ext_resource type="Script" uid="uid://gnhn7aly7ak2" path="res://Scripts/Player/shooting_point.gd" id="3_it8n0"]
 [ext_resource type="Script" uid="uid://dtqxg0kqxjg6" path="res://Scripts/Player/hitbox.gd" id="3_megsn"]
@@ -9,14 +10,18 @@
 [ext_resource type="Script" uid="uid://casj0vxoflkb2" path="res://Scripts/Player/stats.gd" id="4_wpo1r"]
 [ext_resource type="AudioStream" uid="uid://bwy73a17elldx" path="res://Assets/Sounds/Player SFX/M2.wav" id="5_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://brv1cgn8f1onb" path="res://Assets/Sprites/Player/Idle/frame0001.png" id="5_u7x0b"]
+[ext_resource type="Script" uid="uid://cntqn85wv1hve" path="res://Scripts/Player/m_1.gd" id="6_00okb"]
 [ext_resource type="AudioStream" uid="uid://c41o8vpnsddfx" path="res://Assets/Sounds/Player SFX/Rrelease.wav" id="6_megsn"]
 [ext_resource type="Texture2D" uid="uid://b4hnvhi6uaamv" path="res://Assets/Sprites/Player/Idle/frame0002.png" id="6_utwlt"]
+[ext_resource type="Script" uid="uid://burkwbefvorrl" path="res://Scripts/Player/m_2.gd" id="7_6hr71"]
 [ext_resource type="Texture2D" uid="uid://b0gawrt6yb78s" path="res://Assets/Sprites/Player/Idle/frame0003.png" id="7_kih0c"]
 [ext_resource type="PackedScene" uid="uid://j1mlbp7bqcr3" path="res://Scenes/UI/Player/PlayerUIbadge.tscn" id="7_ksbbd"]
 [ext_resource type="AudioStream" uid="uid://smudycsnto8g" path="res://Assets/Sounds/Player SFX/Dash.mp3" id="7_yoq75"]
 [ext_resource type="PackedScene" uid="uid://csvawhlm6vtjl" path="res://Scenes/UI/Player/player_healthbar.tscn" id="8_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://cnv48i03uqogp" path="res://Assets/Sprites/Player/Idle/frame0004.png" id="8_lyrkg"]
+[ext_resource type="Script" uid="uid://d11uea7hkvwia" path="res://Scripts/Player/r.gd" id="8_y6y60"]
 [ext_resource type="Texture2D" uid="uid://cy3hevbj2qhap" path="res://Assets/Sprites/Player/Idle/frame0005.png" id="9_c43xd"]
+[ext_resource type="Script" uid="uid://d1fwm5urkku4b" path="res://Scripts/Player/m.gd" id="9_vmcrb"]
 [ext_resource type="Texture2D" uid="uid://b1nrdyjg000xm" path="res://Assets/Sprites/Player/Idle/frame0006.png" id="10_avx33"]
 [ext_resource type="Texture2D" uid="uid://bu6qnnjfqm5m1" path="res://Assets/Sprites/Player/Idle/frame0007.png" id="11_rxg2u"]
 [ext_resource type="Texture2D" uid="uid://c7yi1o8tcj4b" path="res://Assets/Sprites/Player/Idle/frame0008.png" id="12_xixlo"]
@@ -249,6 +254,8 @@ stamina = null
 stamina_max = null
 
 [node name="Controllers" type="Node2D" parent="." unique_id=815398645]
+unique_name_in_owner = true
+script = ExtResource("2_opqna")
 
 [node name="AttackBehavior" type="Node2D" parent="Controllers" unique_id=2071505949]
 
@@ -260,6 +267,9 @@ avoidance_enabled = true
 avoidance_layers = 128
 avoidance_mask = 128
 
+[node name="GhostTime" type="Timer" parent="Controllers/MovementRotation" unique_id=435483360]
+wait_time = 0.035
+
 [node name="Animation" type="Node2D" parent="Controllers" unique_id=294475819]
 
 [node name="Combat" type="Node2D" parent="." unique_id=894103290]
@@ -269,6 +279,7 @@ visible = false
 position = Vector2(0, -40)
 
 [node name="Hitbox" type="Area2D" parent="Combat/Hitboxes" unique_id=1755012345]
+unique_name_in_owner = true
 position = Vector2(0, 40)
 scale = Vector2(1, 0.99158233)
 collision_layer = 128
@@ -292,6 +303,20 @@ visible = false
 position = Vector2(0, 30)
 shape = SubResource("CircleShape2D_yoq75")
 
+[node name="Attacks" type="Node2D" parent="Combat" unique_id=1927886398]
+
+[node name="M1" type="Node2D" parent="Combat/Attacks" unique_id=781428996]
+script = ExtResource("6_00okb")
+
+[node name="M2" type="Node2D" parent="Combat/Attacks" unique_id=697471954]
+script = ExtResource("7_6hr71")
+
+[node name="R" type="Node2D" parent="Combat/Attacks" unique_id=1107097111]
+script = ExtResource("8_y6y60")
+
+[node name="M" type="Node2D" parent="Combat/Attacks" unique_id=651185608]
+script = ExtResource("9_vmcrb")
+
 [node name="Stats" type="Node" parent="." unique_id=1276493674]
 script = ExtResource("4_wpo1r")
 
@@ -306,6 +331,7 @@ position = Vector2(0, -10)
 libraries/ = SubResource("AnimationLibrary_pqity")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1855767286]
+unique_name_in_owner = true
 texture_filter = 1
 position = Vector2(0, 10)
 scale = Vector2(3.0654278, 3)
@@ -415,10 +441,6 @@ one_shot = true
 wait_time = 15.0
 one_shot = true
 
-[node name="GhostTime" type="Timer" parent="Logic" unique_id=382930896]
-wait_time = 0.035
-
-[connection signal="cleaved" from="." to="Visuals/PlayerHealthbar" method="_on_player_cleaved"]
 [connection signal="area_entered" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="Logic/DecayTick" to="." method="_on_decay_tick_timeout"]
@@ -428,4 +450,3 @@ wait_time = 0.035
 [connection signal="timeout" from="Logic/MitosisCooldown" to="." method="_on_mitosis_cooldown_timeout"]
 [connection signal="timeout" from="Logic/MioticDebuff" to="." method="_on_miotic_debuff_timeout"]
 [connection signal="timeout" from="Logic/MioticDebuff" to="Visuals/PlayerHealthbar" method="_on_miotic_debuff_timeout"]
-[connection signal="timeout" from="Logic/GhostTime" to="." method="_on_ghost_time_timeout"]
