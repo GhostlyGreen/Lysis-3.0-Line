@@ -1,5 +1,13 @@
 extends Node
 
+#region ------------------------------ REFERENCE VARIABLES --------------------------------- ###
+# ----- Stamina Related
+@onready var attack_cooldown_timer = $Timers/AttackCooldown
+@onready var M2_cooldown_timer     = $Timers/M2Cooldown
+@onready var shift_cooldown_timer  = $Timers/ShiftCooldown
+@onready var R_cooldown_timer      = $Timers/RCooldown
+@onready var M_cooldown_timer      = $Timers/MCooldown
+#endregion
 #region ------------------------------ MOVEMENT VARIABLES ---------------------------------- ###
 
 
@@ -61,9 +69,9 @@ var health       : float = 100:
 
 		if value == _health:
 			return
-
+		var difference = value - _health
 		_health = value
-		health_changed.emit(_health)
+		health_changed.emit(difference, _health)
 var max_health   : float:
 	get:
 		return (base_max_health * health_multiplier) + health_additive
@@ -78,7 +86,7 @@ var health_regen : float:
 var base_attack_cooldown   : float = 0.2
 var can_attack             : bool  = true
 
-var _M2_charges            : int = 1
+var _M2_charges            : int   = 1
 var M2_charges             : int   = 1:
 	get                    :
 		return _M2_charges
@@ -88,10 +96,11 @@ var M2_charges             : int   = 1:
 		if value == _M2_charges:
 			return
 
-		_M2_charges = value
-		M2_charges_changed.emit(_M2_charges)
-
+		var difference = value - _M2_charges
+		_M2_charges    = value
+		M2_charges_changed.emit(difference, _M2_charges)
 var base_M2_charges_max    : int   = 1
+var base_M2_CD             : float = 2.0
 
 var _stamina               : int   = 1
 var stamina                : int   = 1:
@@ -102,10 +111,11 @@ var stamina                : int   = 1:
 
 		if value == _stamina:
 			return
-
+		var difference = value - _stamina
 		_stamina = value
-		stamina_changed.emit(_stamina)
+		stamina_changed.emit(difference, _stamina)
 var base_stamina_max       : int   = 1
+var base_stamina_CD        : float = 2.0
 
 var _R_charges             : int   = 1
 var R_charges              : int   = 1:
@@ -116,10 +126,11 @@ var R_charges              : int   = 1:
 
 		if value == _R_charges:
 			return
-
+		var difference  = value - _R_charges
 		_R_charges = value
-		R_charges_changed.emit(_R_charges)
+		R_charges_changed.emit(difference, _R_charges)
 var base_R_charges_max     : int   = 1
+var base_R_CD              : float = 8.0
 
 var _M_charges             : int   = 1
 var M_charges              : int   = 1:
@@ -130,14 +141,20 @@ var M_charges              : int   = 1:
 
 		if value == _M_charges:
 			return
-
+		var difference = value - _M_charges
 		_M_charges = value
-		M_charges_changed.emit(_M_charges)
+		M_charges_changed.emit(difference, _M_charges)
 var base_M_charges_max     : int   = 1
+var base_M_CD              : float = 25.0
 
 # --- Scaling: Scalars
 
 var base_attack_cooldown_multiplier : float = 1.0
+var M2_cooldown_multiplier          : float = 1.0
+var stamina_cooldown_multiplier     : float = 1.0
+var R_cooldown_multiplier           : float = 1.0
+var M_cooldown_multiplier            : float = 1.0
+var global_cooldown_multiplier      : float = 1.0
 
 var M2_charges_additive             : int = 0
 var R_charges_additive              : int = 0
@@ -146,10 +163,10 @@ var M_charges_additive              : int = 0
 
 var attack_cooldown : float:
 	get:
-		return base_attack_cooldown * base_attack_cooldown_multiplier
+		return base_attack_cooldown * base_attack_cooldown_multiplier * global_cooldown_multiplier
 var M2_charges_max  : int  :
 	get:
-		return base_M2_charges_max + M2_charges_additive
+		return base_M2_charges_max + M2_charges_additive 
 var stamina_max     : int  :
 	get:
 		return (base_stamina_max + stamina_additive)
@@ -159,6 +176,20 @@ var r_charges_max   : int  :
 var M_charges_max   : int  :
 	get:
 		return (base_M_charges_max + M_charges_additive)
+
+var M2_cooldown     : float:
+	get:
+		return base_M2_CD * M2_cooldown_multiplier * global_cooldown_multiplier
+var shift_cooldown  : float:
+	get:
+		return base_stamina_CD * stamina_cooldown_multiplier * global_cooldown_multiplier
+var R_cooldown      : float:
+	get:
+		return base_R_CD * R_cooldown_multiplier * global_cooldown_multiplier
+var M_cooldown      : float:
+	get:
+		return base_M_CD * M_cooldown_multiplier * global_cooldown_multiplier
+
 #endregion
 #region ------------------------------ LIFE CYCLE VARIABLES -------------------------------- ###
 var I_Time  = 0.5
@@ -176,43 +207,80 @@ var clone  = false
 #region ------------------------------ SIGNALS --------------------------------------------- ###
 
 # ----- Combat
-signal health_changed     (amount: float)
+signal health_changed     (amount: float, total: float)
 signal died               
 signal cleaved            (amount: float)
 
 # ----- Stamina
-signal stamina_changed    (amount: int)
-signal M2_charges_changed (amount: int)
-signal R_charges_changed  (amount: int)
-signal M_charges_changed  (amount: int)
+signal stamina_changed    (amount: int, total: int)
+signal M2_charges_changed (amount: int, total: int)
+signal R_charges_changed  (amount: int, total: int)
+signal M_charges_changed  (amount: int, total: int)
 
-# ----- Input
-signal m2Out
-signal shiftOut
-signal rOut
-signal MOut
 
 #endregion
 #region ------------------------------ FUNCTIONS ------------------------------------------- ###
+
+func _ready():
+	update_cooldowns()
+
+func update_cooldowns():
+	attack_cooldown_timer.wait_time = attack_cooldown
+	M2_cooldown_timer.wait_time     = M2_cooldown
+	shift_cooldown_timer.wait_time  = shift_cooldown
+	R_cooldown_timer.wait_time      = R_cooldown
+	M_cooldown_timer.wait_time      = M_cooldown
+
 func spend_stamina    (amount) :
 	stamina    -=      amount
+	if shift_cooldown_timer.is_stopped():
+		shift_cooldown_timer.start(shift_cooldown)
 func spend_M2_charges (amount) :
 	M2_charges -=      amount
+	if M2_cooldown_timer.is_stopped():
+		M2_cooldown_timer.start(M2_cooldown)
 func spend_R_charges  (amount) :
 	R_charges  -=      amount
+	if R_cooldown_timer.is_stopped():
+		R_cooldown_timer.start(R_cooldown)
 func spend_M_charges  (amount) :
 	M_charges  -=      amount
+	if M_cooldown_timer.is_stopped():
+		M_cooldown_timer.start(M_cooldown)
 
 func take_damage(amount):
 	health -= amount
-	if amount > 0:
-			health_changed.emit(-amount)
 			#hurt.play("Base/TakeDamage")
 
 			
 	if health <= 0:
 		died.emit()
 func heal(amount):
+	if amount <= 0:
+		return
 	health += amount
-	health_changed.emit(amount)
+
+func _on_m_2_cooldown_timeout() -> void:
+	M2_charges        += 1 
+	
+	if M2_charges     < M2_charges_max:
+		M2_cooldown_timer.start(M2_cooldown)
+func _on_shift_cooldown_timeout() -> void:
+	stamina        += 1 
+	
+	if stamina     < stamina_max:
+		shift_cooldown_timer.start(shift_cooldown)
+func _on_r_cooldown_timeout() -> void:
+	R_charges        += 1 
+	
+	if R_charges     < r_charges_max:
+		R_cooldown_timer.start(R_cooldown)
+func _on_m_cooldown_timeout() -> void:
+	M_charges        += 1 
+	
+	if M_charges     < M_charges_max:
+		M_cooldown_timer.start(M_cooldown)
+
+func _on_attack_cooldown_timeout() -> void:
+	can_attack = true
 #endregion

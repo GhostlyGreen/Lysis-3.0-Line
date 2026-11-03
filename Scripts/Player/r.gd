@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var stats = %Stats
+@onready var control = %Controllers
+@onready var shooting_point = %ShootingPoint
 
 func R():
 	const r                      = preload                               ("res://Scenes/Projectiles/Player/R/r_projectile.tscn")
@@ -9,9 +11,9 @@ func R():
 	get_tree()                  .current_scene                           .add_child(new_bullet)
 	#RSFX.pitch_scale            = randf_range                           (0.95, 1.05)
 	#RSFX                        .play()
-	new_bullet.global_position   = $Hitboxes/ShootingPoint              .global_position
-	new_bullet.global_rotation   = $Hitboxes/ShootingPoint              .global_rotation
+	new_bullet.global_position   = shooting_point              .global_position
+	new_bullet.global_rotation   = shooting_point              .global_rotation
 	stats.can_attack             = false
-	#rOut                        .emit()
-	await get_tree()             .create_timer(stats.attack_cooldown)   .timeout
-	stats.can_attack             = true
+	control.rOut                 .emit()
+	stats.attack_cooldown_timer  .start()
+	stats.spend_R_charges(1)

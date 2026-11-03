@@ -8,8 +8,8 @@ const MAST = preload("res://Scripts/Game/DirectorCards/Mast.tres")
 
 func _ready() -> void:
 	super()
-	Enemies.append(WBC)
-	Enemies.append(NK)
-	Enemies.append(MAST)
+	#Enemies.append(WBC)
+	#Enemies.append(NK)
+	#Enemies.append(MAST)
 	
-	call_deferred("spawn_enemies")
+	#call_deferred("spawn_enemies")

@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var stats = %Stats
+@onready var shooting_point = %ShootingPoint
 
 func M1():
 	const MOUSE1                   = preload("res://Scenes/Projectiles/Player/M1/M1Projectile.tscn")  # File location of M1 scene
@@ -10,12 +11,11 @@ func M1():
 	get_tree()                     .current_scene.add_child(new_bullet)                               # make the new bullet a child of the player
 	#M1SFX.pitch_scale             = randf_range(0.95, 1.05)
 	#M1SFX                         .play()
-	var M1_offset                  = Vector2(40, 0).rotated($Hitboxes/ShootingPoint.global_rotation)  # shooting point slightly outside player
-	new_bullet.global_position     = $Hitboxes/ShootingPoint.global_position + M1_offset              # Spawn bullet at shooting point
-	new_bullet.global_rotation     = $Hitboxes/ShootingPoint.global_rotation                          # set rotation to rotation of setting point
+	var M1_offset                  = Vector2(40, 0).rotated(shooting_point.global_rotation)  # shooting point slightly outside player
+	new_bullet.global_position     = shooting_point.global_position + M1_offset              # Spawn bullet at shooting point
+	new_bullet.global_rotation     = shooting_point.global_rotation                          # set rotation to rotation of setting point
 	stats.can_attack               = false 
-	await get_tree()               .create_timer(stats.attack_cooldown).timeout                       # M1 cooldown
-	stats.can_attack               = true
+	stats.attack_cooldown_timer.start()                                                               # M1 cooldown
 
 func AutonM1():
 	if stats.can_attack: 
@@ -26,9 +26,8 @@ func AutonM1():
 		get_tree()                 .current_scene.add_child(new_bullet) 
 		#M1SFX.pitch_scale         = randf_range(0.95, 1.05)
 		#M1SFX                     .play()
-		var M1_offset              = Vector2(40, 0).rotated($Hitboxes/ShootingPoint.global_rotation) 
-		new_bullet.global_position = $Hitboxes/ShootingPoint.global_position + M1_offset 
-		new_bullet.global_rotation = $Hitboxes/ShootingPoint.global_rotation 
+		var M1_offset              = Vector2(40, 0).rotated(shooting_point.global_rotation) 
+		new_bullet.global_position = shooting_point.global_position + M1_offset 
+		new_bullet.global_rotation = shooting_point.global_rotation 
 		stats.can_attack           = false 
-		await get_tree()           .create_timer(stats.attack_cooldown * randf_range(0.9, 1.1)).timeout 
-		stats                      .can_attack = true
+		stats.attack_cooldown_timer.start()     

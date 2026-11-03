@@ -102,15 +102,22 @@ signal stamina_changed
 signal cleaved
 
 
+
+@onready var control = %Controllers
+
 #endregion
 #endregion -----------------------------------------------------------------------------------------
 
-@onready var badge_healthbar = $Visuals/CanvasLayer/PlayerHealthbar/Panel/OuterMargin/StatusHealthSkill/Healthbar
-@onready var badge = $Visuals/CanvasLayer
-@onready var Animations = $Visuals/Animations
+#@onready var badge_healthbar = $Visuals/CanvasLayer/PlayerHealthbar/Panel/OuterMargin/StatusHealthSkill/Healthbar
+#@onready var badge = $Visuals/CanvasLayer
+#@onready var Animations = $Visuals/Animations
 
-
-
+@onready var stats    = %Stats
+@onready var M1       = %M1
+@onready var M2       = %M2
+@onready var movement = %MovementRotation
+@onready var R        = %R
+@onready var M        = %M
 
 #region FUNCTIONS #---------------------------------------------------------------------------------
 
@@ -120,8 +127,8 @@ signal cleaved
 
 
 func _ready():
-	healthbar.init_health(health)
-	badge_healthbar.init_health(health)
+	#healthbar.init_health(health)
+	#badge_healthbar.init_health(health)
 	add_to_group("Ally")
 	health = health_max
 	collision_layer = 8
@@ -132,32 +139,32 @@ func _ready():
 func run_i_time():
 	set_deferred("Colision.disabled", true)
 	can_take_damage = false
-	Animations.play("IFrames")
+	#Animations.play("IFrames")
 	await get_tree().create_timer(I_Time).timeout
 	set_deferred("Colision.disabled", false)
 	can_take_damage = true
-	Animations.play("RESET")
+	#Animations.play("RESET")
 
 
 
 
 
-func take_damage(amount, ignore_iframes:= false): # Take damage methodw
-	if amount == null:
-		return
-	
-	if (can_take_damage == true or clone):
-		health -= amount
-		healthbar.health = health
-		badge_healthbar.health = health
-		if amount > 0 and not ignore_iframes:
-			run_i_time()
+#func take_damage(amount, ignore_iframes:= false): # Take damage methodw
+	#if amount == null:
+		#return
+	#
+	#if (can_take_damage == true or clone):
+		#health -= amount
+		#healthbar.health = health
+		##badge_healthbar.health = health
+		#if amount > 0 and not ignore_iframes:
+			#run_i_time()
 
 func cleave(amount):
 	health_max = (R_health_max/amount)
 	health = min(health, health_max)
 	healthbar.health = health  
-	badge_healthbar.health = health
+	#badge_healthbar.health = health
 	cleaved.emit(amount)  
 # ATTACKS -----------------------------------------
 
@@ -178,11 +185,7 @@ func instance_ghost():
 # PHYSICS ---------------------------------------
 
 func _physics_process(delta: float) -> void:
-	match control_mode:
-		ControlMode.PLAYER:
-			player_movement(delta)
-		ControlMode.FOLLOW:
-			follow_movement(delta)
+
 	# animations
 	
 	
@@ -193,27 +196,25 @@ func _physics_process(delta: float) -> void:
 	
 	
 	# Mitosis Logic
-	if Input.is_action_just_pressed("Mitosis") and can_attack and Mitosis_Charges > 0 and control_mode == ControlMode.PLAYER: # Pressed Q and meets conditions
-		Mitosis()
-		Mitosis_Charges -= 1
-		mitosisCooldown.start()
+	if Input.is_action_just_pressed("Mitosis") and stats.can_attack and stats.M_charges > 0 and control.control_mode == control.ControlMode.PLAYER: # Pressed Q and meets conditions
+		M.Mitosis()
+		stats.spend_M_charges(1)
 	# R Logic
-	if Input.is_action_just_pressed("R") and can_attack and R_Charges > 0 and control_mode == ControlMode.PLAYER: # Pressed R and meets conditions
-		R()
-		R_Charges -= 1
-		R_Cooldown.start()
+	if Input.is_action_just_pressed("R") and stats.can_attack and stats.R_charges > 0 and control.control_mode == control.ControlMode.PLAYER: # Pressed R and meets conditions
+		R.R()
+		stats.spend_R_charges(1)
 	# M2 Logic
-	if Input.is_action_pressed("Mouse2") and can_attack and M2_Charges > 0 and control_mode == ControlMode.PLAYER: # Pressed M2 and meets conditions
-		M2()
-		M2_Charges -= 1
+	if Input.is_action_pressed("Mouse2") and stats.can_attack and stats.M2_charges > 0 and control.control_mode == control.ControlMode.PLAYER: # Pressed M2 and meets conditions
+		M2.M2()
+		stats.spend_M2_charges(1)
 	# M1 Logic
-	if Input.is_action_pressed("Mouse1") and can_attack and control_mode == ControlMode.PLAYER: # Pressed M1 and meets conditions
-		M1()
+	if Input.is_action_pressed("Mouse1") and stats.can_attack and control.control_mode == control.ControlMode.PLAYER: # Pressed M1 and meets conditions
+		M1.M1()
 	
 	
 	move_and_slide() # calculates movement and physics interaction 
-	healthbar.health = health
-	badge_healthbar.health = health
+#	healthbar.health = health
+	#badge_healthbar.health = health
 	
 	if decay == true:
 		if decayTick.is_stopped():
@@ -250,10 +251,10 @@ func _on_mitosis_cooldown_timeout() -> void:
 	if Mitosis_Charges >= Mitosis_Charges_max:
 		mitosisCooldown.stop() # stop if M is at max
 func _on_decay_tick_timeout() -> void:
-	take_damage(health_max * (0.067/8)) 
+	stats.take_damage(health_max * (0.067/8)) 
 func _on_miotic_debuff_timeout() -> void:
 	health_max = R_health_max
-	take_damage(-1 * (R_health_max/2))
+	stats.take_damage(-1 * (R_health_max/2))
 func _on_area_2d_area_entered(_area: Area2D) -> void:
 	chase = false
 func _on_area_2d_area_exited(_area: Area2D) -> void:
