@@ -42,7 +42,7 @@ var dash_duration : float:
 # --- regulation
 
 var is_dashing        : bool   = false 
-var dash_time_elapsed : float  = 0.0 
+
 #endregion
 #region ------------------------------ HEALTH VARIABLES ------------------------------------ ###
 

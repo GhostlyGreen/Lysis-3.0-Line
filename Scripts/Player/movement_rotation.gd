@@ -34,7 +34,7 @@ var Aux4_velocity := Vector2.ZERO
 var Aux5_velocity := Vector2.ZERO
 
 
-var movement_locked = false
+var navigation_locked = false
 var rotation_set = false
 var rotation_amount = 0
 var is_recoiling = false
@@ -42,6 +42,7 @@ var rotation_locked = false
 
 var has_rotation_output = false
 
+var dash_tween: Tween
 
 func _ready():
 	nav2d.avoidance_enabled = avoidance_enabled
@@ -51,44 +52,29 @@ func _ready():
 	nav2d.time_horizon_agents = time_horizon_agents
 	nav2d.max_speed = stats.speed
 
-func player_movement(delta):
-	var direction = Input.get_vector("move_left","move_right","move_up","move_down") # Gets velocity vector
+func player_movement(_delta):
+	var direction       = Input.get_vector(                 # Gets velocity vector
+	"move_left",
+	"move_right",
+	"move_up",
+	"move_down"
+	) 
 
-	if direction != Vector2.ZERO:
-		sprite.rotation = direction.angle() + (3.14/2) # align the sprite
-		# Dash Logic
-	if Input.is_action_just_pressed("Shift"):         # Calls dash function
+	if direction           != Vector2.ZERO:
+		sprite.rotation     = direction.angle() + (PI/2)  # align the sprite
+
+	if Input.is_action_just_pressed("Shift"):               # Calls dash function
 		start_dash()
 
 	if stats.is_dashing:
-		stats                .dash_time_elapsed   += delta
-		var decay_rate                             = 0.95 
-		var end_threshold                          = stats.speed + 400
-		stats                .dash_velocity       *= decay_rate
-		navigation_velocity                        = direction * stats.dash_velocity
-		
-		if stats.dash_velocity < end_threshold or stats.dash_time_elapsed > stats.dash_duration:
+		navigation_velocity = direction * stats.dash_velocity
 
-			stats            .is_dashing = false
-			hitbox           .disabled = false
-			ghost_timer      .stop()
 
-	else: 
-
-		navigation_velocity = direction * stats.speed # applies movement
+	else:
+		navigation_velocity = direction * stats.speed
 		sprite.play("Moving")
 		if direction == Vector2.ZERO and sprite.animation != "Idle":
 			sprite.play("Idle")
-
-	if stats.is_dashing and stats.miotic: 
-		
-		stats                .dash_time_elapsed   += delta                             # Updates dash time elapsed
-		stats                .dash_velocity       *= 0.95                              # Exponentially decreases dash velocity
-		navigation_velocity                        = direction * stats.dash_velocity   # applies dash movement
-		
-		if (stats.dash_velocity < (stats.speed + 400) or stats.dash_time_elapsed > stats.dash_duration) and stats.miotic:
-			stats    .is_dashing = false
-			hitbox   .disabled   = false
 func follow_movement(_delta):
 	if control.follow_target == null:
 		return
@@ -101,20 +87,20 @@ func follow_movement(_delta):
 	if distance                          > follow_distance:
 		var dir                          = to_target.normalized()
 		#if chase == true:
-		navigation_velocity               = dir * stats.speed * 0.9
+		navigation_velocity              = dir * stats.speed * 0.9
 		#Sprite                           .play("Moving")                                            # This is Bad, dont do this
 	else:
-		navigation_velocity               = Vector2.ZERO
-		#Sprite                           .play("Idle")
-	#if to_target                        != Vector2.ZERO:
-		#Sprite.rotation                  = to_target.angle() + PI/2
+		navigation_velocity              = Vector2.ZERO
+		#Sprite                          .play("Idle")
+	#if to_target                       != Vector2.ZERO:
+		#Sprite.rotation                 = to_target.angle() + PI/2
 	
 	if GameManager.mark_target          != null:
 		M2.AutonM2()
 		M1.AutonM1()
 
 func start_dash():
-	if stats.stamina             > 0:                                              #  Can you dash?
+	if stats.stamina             > 0 or stats.is_dashing:                          #  Can you dash?
 		Engine.time_scale        = 0.05
 		await get_tree()         .create_timer(0.05, true, false, true).timeout
 		Engine.time_scale        = 1.0
@@ -122,10 +108,17 @@ func start_dash():
 		stats.is_dashing         = true                                            # Regulatory var -> true
 		ghost_timer              .start()
 		stats.spend_stamina(1)                                                     # Reduce Stamina
-		control.shiftOut           .emit()
+		control.shiftOut         .emit()
 		stats.stamina_changed    .emit()                                           # Stamina has changed
 		stats.dash_velocity      = stats.dash_speed                                # Sets the dash variable speed to the initial speed
-		stats.dash_time_elapsed  = 0.0                                             # Reset dash time
+
+		dash_tween               = create_tween()
+		dash_tween.set_trans(Tween.TRANS_QUAD)
+		dash_tween.set_ease(Tween.EASE_OUT)
+		dash_tween.tween_property(stats, "dash_velocity", stats.speed, stats.dash_duration)
+		dash_tween.finished.connect(_on_dash_finished)
+
+		
 		#DashSFX.pitch_scale     = randf_range(0.85,1.15)
 		#DashSFX                 .play()
 		#DashStartVFX.emitting   = true
@@ -146,37 +139,34 @@ func start_dash():
 
 		Camera                   .zoom = Vector2(0.65,0.65)
 		tween2                   .tween_property(Camera, "zoom", Vector2(0.75,0.75), 1.0)
-
-
-
+func _on_dash_finished():
+	stats.dash_velocity = 0
+	stats.is_dashing    = false
+	hitbox.disabled     = false
+	ghost_timer.stop()
 
 func recoil(amount: float):
 	var backward = -Vector2.RIGHT.rotated(shootingPoint.global_rotation)
 	recoil_velocity = backward * amount
 	is_recoiling = true
 
-
-func movement_calculator(delta) -> Vector2:
+func movement_calculator(_delta) -> Vector2:
 	var final = Vector2.ZERO
 	
 	
 	final += recoil_velocity
 	final += Aux3_velocity
 	final += Aux4_velocity
-	if movement_locked:
-		return final
-	final += dash_velocity
+
 	final += Aux5_velocity
 	final += (navigation_velocity * base_speed_multiplier)
 	
 	final *= debuff_speed_multiplier
 	
 	recoil_velocity = recoil_velocity.lerp(Vector2.ZERO, 0.1)
-	dash_velocity = dash_velocity.lerp(Vector2.ZERO, 0.2)
+
 	return final
-
-
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if control.follow_target != null:
 		nav2d.target_position = control.follow_target.global_position
 	if is_recoiling:

@@ -356,6 +356,7 @@ explosiveness = 0.65
 process_material = SubResource("ParticleProcessMaterial_miouo")
 
 [node name="Camera2D" type="Camera2D" parent="Visuals" unique_id=454536947]
+unique_name_in_owner = true
 position = Vector2(0, 10)
 scale = Vector2(1, 0.99158233)
 zoom = Vector2(0.75, 0.75)

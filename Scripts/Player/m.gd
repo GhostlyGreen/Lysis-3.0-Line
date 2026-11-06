@@ -1,7 +1,10 @@
 extends Node2D
 
 @onready var stats   = %Stats
+@onready var cam = %Camera2D
 @onready var control = %Controllers
+@onready var movement = %MovementRotation
+@onready var hitbox = $"../../Hitboxes/Hitbox/Colision"
 
 func Mitosis():
 	var new_mob              = preload("res://Scenes/Player.tscn").instantiate()
@@ -14,23 +17,23 @@ func Mitosis():
 	control.control_mode     = control.ControlMode.FOLLOW
 	
 	
-	var cam                  = stats.Camera
+
 	new_mob                  .get_node("Visuals/Camera2D").queue_free()   
 	cam                      .reparent(new_mob)
 	cam                      .make_current()
 	new_mob                  .Camera = cam             
 	
-	new_mob                  .start_dash()   
+	new_mob                  .movement.start_dash()   
 	
-	stats                    .cleave(2)
+	#stats                    .cleave(2)
 	stats                    .clone = true
-	new_mob                  .cleave(2)
+	#new_mob                  .cleave(2)
 	
 	if new_mob               .mioticDebuff.is_stopped():
 		new_mob              .mioticDebuff.start()
 	
 	control                  .follow_target = new_mob
-	new_mob                  .Hitbox.disabled = true
+	new_mob                  .hitbox.disabled = true
 	stats.speed             *= 1.35   
 	stats.attack_cooldown   *= 0.9
 	new_mob.mitosisCooldown  .start()

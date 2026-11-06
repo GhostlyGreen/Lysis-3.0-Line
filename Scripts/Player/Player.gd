@@ -119,6 +119,8 @@ signal cleaved
 @onready var R        = %R
 @onready var M        = %M
 
+
+
 #region FUNCTIONS #---------------------------------------------------------------------------------
 
 # LIFE CYCLE ---------------------------------------
@@ -211,6 +213,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Mouse1") and stats.can_attack and control.control_mode == control.ControlMode.PLAYER: # Pressed M1 and meets conditions
 		M1.M1()
 	
+	velocity = movement.movement_calculator(delta)
 	
 	move_and_slide() # calculates movement and physics interaction 
 #	healthbar.health = health
@@ -233,23 +236,7 @@ func _physics_process(delta: float) -> void:
  
 # REGULATORY -------------------------------------
 
-func _on_stamina_regen_timeout() -> void:
-	stamina += 1 # increase stamina
-	stamina_changed.emit()
-	if stamina >= stamina_max:
-		stamina_regen.stop() # stop if stamina is at max
-func _on_m_2_cooldown_timeout() -> void:
-	M2_Charges += 1 # increase M2
-	if M2_Charges >= M2_Charges_max:
-		M2_Cooldown.stop() # stop if M2 is at max
-func _on_r_cooldown_timeout() -> void:
-	R_Charges += 1 # increase R
-	if R_Charges >= R_Charges_max:
-		R_Cooldown.stop() # stop if R is at max
-func _on_mitosis_cooldown_timeout() -> void:
-	Mitosis_Charges += 1 # increase M
-	if Mitosis_Charges >= Mitosis_Charges_max:
-		mitosisCooldown.stop() # stop if M is at max
+
 func _on_decay_tick_timeout() -> void:
 	stats.take_damage(health_max * (0.067/8)) 
 func _on_miotic_debuff_timeout() -> void:
