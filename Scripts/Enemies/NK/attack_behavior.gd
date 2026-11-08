@@ -45,7 +45,7 @@ func attack():
 	await get_tree().create_timer(stats.attack_cooldown).timeout # M1 cooldown
 	stats.can_attack = true
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if controllers.distance_to_target <= 1200 and stats.Rstamina >= 3 and stats.can_attack:
 		stats.can_attack = false
 		await attack()

@@ -4,6 +4,8 @@ extends Node2D
 @onready var control = %Controllers
 @onready var shooting_point = %ShootingPoint
 
+@onready var sfx = %Audio
+
 #TODO I don't think cooldowns work; set that up in stats
 # Also some of the M2 and autonM2 code seems jumbled, fix that at some point
 
@@ -12,8 +14,7 @@ func M2():
 	var new_bullet                 = MOUSE2                             .instantiate()
 	new_bullet                     .set                                 ("Player", self)
 	get_tree()                     .current_scene                       .add_child(new_bullet)
-	#M2SFX.pitch_scale             = randf_range                        (0.95, 1.05)
-	#M2SFX                         .play()
+	sfx.play_sound(sfx.M2, sfx.M2sfx)
 	new_bullet.global_position     = shooting_point            .global_position
 	new_bullet.global_rotation     = shooting_point            .global_rotation
 	stats.can_attack               = false
@@ -30,8 +31,7 @@ func AutonM2():
 		new_bullet                 .set                                 ("Player", self)
 		new_bullet                 .speed                              *= 1.25
 		get_tree()                 .current_scene                       .add_child(new_bullet)
-		#M2SFX.pitch_scale         = randf_range                        (0.95, 1.05)
-		#M2SFX                     .play()
+		sfx.play_sound(sfx.M2, sfx.M2sfx)
 		new_bullet.global_position = shooting_point            .global_position
 		new_bullet.global_rotation = shooting_point            .global_rotation
 		stats.can_attack           = false

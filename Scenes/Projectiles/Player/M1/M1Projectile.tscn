@@ -73,6 +73,7 @@ collision_layer = 2
 script = ExtResource("1_et8fp")
 player = true
 speed = 1250
+max_speed = 1500
 max_range = 3000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=235442897]

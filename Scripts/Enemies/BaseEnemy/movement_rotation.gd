@@ -51,7 +51,7 @@ func recoil(amount: float):
 	is_recoiling = true
 
 
-func movement_calculator(delta) -> Vector2:
+func movement_calculator(_delta) -> Vector2:
 	var final = Vector2.ZERO
 	
 	
@@ -83,7 +83,7 @@ func rotation_calculator(_delta) -> float: ### NOTE only really used for special
 	
 	return rotation
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if control.target != null:
 		nav2d.target_position = control.target.global_position
 	if is_recoiling:

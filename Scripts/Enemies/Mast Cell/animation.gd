@@ -45,7 +45,7 @@ func _on_animation_state_changed(state: AnimationStates) -> void:
 			dash_indicator.pause()
 			animation.play("Mast/Dash")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if movement.movement_locked == false and movement.rotation_locked == false:
 		sprite.rotation = get_angle_to(controller.target.global_position)
 		shootingPoint.rotation = get_angle_to(controller.target.global_position)

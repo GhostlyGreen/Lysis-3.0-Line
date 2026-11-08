@@ -75,7 +75,6 @@ alpha_curve = SubResource("CurveTexture_s4001")
 collision_layer = 2
 script = ExtResource("1_n2qxv")
 player = true
-speed = 4000
 max_range = 16000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=163812373]

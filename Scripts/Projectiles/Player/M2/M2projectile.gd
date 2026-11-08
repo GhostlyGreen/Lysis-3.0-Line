@@ -9,6 +9,7 @@ extends Projectile
 @onready var ImpactFx = $GPUParticles2D2
 @onready var sfx = $AudioStreamPlayer2D
 var areas_entered = []
+var tween: Tween
 
 var entered = []
 func _ready():
@@ -18,6 +19,11 @@ func _ready():
 	await get_tree().create_timer(0.05).timeout
 	collision.disabled = false # enables collision
 	
+	tween = create_tween()
+	tween.set_ease(Tween.EASE_IN)
+	tween.set_trans(Tween.TRANS_SINE)
+	
+	tween.tween_property(self, "speed", max_speed,0.25)
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.RIGHT.rotated(rotation) # define initial direction

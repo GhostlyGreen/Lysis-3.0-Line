@@ -7,6 +7,7 @@ extends Node
 @onready var shift_cooldown_timer  = $Timers/ShiftCooldown
 @onready var R_cooldown_timer      = $Timers/RCooldown
 @onready var M_cooldown_timer      = $Timers/MCooldown
+@onready var decay_timer           = $Timers/DecayTick
 #endregion
 #region ------------------------------ MOVEMENT VARIABLES ---------------------------------- ###
 
@@ -259,6 +260,11 @@ func heal(amount):
 	if amount <= 0:
 		return
 	health += amount
+func cleave(amount):
+	take_damage(max_health/amount)
+func miotic_decay():
+	decay = true
+	decay_timer.start()
 
 func _on_m_2_cooldown_timeout() -> void:
 	M2_charges        += 1 
@@ -280,7 +286,10 @@ func _on_m_cooldown_timeout() -> void:
 	
 	if M_charges     < M_charges_max:
 		M_cooldown_timer.start(M_cooldown)
-
 func _on_attack_cooldown_timeout() -> void:
 	can_attack = true
 #endregion
+
+
+func _on_decay_tick_timeout() -> void:
+	health -= max_health * 0.05

@@ -13,7 +13,7 @@ func play_animation(animation):
 	sprite.play(animation)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if movement.movement_locked == false:
 		sprite.rotation = owner.velocity.angle()
 

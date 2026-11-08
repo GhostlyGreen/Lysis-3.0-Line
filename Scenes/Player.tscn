@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://cnhthmddtthvk" path="res://Assets/Sprites/Player/Move/frame0010.png" id="29_fvoow"]
 [ext_resource type="Texture2D" uid="uid://dmcj64x16q506" path="res://Assets/Sprites/Player/Move/frame0011.png" id="30_v5fqo"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="32_hkrn1"]
+[ext_resource type="Script" uid="uid://de6skf8yrwju6" path="res://Scripts/Player/audio.gd" id="39_y6y60"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8n0"]
 radius = 11.0
@@ -261,7 +262,6 @@ wait_time = 0.035
 [node name="Combat" type="Node2D" parent="." unique_id=894103290]
 
 [node name="Hitboxes" type="Node2D" parent="Combat" unique_id=2022673555]
-visible = false
 position = Vector2(0, -40)
 
 [node name="Hitbox" type="Area2D" parent="Combat/Hitboxes" unique_id=1755012345]
@@ -324,6 +324,12 @@ script = ExtResource("4_wpo1r")
 
 [node name="MCooldown" type="Timer" parent="Stats/Timers" unique_id=2145628222]
 
+[node name="DecayTick" type="Timer" parent="Stats/Timers" unique_id=1562254807]
+wait_time = 0.125
+
+[node name="ghostTimer" type="Timer" parent="Stats/Timers" unique_id=549578575]
+wait_time = 0.030000000000000002
+
 [node name="Items" type="Node" parent="Stats" unique_id=565481258]
 
 [node name="StatusEffects" type="Node" parent="." unique_id=1074806543]
@@ -374,8 +380,10 @@ shadow_item_cull_mask = 511
 texture = SubResource("GradientTexture2D_dxoup")
 
 [node name="Audio" type="Node2D" parent="." unique_id=1234986198]
+unique_name_in_owner = true
 visible = false
 position = Vector2(0, -30)
+script = ExtResource("39_y6y60")
 
 [node name="M1" type="AudioStreamPlayer" parent="Audio" unique_id=564025333]
 stream = ExtResource("4_52ee3")
@@ -396,33 +404,6 @@ volume_db = -8.0
 [node name="AudioListener2D" type="AudioListener2D" parent="Audio" unique_id=1492266321]
 current = true
 
-[node name="Logic" type="Node2D" parent="." unique_id=1127011452]
-visible = false
-position = Vector2(0, -20)
-
-[node name="DecayTick" type="Timer" parent="Logic" unique_id=655035442]
-wait_time = 0.125
-
-[node name="StaminaRegen" type="Timer" parent="Logic" unique_id=2005075419]
-wait_time = 2.0
-one_shot = true
-
-[node name="M2Cooldown" type="Timer" parent="Logic" unique_id=1872725258]
-wait_time = 2.0
-one_shot = true
-
-[node name="RCooldown" type="Timer" parent="Logic" unique_id=1427290730]
-wait_time = 8.0
-one_shot = true
-
-[node name="MitosisCooldown" type="Timer" parent="Logic" unique_id=1221580679]
-wait_time = 25.0
-one_shot = true
-
-[node name="MioticDebuff" type="Timer" parent="Logic" unique_id=1246458219]
-wait_time = 15.0
-one_shot = true
-
 [connection signal="area_entered" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="Stats/Timers/AttackCooldown" to="Stats" method="_on_attack_cooldown_timeout"]
@@ -430,9 +411,5 @@ one_shot = true
 [connection signal="timeout" from="Stats/Timers/ShiftCooldown" to="Stats" method="_on_shift_cooldown_timeout"]
 [connection signal="timeout" from="Stats/Timers/RCooldown" to="Stats" method="_on_r_cooldown_timeout"]
 [connection signal="timeout" from="Stats/Timers/MCooldown" to="Stats" method="_on_m_cooldown_timeout"]
-[connection signal="timeout" from="Logic/DecayTick" to="." method="_on_decay_tick_timeout"]
-[connection signal="timeout" from="Logic/StaminaRegen" to="." method="_on_stamina_regen_timeout"]
-[connection signal="timeout" from="Logic/M2Cooldown" to="." method="_on_m_2_cooldown_timeout"]
-[connection signal="timeout" from="Logic/RCooldown" to="." method="_on_r_cooldown_timeout"]
-[connection signal="timeout" from="Logic/MitosisCooldown" to="." method="_on_mitosis_cooldown_timeout"]
-[connection signal="timeout" from="Logic/MioticDebuff" to="." method="_on_miotic_debuff_timeout"]
+[connection signal="timeout" from="Stats/Timers/DecayTick" to="Stats" method="_on_decay_tick_timeout"]
+[connection signal="timeout" from="Stats/Timers/ghostTimer" to="Controllers/MovementRotation" method="_on_ghost_timer_timeout"]

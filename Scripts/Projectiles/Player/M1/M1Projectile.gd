@@ -9,12 +9,19 @@ extends Projectile
 @onready var sprite = $Sprite2D
 var areas_entered = []
 
+var tween: Tween
 func _ready():
 	super._ready()
 	look_at(get_global_mouse_position()) # look at mouse
 	collision.disabled = true # disable collision - to aid in preventing collision with player
 	await get_tree().create_timer(0.05).timeout 
 	collision.disabled = false # enable collision
+	
+	tween = create_tween()
+	tween.set_ease(Tween.EASE_IN)
+	tween.set_trans(Tween.TRANS_SINE)
+	
+	tween.tween_property(self, "speed", max_speed,0.25)
 
 
 func _physics_process(delta: float) -> void:

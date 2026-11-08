@@ -4,7 +4,7 @@ extends movement_and_rotation
 @onready var attack =  %Attack_Behavior
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var axis = (nav2d.get_next_path_position() - global_position).normalized()
 	var intended_velocity = axis * stats.speed
 	#nav2d.target = controllers.target

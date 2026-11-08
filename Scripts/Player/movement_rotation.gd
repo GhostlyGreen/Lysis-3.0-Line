@@ -3,11 +3,13 @@ extends Node2D
 @onready var M1 = %M1
 @onready var M2 = %M2
 
+@onready var sfx =  %Audio
+@onready var DashStartVFX = $"../../Visuals/Sprite/DashStartVFX"
 
 @onready var sprite = %Sprite
 @onready var hitbox = $"../../Combat/Hitboxes/Hitbox/Colision"
-@onready var ghost_timer = $GhostTime
-@onready var Camera = $"../../Visuals/Camera2D"
+@onready var ghost_timer = $"../../Stats/Timers/ghostTimer"
+var Camera: Camera2D
 
 @onready var control = %Controllers
 @onready var stats = %Stats
@@ -44,6 +46,8 @@ var has_rotation_output = false
 
 var dash_tween: Tween
 
+const GhostScene = preload("res://Scenes/ghost.tscn")
+
 func _ready():
 	nav2d.avoidance_enabled = avoidance_enabled
 	nav2d.radius = radius
@@ -51,6 +55,7 @@ func _ready():
 	nav2d.max_neighbors = max_neighbors
 	nav2d.time_horizon_agents = time_horizon_agents
 	nav2d.max_speed = stats.speed
+	Camera = %Camera2D
 
 func player_movement(_delta):
 	var direction       = Input.get_vector(                 # Gets velocity vector
@@ -88,19 +93,20 @@ func follow_movement(_delta):
 		var dir                          = to_target.normalized()
 		#if chase == true:
 		navigation_velocity              = dir * stats.speed * 0.9
-		#Sprite                           .play("Moving")                                            # This is Bad, dont do this
+		sprite                           .play("Moving")                                            # This is Bad, dont do this
 	else:
 		navigation_velocity              = Vector2.ZERO
-		#Sprite                          .play("Idle")
-	#if to_target                       != Vector2.ZERO:
-		#Sprite.rotation                 = to_target.angle() + PI/2
+		sprite                          .play("Idle")
+	if to_target                       != Vector2.ZERO:
+		sprite.rotation                 = to_target.angle() + PI/2
 	
 	if GameManager.mark_target          != null:
 		M2.AutonM2()
 		M1.AutonM1()
 
+
 func start_dash():
-	if stats.stamina             > 0 or stats.is_dashing:                          #  Can you dash?
+	if stats.stamina             > 0 and not stats.is_dashing:                     #  Can you dash?
 		Engine.time_scale        = 0.05
 		await get_tree()         .create_timer(0.05, true, false, true).timeout
 		Engine.time_scale        = 1.0
@@ -119,9 +125,8 @@ func start_dash():
 		dash_tween.finished.connect(_on_dash_finished)
 
 		
-		#DashSFX.pitch_scale     = randf_range(0.85,1.15)
-		#DashSFX                 .play()
-		#DashStartVFX.emitting   = true
+		sfx.play_sound(sfx.dash, sfx.dashsfx)
+		DashStartVFX.emitting   = true
 
 		var tween                = create_tween()
 		tween                    .set_trans(Tween.TRANS_BOUNCE)
@@ -144,6 +149,7 @@ func _on_dash_finished():
 	stats.is_dashing    = false
 	hitbox.disabled     = false
 	ghost_timer.stop()
+
 
 func recoil(amount: float):
 	var backward = -Vector2.RIGHT.rotated(shootingPoint.global_rotation)
@@ -173,3 +179,12 @@ func _physics_process(_delta: float) -> void:
 		recoil_velocity *= recoil_decay  # decay factor
 		if recoil_velocity.length() < 20:
 			is_recoiling = false
+
+func instance_ghost():
+	var ghost = GhostScene.instantiate()
+	
+	get_tree().current_scene.add_child(ghost)
+	ghost.global_rotation = sprite.global_rotation
+	ghost.global_position = sprite.global_position
+func _on_ghost_timer_timeout() -> void:
+	instance_ghost()

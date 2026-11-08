@@ -9,6 +9,8 @@ extends Projectile
 var target : Vector2 = Vector2(5, 5)
 var exploding = false
 
+var tween : Tween
+
 func explode():
 	if exploding:
 		return
@@ -27,10 +29,18 @@ func _ready():
 	target = get_global_mouse_position()
 	look_at(target) # rotation and alignment
 	
+	
 	collision.disabled = true
 	await get_tree().create_timer(0.05, true, false, true).timeout
 	collision.disabled = false
 	# makes sure projectile doesnt colide with player
+	
+	tween = create_tween()
+	tween.finished.connect(_on_tween_finished)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "global_position", target, 1.5)
+	
 func _on_impact_detector_body_entered(body: Node2D) -> void:
 	if body == owner:
 		return # dont explode if it hits yourself
@@ -53,27 +63,30 @@ func play_impact_sound():
 
 	audio.finished.connect(audio.queue_free)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	# Variables
 	var multiplier = 0.95
-	var rotation = (PI/16)
+	var Rotation = (PI/16)
 	
 	# Rotation
-	rotation *= multiplier 
-	projectile_sprite.rotate(rotation)
+	Rotation *= multiplier 
+	projectile_sprite.rotate(Rotation)
 	
-	# Movement
-	speed *= multiplier
-	global_position = global_position.move_toward(target, delta * speed)
-	
-	# Logic
-	if global_position.distance_to(target) <= 5:
-		global_position = target
-		speed = 0
-	if speed < 75:
-		multiplier = 0.5
-	if speed < 40:
-		rotation = 0
-		speed = 0
-	if speed == 0 and not exploding:
-		explode()
+	## Movement
+	#speed *= multiplier
+	#global_position = global_position.move_toward(target, delta * speed)
+	#
+	## Logic
+	#if global_position.distance_to(target) <= 5:
+		#global_position = target
+		#speed = 0
+	#if speed < 75:
+		#multiplier = 0.5
+	#if speed < 40:
+		#rotation = 0
+		#speed = 0
+	#if speed == 0 and not exploding:
+		#explode()
+
+func _on_tween_finished():
+	explode()

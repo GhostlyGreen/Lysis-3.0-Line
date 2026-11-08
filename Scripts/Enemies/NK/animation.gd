@@ -20,6 +20,6 @@ func play_particles2():
 	particles2.emitting = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if movement.movement_locked == false:
 		sprite.rotation = get_angle_to(controller.target.global_position)

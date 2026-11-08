@@ -7,6 +7,7 @@ extends Area2D
 @export var pierce_cap = 2
 
 @export var speed = 2000
+@export var max_speed = 3000
 @export var max_range = 1250
 var travelled_distance = 0
 
