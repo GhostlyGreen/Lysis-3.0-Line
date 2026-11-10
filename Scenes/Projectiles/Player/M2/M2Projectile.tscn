@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b11r00t1iepu0" path="res://Assets/Sprites/M2.png" id="2_i8kp7"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="4_1f4qw"]
 [ext_resource type="Script" uid="uid://dsmprahebq0sb" path="res://Scenes/Projectiles/Player/M1/gpu_particles_2d_2.gd" id="5_gwmu3"]
+[ext_resource type="Gradient" uid="uid://ctni7pa25ujnj" path="res://Resources/m1m2trail.tres" id="5_hbpjl"]
 [ext_resource type="AudioStream" uid="uid://bnf27ehaotbft" path="res://Assets/Sounds/Player SFX/PierceM2.mp3" id="6_cdhvv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwjfe"]
@@ -14,6 +15,10 @@ height = 54.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xjhbe"]
 radius = 7.0
 height = 54.0
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_181wt"]
+gradient = ExtResource("5_hbpjl")
+use_hdr = true
 
 [sub_resource type="Curve" id="Curve_gwmu3"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6515152, 0.3820225), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -31,7 +36,7 @@ initial_velocity_max = 800.0
 gravity = Vector3(0, 0, 0)
 scale_max = 4.0
 scale_curve = SubResource("CurveTexture_cdhvv")
-color = Color(0.3764706, 0.9137255, 0.7254902, 1)
+color_ramp = SubResource("GradientTexture1D_181wt")
 
 [sub_resource type="Gradient" id="Gradient_pr2bp"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -42,6 +47,7 @@ width = 200
 height = 200
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.831058, 0.1109215)
 
 [sub_resource type="Curve" id="Curve_cdhvv"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.4885845, 0.0, 0, 0]
@@ -49,6 +55,10 @@ point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_s4001"]
 curve = SubResource("Curve_cdhvv")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yf2hq"]
+gradient = ExtResource("5_hbpjl")
+use_hdr = true
 
 [sub_resource type="Curve" id="Curve_c6c8d"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56060606, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -68,13 +78,15 @@ damping_max = 1000.00006
 scale_min = 0.5
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_hbpjl")
-color = Color(0.61960787, 0.89411765, 0.70980394, 1)
+color_ramp = SubResource("GradientTexture1D_yf2hq")
 alpha_curve = SubResource("CurveTexture_s4001")
 
 [node name="M2Projectile" type="Area2D" unique_id=1359512488]
 collision_layer = 2
 script = ExtResource("1_n2qxv")
 player = true
+pierce_cap = 5
+damage = 25.0
 max_range = 16000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=163812373]
@@ -105,7 +117,6 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_xjhbe")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=882729605]
-self_modulate = Color(3.6207693, 3.6207693, 3.6207693, 1)
 position = Vector2(-24, 0)
 rotation = 3.1415927
 amount = 16
@@ -117,11 +128,11 @@ process_material = SubResource("ParticleProcessMaterial_s4001")
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 color = Color(0.3372549, 0.7490196, 0.6117647, 1)
-energy = 0.95
+energy = 0.75
+shadow_enabled = true
 texture = SubResource("GradientTexture2D_1f4qw")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=129965130 groups=["Marking"]]
-self_modulate = Color(3.2944162, 3.2944162, 3.2944162, 1)
 position = Vector2(-16, 0)
 rotation = -3.1415925
 emitting = false

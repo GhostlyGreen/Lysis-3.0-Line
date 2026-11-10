@@ -8,6 +8,11 @@ extends Node
 @onready var R_cooldown_timer      = $Timers/RCooldown
 @onready var M_cooldown_timer      = $Timers/MCooldown
 @onready var decay_timer           = $Timers/DecayTick
+@onready var health_regen_timer    = $Timers/HealthRegen
+@onready var Iframes_timer         = $Timers/Iframes
+
+@onready var healthbar             = $"../Visuals/TempHealthbar"
+@onready var hurt                  = $"../Visuals/Animations"
 #endregion
 #region ------------------------------ MOVEMENT VARIABLES ---------------------------------- ###
 
@@ -49,7 +54,6 @@ var is_dashing        : bool   = false
 
 
 # --- Scaling: Base
-
 var base_max_health         : float = 100
 var base_health_regen       : float = 1.0
 
@@ -60,6 +64,7 @@ var health_multiplier       : float   = 1
 var health_additive         : float   = 0
 var health_regen_multiplier : float   = 1
 var health_regen_additive   : float   = 0
+var health_regen_ramp_up    : float   = 0
 
 var _health      : float = 100
 var health       : float = 100:
@@ -79,6 +84,9 @@ var max_health   : float:
 var health_regen : float:
 	get:
 		return (base_health_regen * health_regen_multiplier) + health_regen_additive
+
+#regulatory
+var can_take_damage : bool = true
 #endregion 
 #region ------------------------------ STAMINA VARIABLES ----------------------------------- ###
 
@@ -154,7 +162,7 @@ var base_attack_cooldown_multiplier : float = 1.0
 var M2_cooldown_multiplier          : float = 1.0
 var stamina_cooldown_multiplier     : float = 1.0
 var R_cooldown_multiplier           : float = 1.0
-var M_cooldown_multiplier            : float = 1.0
+var M_cooldown_multiplier           : float = 1.0
 var global_cooldown_multiplier      : float = 1.0
 
 var M2_charges_additive             : int = 0
@@ -220,10 +228,15 @@ signal M_charges_changed  (amount: int, total: int)
 
 
 #endregion
+#region ------------------------------ MISC VARIABLES -------------------------------------- ###
+var health_ramp_tween: Tween
+#endregion
 #region ------------------------------ FUNCTIONS ------------------------------------------- ###
 
 func _ready():
 	update_cooldowns()
+	health_changed.connect(_on_health_changed)
+	healthbar.init_health(health)
 
 func update_cooldowns():
 	attack_cooldown_timer.wait_time = attack_cooldown
@@ -250,10 +263,35 @@ func spend_M_charges  (amount) :
 		M_cooldown_timer.start(M_cooldown)
 
 func take_damage(amount):
-	health -= amount
-			#hurt.play("Base/TakeDamage")
+	if can_take_damage == true:
+		health         -= amount
+		hurt.play("Base/TakeDamage")
+		can_take_damage = false
+		Iframes_timer.start()
+	
+	if health_ramp_tween and health_ramp_tween.is_running():
+		health_ramp_tween.kill()
+	
+	health_regen_ramp_up = 0.0
+	health_ramp_tween = create_tween()
+	health_ramp_tween.set_trans(Tween.TRANS_QUART)
+	health_ramp_tween.set_ease(Tween.EASE_IN)
+	health_ramp_tween.tween_property(self, "health_regen_ramp_up", 1.0, 10.0)
 
-			
+	if health <= 0:
+		died.emit()
+func take_damage_no_Iframes(amount):
+	health         -= amount
+	
+	if health_ramp_tween and health_ramp_tween.is_running():
+		health_ramp_tween.kill()
+	
+	health_regen_ramp_up = 0.0
+	health_ramp_tween = create_tween()
+	health_ramp_tween.set_trans(Tween.TRANS_QUART)
+	health_ramp_tween.set_ease(Tween.EASE_IN)
+	health_ramp_tween.tween_property(self, "health_regen_ramp_up", 1.0, 10.0)
+
 	if health <= 0:
 		died.emit()
 func heal(amount):
@@ -265,7 +303,13 @@ func cleave(amount):
 func miotic_decay():
 	decay = true
 	decay_timer.start()
-
+func _on_health_changed(_amount: float, _total: float) -> void:
+	healthbar.health = health
+	if health < max_health:
+		if health_regen_timer.is_stopped():
+			health_regen_timer.start()
+	else:
+		health_regen_timer.stop()
 func _on_m_2_cooldown_timeout() -> void:
 	M2_charges        += 1 
 	
@@ -288,8 +332,10 @@ func _on_m_cooldown_timeout() -> void:
 		M_cooldown_timer.start(M_cooldown)
 func _on_attack_cooldown_timeout() -> void:
 	can_attack = true
-#endregion
-
-
 func _on_decay_tick_timeout() -> void:
-	health -= max_health * 0.05
+	take_damage_no_Iframes(max_health * 0.05)
+func _on_health_regen_timeout() -> void:
+	heal(health_regen * health_regen_ramp_up)
+func _on_iframes_timeout() -> void:
+	can_take_damage = true
+#endregion

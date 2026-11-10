@@ -10,12 +10,15 @@ extends Node
 @onready var poisonTimer = $Poison
 var is_poisoned := false
 
-func apply_poison(duration: float = 8.0): # Poison Logic
-	if is_poisoned and poisonTimer.is_stopped() and stats.poisonable == true: # Case 1 : Poisoned and not Poisioned Already?
-		poisonTimer.start(duration)
-		poisonTick.start() # start poison damage
-	elif is_poisoned: # Case 2 : Poisoned, Poisoned already?
-		poisonTimer.start() # Restart Poison timer
+func apply_poison(duration: float = 8.0):
+	if not stats.poisonable:
+		return
+
+	if not is_poisoned:
+		is_poisoned = true
+		poisonTick.start()
+
+	poisonTimer.start(duration)
 
 func _on_poison_timeout() -> void:
 	is_poisoned = false # Stop poison effect

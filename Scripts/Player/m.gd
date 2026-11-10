@@ -27,6 +27,9 @@ func Mitosis():
 	new_mob.Camera = cam
 	new_mob.movement.Camera = cam
 
+	new_mob.stats.take_damage_no_Iframes(stats.max_health/2)
+	stats.take_damage_no_Iframes(stats.max_health/2)
+
 	new_mob.movement.start_dash()
 	new_mob.stats.spend_M_charges(1)
 	stats.clone = true
@@ -36,6 +39,4 @@ func Mitosis():
 
 	stats.speed *= 1.35
 	stats.attack_cooldown *= 0.9
-	
-	new_mob.stats.cleave(2)
-	stats.cleave(2)
+	stats.miotic_decay()

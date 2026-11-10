@@ -5,9 +5,7 @@ extends Node2D
 @onready var shooting_point = %ShootingPoint
 
 @onready var sfx = %Audio
-
-#TODO I don't think cooldowns work; set that up in stats
-# Also some of the M2 and autonM2 code seems jumbled, fix that at some point
+@onready var vfx = $"../../Hitboxes/ShootingPoint/GPUParticles2D4"
 
 func M2():
 	const MOUSE2                   = preload                            ("res://Scenes/Projectiles/Player/M2/M2Projectile.tscn")
@@ -18,14 +16,29 @@ func M2():
 	new_bullet.global_position     = shooting_point            .global_position
 	new_bullet.global_rotation     = shooting_point            .global_rotation
 	stats.can_attack               = false
+	emit_particle()
 	control.m2Out                  .emit()
 	stats.attack_cooldown_timer    .start()
 	stats                          .spend_M2_charges(1)
 
+func emit_particle():
+	var particle = vfx.duplicate() as GPUParticles2D
+
+	particle.emitting = false
+	particle.one_shot = true
+
+	get_tree().current_scene.add_child(particle)
+
+	particle.global_position = shooting_point.global_position + Vector2(25,0).rotated(shooting_point.global_rotation)
+	particle.global_rotation = shooting_point.global_rotation
+
+	particle.finished.connect(particle.queue_free)
+
+	particle.emitting = true
 
 func AutonM2():
-	if stats.can_attack and stats.M2_Charges > 0:
-		shooting_point    .look_at                             (GameManager.mark_target.global_position)
+	if stats.can_attack and stats.M2_charges > 0:
+		shooting_point    .look_at                                      (GameManager.mark_target.owner.global_position)
 		const MOUSE2               = preload                            ("res://Scenes/Projectiles/Player/M2/M2Projectile.tscn")
 		var new_bullet             = MOUSE2                             .instantiate()
 		new_bullet                 .set                                 ("Player", self)
@@ -34,6 +47,7 @@ func AutonM2():
 		sfx.play_sound(sfx.M2, sfx.M2sfx)
 		new_bullet.global_position = shooting_point            .global_position
 		new_bullet.global_rotation = shooting_point            .global_rotation
+		emit_particle()
 		stats.can_attack           = false
 		control.m2Out              .emit()
 		stats.attack_cooldown_timer    .start()

@@ -1,6 +1,7 @@
 extends Area2D
 
 @onready var Colision = $Colision
+@onready var stats    = %Stats
 
 var can_take_damage = true
 
@@ -19,7 +20,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	for enemy in contact_damage_dictionary:
 		if can_take_damage == true:
-			owner.take_damage(contact_damage_dictionary[enemy], false)
+			stats.take_damage(contact_damage_dictionary[enemy])
 
 func on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"): # Are you an enemy?
@@ -28,7 +29,7 @@ func on_area_entered(area: Area2D) -> void:
 			Enums.enemy_damage_type.hitscan: # Hitscan?
 				pass # This is done by the raycast
 			Enums.enemy_damage_type.projectile: # Projectile?
-				owner.take_damage(area.damage, false)
+				stats.take_damage(area.damage)
 			Enums.enemy_damage_type.contact: # Contact?
 				if not contact_damage_dictionary.has(area):
 					contact_damage_dictionary[area] = area.contact_damage

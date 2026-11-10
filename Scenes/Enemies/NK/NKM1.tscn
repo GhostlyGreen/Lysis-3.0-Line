@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cfevp472fyo2x" path="res://Assets/Sprites/Enemy/NK Cell/NKprojectile.png" id="1_xsaqd"]
 [ext_resource type="Script" uid="uid://dovehog2dolc8" path="res://Scenes/Enemies/NK/hitbox.gd" id="2_xxg08"]
 [ext_resource type="Texture2D" uid="uid://byhsvmmlq6el1" path="res://Assets/VFX/Original/GeneralBubble.png" id="4_l2glm"]
+[ext_resource type="Texture2D" uid="uid://crq87qvewb6lh" path="res://Resources/circleLight.tres" id="5_buv1f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1t42x"]
 radius = 5.0
@@ -28,16 +29,6 @@ scale_min = 1.5
 scale_max = 2.0
 scale_curve = SubResource("CurveTexture_buv1f")
 color = Color(0.5803922, 0.20784314, 0.9529412, 1)
-
-[sub_resource type="Gradient" id="Gradient_l2glm"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_buv1f"]
-gradient = SubResource("Gradient_l2glm")
-width = 200
-height = 200
-fill = 1
-fill_from = Vector2(0.5, 0.5)
 
 [node name="NKM1" type="CharacterBody2D" unique_id=2017837764 groups=["Enemy"]]
 collision_layer = 2
@@ -83,4 +74,5 @@ rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 color = Color(0.77254903, 0.38431373, 0.8509804, 1)
 energy = 0.75
-texture = SubResource("GradientTexture2D_buv1f")
+shadow_enabled = true
+texture = ExtResource("5_buv1f")

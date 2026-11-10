@@ -8,9 +8,12 @@ extends Projectile
 
 @onready var ImpactFx = $GPUParticles2D2
 @onready var sfx = $AudioStreamPlayer2D
+
+
+@onready var sprite = $Sprite2D
 var areas_entered = []
 var tween: Tween
-
+var spawn_tween : Tween
 var entered = []
 func _ready():
 	super._ready()
@@ -18,6 +21,18 @@ func _ready():
 	collision.disabled = true # disables collision 
 	await get_tree().create_timer(0.05).timeout
 	collision.disabled = false # enables collision
+	
+	spawn_tween = create_tween()
+	spawn_tween.set_ease(Tween.EASE_OUT)
+	spawn_tween.set_trans(Tween.TRANS_SINE)
+	spawn_tween.set_parallel(true)
+
+	modulate.a = 0.15
+	spawn_tween.tween_property(self, "modulate:a", 1, 0.1)
+
+	sprite.scale = Vector2(0.1, 0.1)
+	spawn_tween.tween_property(sprite, "scale", Vector2(1.5,2.5),0.1)
+	
 	
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN)
@@ -45,8 +60,15 @@ func spawn_impact_fx() -> void:
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy") and not areas_entered.has(area):
-		spawn_impact_fx()
-		areas_entered.append(area)
-		pierce_count += 1
-		sfx.pitch_scale = randf_range(0.95, 1.05)
-		sfx.play()
+		var enemy_stats = area.stats if "stats" in area else null
+		if enemy_stats != null:
+			enemy_stats.take_damage(damage)
+			spawn_impact_fx()
+			areas_entered.append(area)
+			pierce_count += 1
+			sfx.pitch_scale = randf_range(0.95, 1.05)
+			sfx.play()
+
+		var enemy_effects = area.effects if "effects" in area else null
+		if enemy_effects != null:
+			GameManager.apply_mark(enemy_effects)

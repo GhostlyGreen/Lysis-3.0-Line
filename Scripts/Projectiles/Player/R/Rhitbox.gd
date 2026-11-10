@@ -7,5 +7,3 @@ func _ready():
 
 func set_disabled(is_disabled: bool) -> void:
 	colision_shape.set_deferred("disabled", is_disabled)
-	collision_layer = 7
-	collision_mask = 1

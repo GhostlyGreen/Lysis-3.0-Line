@@ -70,6 +70,10 @@ scale_max = 6.0
 scale_curve = SubResource("CurveTexture_sbv74")
 color = Color(0.6784314, 0.28627452, 0.8745098, 1)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dxoup"]
+cull_mode = 2
+polygon = PackedVector2Array(-40, -8, -36, -16, -32, -24, -28, -28, -24, -32, -16, -36, -8, -36, -8, -48, -4, -48, -4, -56, 4, -56, 4, -48, 8, -48, 8, -36, 20, -36, 20, -40, 24, -40, 24, -44, 40, -44, 40, -40, 56, -24, 60, -16, 60, -4, 64, -4, 64, 4, 56, 4, 48, 16, 40, 16, 40, 20, 24, 36, 8, 36, 8, 48, 4, 48, 4, 56, -4, 56, -4, 48, -8, 48, -8, 36, -28, 36, -32, 32, -36, 16, -40, 4, -48, 4, -48, 8, -60, 8, -60, 4, -52, 4, -52, -4, -60, -4, -60, -8, -48, -8, -48, -4, -40, -4)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ecrr"]
 radius = 5.421076
 
@@ -130,6 +134,10 @@ lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_dxoup")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Controllers/Animation/Sprite" unique_id=1767735872]
+scale = Vector2(0.25, 0.25)
+occluder = SubResource("OccluderPolygon2D_dxoup")
 
 [node name="TargetTimer" type="Timer" parent="Controllers" unique_id=1164702690]
 wait_time = 0.35

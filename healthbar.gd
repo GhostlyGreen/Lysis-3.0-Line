@@ -51,7 +51,3 @@ func _on_player_cleaved(amount) -> void:
 	if restrict:
 		restrict.max_value = max_value
 		restrict.value = (max_value/amount)
-
-
-func _on_miotic_debuff_timeout() -> void:
-	restrict.value = 0

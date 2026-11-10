@@ -6,6 +6,9 @@ extends Area2D
 @export var pierce_count = 0
 @export var pierce_cap = 2
 
+@export var damage      = 10.0
+@export var damage_mult = 1.0
+
 @export var speed = 2000
 @export var max_speed = 3000
 @export var max_range = 1250
