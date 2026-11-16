@@ -5,6 +5,8 @@
 [node name="Ghost" type="Sprite2D" unique_id=1457336780]
 self_modulate = Color(0.2065543, 0.2065543, 0.20655426, 1)
 show_behind_parent = true
+top_level = true
+light_mask = 257
 position = Vector2(0, 10)
 scale = Vector2(3, 3)
 script = ExtResource("2_108wt")

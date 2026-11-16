@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://o2tyepupthfr"]
+
+[ext_resource type="Texture2D" uid="uid://cgn3ijc7dlyeh" path="res://Assets/Sprites/Lights/cone.png" id="1_veeg5"]
+[ext_resource type="Shader" uid="uid://b4fjg8mb7evei" path="res://Scenes/UI/Player/Flashlight.gdshader" id="2_5w4q8"]
+[ext_resource type="Script" uid="uid://b07qoco8id0av" path="res://Scenes/UI/Player/flashlight_manager.gd" id="2_rh80x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_veeg5"]
+shader = ExtResource("2_5w4q8")
+shader_parameter/start_angle = -0.5
+shader_parameter/end_angle = 0.5
+shader_parameter/inner_radius = 0.233
+shader_parameter/outer_radius = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rh80x"]
+shader = ExtResource("2_5w4q8")
+shader_parameter/start_angle = -0.5
+shader_parameter/end_angle = 0.5
+shader_parameter/inner_radius = 0.233
+shader_parameter/outer_radius = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2od3"]
+shader = ExtResource("2_5w4q8")
+shader_parameter/start_angle = -0.4
+shader_parameter/end_angle = 0.4
+shader_parameter/inner_radius = 0.238
+shader_parameter/outer_radius = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0ypi"]
+shader = ExtResource("2_5w4q8")
+shader_parameter/start_angle = -0.4
+shader_parameter/end_angle = 0.4
+shader_parameter/inner_radius = 0.238
+shader_parameter/outer_radius = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dv4xd"]
+shader = ExtResource("2_5w4q8")
+shader_parameter/start_angle = -1.0
+shader_parameter/end_angle = 1.0
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 0.5
+
+[node name="PointLight2D" type="PointLight2D" unique_id=382267936]
+texture_filter = 1
+position = Vector2(46, 0)
+rotation = 1.5707964
+color = Color(0.3372549, 0.7490196, 0.6117647, 1)
+shadow_enabled = true
+shadow_item_cull_mask = 257
+texture = ExtResource("1_veeg5")
+script = ExtResource("2_rh80x")
+
+[node name="M2" type="TextureProgressBar" parent="." unique_id=481173405]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+light_mask = 524289
+material = SubResource("ShaderMaterial_veeg5")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -615.2
+offset_top = -617.99896
+offset_right = -575.2
+offset_bottom = -577.999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(18, 18)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+fill_mode = 5
+radial_initial_angle = 15.0
+radial_fill_degrees = 15.0
+nine_patch_stretch = true
+texture_progress = ExtResource("1_veeg5")
+tint_progress = Color(2.1658838e-07, 0.46060085, 0.38641828, 1)
+
+[node name="M1" type="TextureProgressBar" parent="." unique_id=1803638192]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+light_mask = 524289
+material = SubResource("ShaderMaterial_rh80x")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -615.1997
+offset_top = -617.9986
+offset_right = -575.1997
+offset_bottom = -577.9987
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(18, 18)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.01
+value = 100.0
+fill_mode = 5
+radial_fill_degrees = 15.0
+nine_patch_stretch = true
+texture_progress = ExtResource("1_veeg5")
+tint_progress = Color(0, 0.44612134, 0.48209345, 1)
+
+[node name="Shift" type="TextureProgressBar" parent="." unique_id=154866085]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+light_mask = 524289
+material = SubResource("ShaderMaterial_d2od3")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -495.99997
+offset_top = -497.59924
+offset_right = -455.99997
+offset_bottom = -457.5993
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(12, 12)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.01
+value = 100.0
+fill_mode = 5
+radial_fill_degrees = 15.0
+nine_patch_stretch = true
+texture_progress = ExtResource("1_veeg5")
+tint_progress = Color(0.48396522, 0, 0.17718816, 1)
+
+[node name="R" type="TextureProgressBar" parent="." unique_id=1547108393]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+light_mask = 524289
+material = SubResource("ShaderMaterial_e0ypi")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -495.99997
+offset_top = -497.9992
+offset_right = -455.99997
+offset_bottom = -457.99927
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(12, 12)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.01
+value = 100.0
+fill_mode = 5
+radial_initial_angle = 15.0
+radial_fill_degrees = 15.0
+nine_patch_stretch = true
+texture_progress = ExtResource("1_veeg5")
+tint_progress = Color(0.1909622, 0.46605903, 0, 1)
+
+[node name="Q" type="TextureProgressBar" parent="." unique_id=2131658152]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+light_mask = 524289
+material = SubResource("ShaderMaterial_dv4xd")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -375.2
+offset_right = -336.0
+offset_bottom = -335.20013
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(6, 6)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.01
+value = 100.0
+fill_mode = 5
+radial_initial_angle = 15.0
+radial_fill_degrees = 30.0
+nine_patch_stretch = true
+texture_progress = ExtResource("1_veeg5")
+tint_progress = Color(0.40850037, 5.080201e-05, 0.36619586, 1)

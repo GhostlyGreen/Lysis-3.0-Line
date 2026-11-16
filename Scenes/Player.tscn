@@ -19,8 +19,8 @@
 [ext_resource type="Gradient" uid="uid://7wcbv066mgyv" path="res://Resources/m1m2fire.tres" id="7_v5fqo"]
 [ext_resource type="AudioStream" uid="uid://smudycsnto8g" path="res://Assets/Sounds/Player SFX/Dash.mp3" id="7_yoq75"]
 [ext_resource type="Texture2D" uid="uid://cnv48i03uqogp" path="res://Assets/Sprites/Player/Idle/frame0004.png" id="8_lyrkg"]
-[ext_resource type="Texture2D" uid="uid://cgn3ijc7dlyeh" path="res://Assets/Sprites/Lights/cone.png" id="8_v5fqo"]
 [ext_resource type="Script" uid="uid://d11uea7hkvwia" path="res://Scripts/Player/r.gd" id="8_y6y60"]
+[ext_resource type="PackedScene" uid="uid://o2tyepupthfr" path="res://Scenes/UI/Player/Flashlight.tscn" id="8_yf17c"]
 [ext_resource type="Texture2D" uid="uid://cy3hevbj2qhap" path="res://Assets/Sprites/Player/Idle/frame0005.png" id="9_c43xd"]
 [ext_resource type="Script" uid="uid://d1fwm5urkku4b" path="res://Scripts/Player/m.gd" id="9_vmcrb"]
 [ext_resource type="Texture2D" uid="uid://b1nrdyjg000xm" path="res://Assets/Sprites/Player/Idle/frame0006.png" id="10_avx33"]
@@ -355,14 +355,8 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_yf17c")
 
-[node name="PointLight2D" type="PointLight2D" parent="Combat/Hitboxes/ShootingPoint" unique_id=1099406712]
-texture_filter = 1
-position = Vector2(46, 0)
-rotation = 1.5707964
-scale = Vector2(5, 5)
-color = Color(0.3372549, 0.7490196, 0.6117647, 1)
-shadow_enabled = true
-texture = ExtResource("8_v5fqo")
+[node name="PointLight2D" parent="Combat/Hitboxes/ShootingPoint" unique_id=382267936 instance=ExtResource("8_yf17c")]
+scale = Vector2(3, 3)
 
 [node name="Area2D" type="Area2D" parent="Combat/Hitboxes" unique_id=179982375]
 collision_layer = 0
@@ -398,14 +392,19 @@ script = ExtResource("4_wpo1r")
 [node name="Timers" type="Node" parent="Stats" unique_id=510924515]
 
 [node name="AttackCooldown" type="Timer" parent="Stats/Timers" unique_id=644247471]
+one_shot = true
 
 [node name="M2Cooldown" type="Timer" parent="Stats/Timers" unique_id=713216867]
+one_shot = true
 
 [node name="ShiftCooldown" type="Timer" parent="Stats/Timers" unique_id=1749951131]
+one_shot = true
 
 [node name="RCooldown" type="Timer" parent="Stats/Timers" unique_id=1004621427]
+one_shot = true
 
 [node name="MCooldown" type="Timer" parent="Stats/Timers" unique_id=2145628222]
+one_shot = true
 
 [node name="DecayTick" type="Timer" parent="Stats/Timers" unique_id=1562254807]
 

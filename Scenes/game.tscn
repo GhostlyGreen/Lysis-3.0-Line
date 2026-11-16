@@ -4,12 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bs8snprorc5t1" path="res://Scenes/Player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://dowgha10t44l6" path="res://Scripts/Game/Level1EnemyDirector.gd" id="2_3dryh"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://cgn3ijc7dlyeh" path="res://Assets/Sprites/Lights/cone.png" id="5_wowpa"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
 ambient_light_source = 1
 tonemap_mode = 3
 tonemap_exposure = 0.5
+sdfgi_use_occlusion = true
 glow_enabled = true
 glow_levels/1 = 0.8
 glow_levels/5 = 0.05
@@ -23,12 +25,12 @@ glow_bloom = 0.12
 vertices = PackedVector2Array(-1216.9922, -681.9297, -337.0625, -679, -337.0703, -679, -1265.7422, 684.0078, -1232.7266, -664.5703, -1121.4375, -507.1172, -1105.1406, -518.46094, 1190.6016, -668.0625, 1275.3516, 686.97656)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Array(6, 0, 2), PackedInt32Array(2, 7, 8, 3, 5, 6)])
 
-[sub_resource type="Gradient" id="Gradient_3dryh"]
+[sub_resource type="Gradient" id="Gradient_wowpa"]
 offsets = PackedFloat32Array(0, 0.621673)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bll6t"]
-gradient = SubResource("Gradient_3dryh")
+gradient = SubResource("Gradient_wowpa")
 use_hdr = true
 fill = 1
 fill_from = Vector2(0.5, 0.5)
@@ -38,7 +40,7 @@ position = Vector2(1002, 505)
 script = ExtResource("1_3dryh")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1954937023]
-color = Color(0.24405202, 0.24405205, 0.24405202, 1)
+color = Color(0.38018915, 0.38018894, 0.38018906, 1)
 
 [node name="EnemyDirector" type="Node2D" parent="." unique_id=232745083]
 script = ExtResource("2_3dryh")
@@ -100,14 +102,23 @@ shadow_enabled = true
 shadow_color = Color(0, 0, 0, 1)
 shadow_item_cull_mask = 1048575
 texture = SubResource("GradientTexture2D_bll6t")
+height = 64.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1221216715]
 stream = ExtResource("3_wrm1d")
 volume_db = -16.0
 autoplay = true
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1666716203]
-energy = 0.5
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1259680132]
+position = Vector2(-1314, 55)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+energy = 2.0
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_item_cull_mask = 1048575
+texture = ExtResource("5_wowpa")
+height = 10.0
 
 [connection signal="timeout" from="EnemyDirector/CreditTimer" to="EnemyDirector" method="_on_credit_timer_timeout"]
 [connection signal="timeout" from="EnemyDirector/SpawnTimer" to="EnemyDirector" method="_on_spawn_timer_timeout"]

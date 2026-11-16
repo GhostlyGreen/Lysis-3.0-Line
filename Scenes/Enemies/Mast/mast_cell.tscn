@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://byhsvmmlq6el1" path="res://Assets/VFX/Original/GeneralBubble.png" id="4_qajf4"]
 [ext_resource type="Script" uid="uid://7k45vwgieg5q" path="res://Scripts/Enemies/Mast Cell/laser_indicator.gd" id="5_hexvy"]
 [ext_resource type="Script" uid="uid://gfq43s04756s" path="res://Scripts/Enemies/Mast Cell/animation.gd" id="5_n5n4h"]
-[ext_resource type="Texture2D" uid="uid://bn5iv0fc3kddk" path="res://Assets/Sprites/Enemy/Mast Cell/NewMast.png" id="13_52leu"]
+[ext_resource type="Texture2D" uid="uid://dmcy678fqbobi" path="res://Assets/Sprites/Enemy/Mast Cell/Diffuse+Normal.tres" id="6_kn780"]
 [ext_resource type="Texture2D" uid="uid://b2b0oksddm2cb" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0000.png" id="19_45mji"]
 [ext_resource type="Texture2D" uid="uid://6rmucr7syvg0" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0001.png" id="20_x8t30"]
 [ext_resource type="Texture2D" uid="uid://do0lted6smotu" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0002.png" id="21_1nxqt"]
@@ -29,71 +29,61 @@
 [ext_resource type="Script" uid="uid://4gvmrg2p2nd2" path="res://Scripts/Enemies/BaseEnemy/enemy_ui_badge.gd" id="36_d42kr"]
 [ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="37_5usbl"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1nxqt"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0atar"]
+atlas = ExtResource("6_kn780")
 region = Rect2(128, 128, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kn780"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtd82"]
+atlas = ExtResource("6_kn780")
 region = Rect2(0, 128, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0atar"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttcyc"]
+atlas = ExtResource("6_kn780")
 region = Rect2(384, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gtd82"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c32mc"]
+atlas = ExtResource("6_kn780")
 region = Rect2(256, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jju6e"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_v14t5"]
+atlas = ExtResource("6_kn780")
 region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8hevd"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_52leu"]
+atlas = ExtResource("6_kn780")
 region = Rect2(128, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jju6e"]
+atlas = ExtResource("6_kn780")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hevd"]
+atlas = ExtResource("6_kn780")
+region = Rect2(256, 0, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_68xno"]
-atlas = ExtResource("13_52leu")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jt81g"]
-atlas = ExtResource("13_52leu")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_loc1t"]
-atlas = ExtResource("13_52leu")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n5n4h"]
-atlas = ExtResource("13_52leu")
+atlas = ExtResource("6_kn780")
 region = Rect2(384, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aanot"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt81g"]
+atlas = ExtResource("6_kn780")
 region = Rect2(0, 128, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d42kr"]
-atlas = ExtResource("13_52leu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_loc1t"]
+atlas = ExtResource("6_kn780")
 region = Rect2(128, 128, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gg2u"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1nxqt")
+"texture": SubResource("AtlasTexture_0atar")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1nxqt")
+"texture": SubResource("AtlasTexture_0atar")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1nxqt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1nxqt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kn780")
+"texture": SubResource("AtlasTexture_0atar")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0atar")
@@ -102,7 +92,16 @@ animations = [{
 "texture": SubResource("AtlasTexture_gtd82")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gtd82")
+"texture": SubResource("AtlasTexture_ttcyc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c32mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c32mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c32mc")
 }],
 "loop": 0,
 "name": &"Close",
@@ -110,10 +109,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jju6e")
+"texture": SubResource("AtlasTexture_v14t5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8hevd")
+"texture": SubResource("AtlasTexture_52leu")
 }],
 "loop": 1,
 "name": &"Dash",
@@ -121,7 +120,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_68xno")
+"texture": SubResource("AtlasTexture_jju6e")
 }],
 "loop": 1,
 "name": &"Idle - PLACEHOLDER",
@@ -129,19 +128,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_8hevd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68xno")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jt81g")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_loc1t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n5n4h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aanot")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d42kr")
 }],
 "loop": 0,
 "name": &"Open",

@@ -108,6 +108,7 @@ var M2_charges             : int   = 1:
 		var difference = value - _M2_charges
 		_M2_charges    = value
 		M2_charges_changed.emit(difference, _M2_charges)
+		print("Emitting M2 signal")
 var base_M2_charges_max    : int   = 1
 var base_M2_CD             : float = 2.0
 

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_wrhn8"]
 [ext_resource type="Script" uid="uid://bpbjpb4xwx4ks" path="res://Scripts/Enemies/WBC/animation.gd" id="5_d5gl2"]
 [ext_resource type="Script" uid="uid://d3hi02ln3bpp7" path="res://Scripts/Enemies/WBC/DashHitbox.gd" id="5_wms1w"]
-[ext_resource type="Texture2D" uid="uid://bwsetdbnpwy6n" path="res://Assets/Sprites/Enemy/White Blood Cell/WBC.png" id="6_bll6t"]
+[ext_resource type="Texture2D" uid="uid://bp5r1g4ok5n5b" path="res://Assets/Sprites/Enemy/White Blood Cell/Normal+Diffuse/WBC.tres" id="6_bll6t"]
 [ext_resource type="AnimationLibrary" uid="uid://ue41ip5bp5t7" path="res://Resources/AnimationLib/Base.res" id="15_bll6t"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="39_5pf1l"]
 [ext_resource type="Script" uid="uid://bplwsdk63sur2" path="res://Scripts/Enemies/WBC/stats.gd" id="39_trqse"]
@@ -40,10 +40,6 @@ atlas = ExtResource("6_bll6t")
 region = Rect2(0, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtx1y"]
-atlas = ExtResource("6_bll6t")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rakq1"]
 atlas = ExtResource("6_bll6t")
 region = Rect2(32, 32, 32, 32)
 
@@ -84,6 +80,87 @@ animations = [{
 "texture": SubResource("AtlasTexture_nonpd")
 }, {
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nonpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtx1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtx1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtx1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtx1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtx1y")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_vtx1y")
 }, {
 "duration": 1.0,
@@ -103,54 +180,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nonpd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rakq1")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -227,6 +256,8 @@ script = ExtResource("5_d5gl2")
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_7hyed")
 animation = &"Idle"
+frame = 30
+frame_progress = 0.1932061
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=1344565501]

@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://bp5r1g4ok5n5b"]
+
+[ext_resource type="Texture2D" uid="uid://bwsetdbnpwy6n" path="res://Assets/Sprites/Enemy/White Blood Cell/WBC.png" id="1_30355"]
+[ext_resource type="Texture2D" uid="uid://c5svdu0aiknen" path="res://Assets/Sprites/Enemy/White Blood Cell/Spritesheetnormals.png" id="2_3io5y"]
+
+[resource]
+diffuse_texture = ExtResource("1_30355")
+normal_texture = ExtResource("2_3io5y")

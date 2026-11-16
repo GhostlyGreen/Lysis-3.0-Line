@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://drxe5oj3apaqt"]
+
+[ext_resource type="Texture2D" uid="uid://dgfrw77vwjsiq" path="res://Assets/Sprites/Enemy/NK Cell/spritesheet.png" id="1_uk45e"]
+[ext_resource type="Texture2D" uid="uid://x1pq6mp0v8x8" path="res://Assets/Sprites/Enemy/NK Cell/spritesheet_normal-map.png" id="2_l7pub"]
+
+[resource]
+diffuse_texture = ExtResource("1_uk45e")
+normal_texture = ExtResource("2_l7pub")

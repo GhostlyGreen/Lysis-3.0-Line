@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dlu6yspm2wnq4" path="res://Scripts/Enemies/NK/attack_behavior.gd" id="3_fqkh5"]
 [ext_resource type="Script" uid="uid://dvrhvyiwkmjaf" path="res://Scripts/Enemies/NK/movement_rotation.gd" id="4_2g877"]
 [ext_resource type="Script" uid="uid://du8iec13lx5dd" path="res://Scripts/Enemies/NK/animation.gd" id="5_ya421"]
-[ext_resource type="Texture2D" uid="uid://dgfrw77vwjsiq" path="res://Assets/Sprites/Enemy/NK Cell/spritesheet.png" id="6_xu1pw"]
+[ext_resource type="Texture2D" uid="uid://drxe5oj3apaqt" path="res://Assets/Sprites/Enemy/NK Cell/Sprites+Normal.tres" id="6_xu1pw"]
 [ext_resource type="AnimationLibrary" uid="uid://ue41ip5bp5t7" path="res://Resources/AnimationLib/Base.res" id="14_xu1pw"]
 [ext_resource type="Script" uid="uid://4gvmrg2p2nd2" path="res://Scripts/Enemies/BaseEnemy/enemy_ui_badge.gd" id="15_hoygw"]
 [ext_resource type="LabelSettings" uid="uid://cg6qv76t6p6si" path="res://Resources/new_label_settings_nonBoss.tres" id="16_t5liq"]
@@ -110,7 +110,6 @@ texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_hoygw")
 animation = &"Firing"
-frame_progress = 0.6116434
 speed_scale = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Controllers/Animation/Sprite" unique_id=639276191]
