@@ -231,6 +231,9 @@ signal M_charges_changed  (amount: int, total: int)
 #endregion
 #region ------------------------------ MISC VARIABLES -------------------------------------- ###
 var health_ramp_tween: Tween
+
+var number_of_m1_projectiles : int  = 2
+var m1_homing                : bool = true
 #endregion
 #region ------------------------------ FUNCTIONS ------------------------------------------- ###
 

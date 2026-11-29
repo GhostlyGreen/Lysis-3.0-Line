@@ -493,7 +493,7 @@ _data = {
 &"Open": SubResource("Animation_1nxqt")
 }
 
-[node name="Mast Cell" type="CharacterBody2D" unique_id=979405766]
+[node name="Mast Cell" type="CharacterBody2D" unique_id=979405766 groups=["Enemy"]]
 script = ExtResource("1_ka30e")
 
 [node name="Controllers" type="Node2D" parent="." unique_id=731126162]

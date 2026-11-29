@@ -26,7 +26,7 @@ var spawnRot: float
 func _ready() -> void:
 	global_position = spawnPos
 	global_rotation = dir
-	add_to_group("Enemy")
+	#add_to_group("Enemy")
 
 
 # Life Cycleaaaaaaaaa

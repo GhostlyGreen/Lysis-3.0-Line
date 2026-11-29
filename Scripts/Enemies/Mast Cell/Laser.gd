@@ -48,8 +48,8 @@ func _physics_process(delta: float) -> void:
 	if is_colliding():
 		laser_end_position = to_local(get_collision_point(0))
 		var target = get_collider(0)
-		if target.owner.has_method("take_damage") and is_casting:
-			target.owner.take_damage(damage, ignore_I_frames)
+		if target.owner.stats.has_method("take_damage") and is_casting:
+			target.owner.stats.take_damage(damage)
 
 	line_2d.points[1] = laser_end_position
 	var laser_start_position := line_2d.points[0]

@@ -371,6 +371,7 @@ shape = SubResource("CircleShape2D_yoq75")
 
 [node name="M1" type="Node2D" parent="Combat/Attacks" unique_id=781428996]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("6_00okb")
 
 [node name="M2" type="Node2D" parent="Combat/Attacks" unique_id=697471954]
@@ -383,6 +384,7 @@ script = ExtResource("8_y6y60")
 
 [node name="M" type="Node2D" parent="Combat/Attacks" unique_id=651185608]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("9_vmcrb")
 
 [node name="Stats" type="Node" parent="." unique_id=1276493674]

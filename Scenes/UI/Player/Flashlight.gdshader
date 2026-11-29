@@ -1,8 +1,8 @@
 
 shader_type canvas_item;
 
-uniform float start_angle = -0.4;
-uniform float end_angle = 0.4;
+uniform float start_angle = -0.25;
+uniform float end_angle = 0.25;
 
 uniform float inner_radius = 0.0;
 uniform float outer_radius = 1.0;
