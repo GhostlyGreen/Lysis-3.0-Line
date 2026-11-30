@@ -19,7 +19,7 @@ func _physics_process(_delta: float) -> void:
 	# Display Item UI Info
 
 	if Input.is_action_just_pressed("Collect"):
-		item_inventory.add_item(item)
+		item_inventory.add_item(item.resource)
 		grabbable_items.erase(item)
 		item.remove()
 
@@ -43,7 +43,15 @@ func get_nearest_item() -> Base_item:
 
 func _on_item_detection_area_entered(area: Area2D) -> void:
 	var item = area.get_parent()
+	
+	if not item is Base_item:
+		return
+	
 	grabbable_items.append(item)
 func _on_item_detection_area_exited(area: Area2D) -> void:
 	var item = area.get_parent()
+	
+	if not item is Base_item:
+		return
+	
 	grabbable_items.erase(item)

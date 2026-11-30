@@ -374,6 +374,8 @@ shape = SubResource("CircleShape2D_yoq75")
 
 [node name="ItemDetection" type="Area2D" parent="Combat/Hitboxes" unique_id=398559199]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitboxes/ItemDetection" unique_id=441807158]
 position = Vector2(0, 40)

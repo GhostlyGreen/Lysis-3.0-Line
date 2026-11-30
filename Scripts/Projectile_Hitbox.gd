@@ -17,14 +17,3 @@ func _ready() -> void:
 	collision_layer = 7 # Projectile Layer
 	monitorable = true
 	monitoring = true
-
-#func _on_area_entered(area):
-	#if area is EHitbox and area not in enemies_hit:
-	## Can the object colide with projectile, and has it not already done so?
-		#enemies_hit.append(area)
-		## add to enemies hit
-#
-		#if enemies_hit.size() >= pierce_cap:
-		## if number of enemies hit is greater than pierce caps
-			#get_parent().queue_free()
-			## delete projectile
