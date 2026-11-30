@@ -79,3 +79,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null:
 			GameManager.apply_mark(enemy_effects)
+
+
+func _on_hitbox_area_exited(area: Area2D) -> void:
+	if area.is_in_group("Enemy") and areas_entered.has(area):
+			areas_entered.erase(area)

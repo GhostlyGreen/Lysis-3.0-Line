@@ -28,8 +28,10 @@
 [ext_resource type="PackedScene" uid="uid://csvawhlm6vtjl" path="res://Scenes/UI/Player/player_healthbar.tscn" id="11_vmcrb"]
 [ext_resource type="Texture2D" uid="uid://c7yi1o8tcj4b" path="res://Assets/Sprites/Player/Idle/frame0008.png" id="12_xixlo"]
 [ext_resource type="Texture2D" uid="uid://bkrevoh0qor57" path="res://Assets/Sprites/Player/Idle/frame0009.png" id="13_bfbt0"]
+[ext_resource type="Script" uid="uid://bm1315a4q3xvk" path="res://Scripts/Player/items.gd" id="14_awd2i"]
 [ext_resource type="Texture2D" uid="uid://c0o5witmyd6b" path="res://Assets/Sprites/Player/Idle/frame0010.png" id="14_wosd6"]
 [ext_resource type="Texture2D" uid="uid://xl11glvjul6v" path="res://Assets/Sprites/Player/Idle/frame0011.png" id="15_hkrn1"]
+[ext_resource type="Script" uid="uid://btist15dg8s8m" path="res://Scripts/Player/item_inventory.gd" id="15_o2sks"]
 [ext_resource type="Texture2D" uid="uid://db1vbxv2bdsln" path="res://Assets/Sprites/Player/Idle/frame0012.png" id="16_wpo1r"]
 [ext_resource type="Texture2D" uid="uid://cglklgienw4ne" path="res://Assets/Sprites/Player/Idle/frame0013.png" id="17_pqity"]
 [ext_resource type="Texture2D" uid="uid://ci22d34lyrkbq" path="res://Assets/Sprites/Player/Idle/frame0014.png" id="18_opqna"]
@@ -106,6 +108,9 @@ color_ramp = SubResource("GradientTexture1D_34c8u")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yoq75"]
 radius = 320.09998
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dxoup"]
+radius = 111.0045
 
 [sub_resource type="Animation" id="Animation_hkrn1"]
 resource_name = "IFrames"
@@ -367,6 +372,13 @@ visible = false
 position = Vector2(0, 30)
 shape = SubResource("CircleShape2D_yoq75")
 
+[node name="ItemDetection" type="Area2D" parent="Combat/Hitboxes" unique_id=398559199]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitboxes/ItemDetection" unique_id=441807158]
+position = Vector2(0, 40)
+shape = SubResource("CircleShape2D_dxoup")
+
 [node name="Attacks" type="Node2D" parent="Combat" unique_id=1927886398]
 
 [node name="M1" type="Node2D" parent="Combat/Attacks" unique_id=781428996]
@@ -419,7 +431,13 @@ wait_time = 0.03
 wait_time = 0.35
 one_shot = true
 
-[node name="Items" type="Node" parent="Stats" unique_id=565481258]
+[node name="ItemCollector" type="Node" parent="Stats" unique_id=565481258]
+unique_name_in_owner = true
+script = ExtResource("14_awd2i")
+
+[node name="ItemInventory" type="Node" parent="Stats" unique_id=183587130]
+unique_name_in_owner = true
+script = ExtResource("15_o2sks")
 
 [node name="StatusEffects" type="Node" parent="." unique_id=1074806543]
 
@@ -506,6 +524,8 @@ current = true
 
 [connection signal="area_entered" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Combat/Hitboxes/Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Combat/Hitboxes/ItemDetection" to="Stats/ItemCollector" method="_on_item_detection_area_entered"]
+[connection signal="area_exited" from="Combat/Hitboxes/ItemDetection" to="Stats/ItemCollector" method="_on_item_detection_area_exited"]
 [connection signal="timeout" from="Stats/Timers/AttackCooldown" to="Stats" method="_on_attack_cooldown_timeout"]
 [connection signal="timeout" from="Stats/Timers/M2Cooldown" to="Stats" method="_on_m_2_cooldown_timeout"]
 [connection signal="timeout" from="Stats/Timers/ShiftCooldown" to="Stats" method="_on_shift_cooldown_timeout"]

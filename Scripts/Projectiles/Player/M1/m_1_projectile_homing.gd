@@ -114,7 +114,7 @@ func rotation_calculator(delta) -> float:
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Enemy") and not areas_entered.has(area):
+	if area.is_in_group("Enemy"): #and not areas_entered.has(area):
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:
 			enemy_stats.take_damage(damage)
@@ -124,12 +124,15 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			sfx.pitch_scale = randf_range(0.95, 1.05)
 			sfx.play()
 		
-			HOME_ANGLE *= 2.0
+			HOME_ANGLE *= 2.25
 		
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null:
 			GameManager.apply_mark(enemy_effects)
 
+func _on_hitbox_area_exited(area: Area2D) -> void:
+	if area.is_in_group("Enemy") and areas_entered.has(area):
+			areas_entered.erase(area)
 
 func _on_retarget_timeout() -> void:
 	target = get_nearest_enemy()
