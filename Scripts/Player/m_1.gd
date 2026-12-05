@@ -5,6 +5,8 @@ extends Node2D
 @onready var sfx = %Audio
 @onready var vfx = $"../../Hitboxes/ShootingPoint/GPUParticles2D3"
 
+@onready var items = %ItemInventory
+@onready var item_handler = %ItemHandler
 
 func M1():
 	var MOUSE1
@@ -18,9 +20,11 @@ func M1():
 		MOUSE1                   = preload("res://Scenes/Projectiles/Player/M1/M1Projectile.tscn")
 		homing_offset            = 0
 
+
 	for i in stats.number_of_m1_projectiles:
 		var new_bullet                 = MOUSE1.instantiate()                                             # Start new instance
-		print(stats.number_of_m1_projectiles)
+		new_bullet.damage = stats.m1_damage
+		new_bullet.player = self
 
 		new_bullet.set("Player", self)                                                           # set owner as player
 		get_tree().current_scene.add_child(new_bullet)                                           # make the new bullet a child of the player

@@ -39,6 +39,8 @@ folder_colors={
 "res://Resources/": "orange",
 "res://Resources/AnimationLib/": "red",
 "res://Resources/Items/": "orange",
+"res://Resources/Items/script/": "red",
+"res://Resources/Items/tres/": "orange",
 "res://Scenes/": "yellow",
 "res://Scenes/Enemies/": "red",
 "res://Scenes/Game/": "orange",

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://8fybwolwb0pg"]
+
+[ext_resource type="Script" uid="uid://brxflh5vk2j7q" path="res://Scripts/Item/Rare/hatchet.gd" id="1_jslg1"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="1_k0ibp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dxoup"]
+radius = 6.0
+
+[node name="Hatchet" type="Area2D" unique_id=1026874700]
+collision_layer = 2
+script = ExtResource("1_jslg1")
+player_projectile = true
+pierce_cap = 1
+max_speed = 4000
+max_range = 4500
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=816517741]
+shape = SubResource("CircleShape2D_dxoup")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1581324943]
+texture = ExtResource("1_k0ibp")
+
+[connection signal="area_entered" from="." to="." method="_on_hitbox_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_hitbox_area_exited"]

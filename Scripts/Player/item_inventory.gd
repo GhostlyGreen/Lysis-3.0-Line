@@ -44,39 +44,16 @@ func _on_items_changed():
 	stats.stamina_additive = 0
 	stats.M_charges_additive = 0
 
-	# Recalculate item effects
-	for item in items:
 
-		for i in items[item]:
+	for item: Item in items:
 
-			# Multiplicative effects
-			if not item.effector1.is_empty():
-				stats.set(
-					item.effector1,
-					stats.get(item.effector1) * item.float_value1
-				)
+		var stacks: int = items[item]
 
-			if not item.effector2.is_empty():
-				stats.set(
-					item.effector2,
-					stats.get(item.effector2) * item.float_value2
-				)
+		for effect: ItemEffect in item.effects:
 
-			if not item.effector3.is_empty():
-				stats.set(
-					item.effector3,
-					stats.get(item.effector3) * item.float_value3
-				)
+			if effect == null:
+				continue
 
-			# Additive effects
-			if not item.effector4.is_empty():
-				stats.set(
-					item.effector4,
-					stats.get(item.effector4) + item.int_value
-				)
-
-			# Boolean effects
-			if not item.effector5.is_empty():
-				stats.set(item.effector5, item.bool_value)
+			effect.apply(stats, stacks)
 
 	stats.update_cooldowns()

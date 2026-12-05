@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c7yfsvqwl5sab"]
+
+[ext_resource type="Script" uid="uid://c7ajy2eo45uf7" path="res://Scripts/Item/Rare/box_of_throwables.gd" id="1_y6rxc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tv5v2"]
+radius = 16.03122
+
+[node name="BoxOfThrowables" type="Node2D" unique_id=1472588679]
+script = ExtResource("1_y6rxc")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1794304761]
+
+[node name="Area" type="Area2D" parent="." unique_id=1162762848]
+collision_layer = 4
+collision_mask = 128
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area" unique_id=1266364554]
+shape = SubResource("CircleShape2D_tv5v2")

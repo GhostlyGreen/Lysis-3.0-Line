@@ -1,6 +1,9 @@
-# --- Defines Mouse1 specific projectile properties, excluding hit detection --- #
-
 extends Projectile
+
+
+var player
+var player_items
+var item_handler 
 
 @onready var collision = $Hitbox/Colision
 @onready var impact_detector = $Impact_Detector
@@ -17,6 +20,10 @@ var spawn_tween: Tween
 
 func _ready():
 	super._ready()
+	
+	player_items = player.items
+	item_handler = player.item_handler
+	
 	look_at(get_global_mouse_position()) # look at mouse
 	collision.disabled = true # disable collision - to aid in preventing collision with player
 	await get_tree().create_timer(0.05).timeout 
@@ -64,6 +71,13 @@ func spawn_impact_fx() -> void:
 	fx.emitting = true
 	fx.finished.connect(fx.queue_free)      
 
+func proc_items():
+	for item in player_items.items:
+		for effect in item.effects:
+
+			var roll = randf()
+			if roll < effect.proc_chance:
+				effect.activate(item_handler, player_items.items[item], damage)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy") and not areas_entered.has(area):
@@ -75,6 +89,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			pierce_count += 1
 			sfx.pitch_scale = randf_range(0.95, 1.05)
 			sfx.play()
+			
+			proc_items()
 		
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null:

@@ -51,7 +51,6 @@ func _on_item_detection_area_entered(area: Area2D) -> void:
 func _on_item_detection_area_exited(area: Area2D) -> void:
 	var item = area.get_parent()
 	
-	if not item is Base_item:
-		return
+
 	
 	grabbable_items.erase(item)

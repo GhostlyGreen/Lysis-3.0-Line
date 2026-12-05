@@ -108,7 +108,7 @@ var M2_charges             : int   = 1:
 		var difference = value - _M2_charges
 		_M2_charges    = value
 		M2_charges_changed.emit(difference, _M2_charges)
-		print("Emitting M2 signal")
+
 var base_M2_charges_max    : int   = 1
 var base_M2_CD             : float = 2.0
 
@@ -202,6 +202,13 @@ var M_cooldown      : float:
 
 #endregion
 #region ------------------------------ LIFE CYCLE VARIABLES -------------------------------- ###
+var base_global_damage_multiplier : float = 1.00
+var global_damage_multiplier      : float = 1.00                 #NOTE This doesnt work yet.
+
+var m1_damage : float = 10 * global_damage_multiplier
+var m2_damage : float = 25 * global_damage_multiplier
+var R_damage  : float = 5  * global_damage_multiplier
+
 var I_Time  = 0.5
 var Iignore = false
 
@@ -232,8 +239,8 @@ signal M_charges_changed  (amount: int, total: int)
 #region ------------------------------ MISC VARIABLES -------------------------------------- ###
 var health_ramp_tween: Tween
 
-var number_of_m1_projectiles : int  = 2
-var m1_homing                : bool = true
+var number_of_m1_projectiles : int  = 1
+var m1_homing                : bool = false
 #endregion
 #region ------------------------------ FUNCTIONS ------------------------------------------- ###
 

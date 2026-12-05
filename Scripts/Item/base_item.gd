@@ -1,7 +1,7 @@
 extends Node2D
 class_name Base_item
 
-@export var resource: Item     = preload("res://Resources/Items/BaseItem.tres")
+@export var resource: Item     = preload("res://Resources/Items/tres/BaseItem.tres")
 
 @onready var icon   : Sprite2D = $Icon
 

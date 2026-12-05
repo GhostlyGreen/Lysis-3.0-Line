@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://bicucas0rj4xd"]
+
+[ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="1_aixlk"]
+
+[resource]
+script = ExtResource("1_aixlk")

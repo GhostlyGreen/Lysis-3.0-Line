@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dowgha10t44l6" path="res://Scripts/Game/Level1EnemyDirector.gd" id="2_3dryh"]
 [ext_resource type="AudioStream" uid="uid://cpnpv0y460xkj" path="res://Assets/Sounds/Music/Incubation - Lysis OST.mp3" id="3_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://cgn3ijc7dlyeh" path="res://Assets/Sprites/Lights/cone.png" id="5_wowpa"]
-[ext_resource type="PackedScene" uid="uid://catyghk7exbc" path="res://Scenes/Item/base_item.tscn" id="6_i6g32"]
+[ext_resource type="PackedScene" uid="uid://c7yfsvqwl5sab" path="res://Scenes/Item/Rare/box_of_throwables.tscn" id="6_i6g32"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
@@ -98,6 +98,7 @@ navigation_polygon = SubResource("NavigationPolygon_i6g32")
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1247088466]
 position = Vector2(0, 7)
 scale = Vector2(16.84375, 16.84375)
+color = Color(0.13725491, 0.54901963, 0.54901963, 1)
 energy = 2.0
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 1)
@@ -114,6 +115,7 @@ autoplay = true
 position = Vector2(-1314, 55)
 rotation = 1.5707964
 scale = Vector2(3, 3)
+color = Color(0.13725491, 0.54901963, 0.54901963, 1)
 energy = 2.0
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 1)
@@ -121,7 +123,8 @@ shadow_item_cull_mask = 1048575
 texture = ExtResource("5_wowpa")
 height = 10.0
 
-[node name="BaseItem" parent="." unique_id=1487449604 instance=ExtResource("6_i6g32")]
+[node name="BoxOfThrowables" parent="." unique_id=1472588679 instance=ExtResource("6_i6g32")]
+position = Vector2(-2, 1)
 
 [connection signal="timeout" from="EnemyDirector/CreditTimer" to="EnemyDirector" method="_on_credit_timer_timeout"]
 [connection signal="timeout" from="EnemyDirector/SpawnTimer" to="EnemyDirector" method="_on_spawn_timer_timeout"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c6v12kwth7ukn"]
+
+[ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="1_mo84v"]
+[ext_resource type="Resource" uid="uid://dyxhjh7fekmv7" path="res://Resources/Items/tres/ProcItem.tres" id="2_kkulq"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="2_umo0c"]
+[ext_resource type="Script" uid="uid://d1nhrcm3wfmpx" path="res://Resources/Items/script/BaseItem.gd" id="3_kkulq"]
+[ext_resource type="PackedScene" uid="uid://8fybwolwb0pg" path="res://Scenes/Item/Rare/hatchet.tscn" id="4_kkulq"]
+
+[resource]
+script = ExtResource("3_kkulq")
+scene = ExtResource("4_kkulq")
+icon = ExtResource("2_umo0c")
+item_name = "Box of Miscellaneous Throwables"
+description = "On hit, has a 15% chance of throwing 1 of 3 projectiles at the hit enemy."
+effects = Array[ExtResource("1_mo84v")]([ExtResource("2_kkulq")])
+rarity = "Rare"

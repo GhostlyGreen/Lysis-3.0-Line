@@ -2,7 +2,7 @@
 class_name Projectile
 extends Area2D
 
-@export var player = false
+@export var player_projectile = false
 @export var pierce_count = 0
 @export var pierce_cap = 2
 
@@ -15,7 +15,7 @@ extends Area2D
 var travelled_distance = 0
 
 func _ready() -> void:
-	if player == true:
+	if player_projectile == true:
 		add_to_group("Marking")
 		collision_layer = 7
 

@@ -228,6 +228,16 @@ radius = 5.421076
 [sub_resource type="CircleShape2D" id="CircleShape2D_as13h"]
 radius = 57.035076
 
+[sub_resource type="Gradient" id="Gradient_bll6t"]
+offsets = PackedFloat32Array(0, 0.6634981)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxoup"]
+gradient = SubResource("Gradient_bll6t")
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="WhiteBloodCell" type="CharacterBody2D" unique_id=440618188 groups=["Enemy", "Poisonable", "Stunnable"]]
 collision_mask = 0
 script = ExtResource("1_j8s4y")
@@ -354,6 +364,12 @@ script = ExtResource("47_8e2cn")
 label_settings = ExtResource("48_63e5w")
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=105198277]
+
+[node name="PointLight2D" type="PointLight2D" parent="Visuals/Lighting" unique_id=958048471]
+scale = Vector2(5, 5)
+color = Color(0.54901963, 0.13725491, 0.13725491, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_dxoup")
 
 [node name="AnimationPlayerHolder" type="Node" parent="Visuals" unique_id=982503206]
 

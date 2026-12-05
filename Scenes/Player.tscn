@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://c0o5witmyd6b" path="res://Assets/Sprites/Player/Idle/frame0010.png" id="14_wosd6"]
 [ext_resource type="Texture2D" uid="uid://xl11glvjul6v" path="res://Assets/Sprites/Player/Idle/frame0011.png" id="15_hkrn1"]
 [ext_resource type="Script" uid="uid://btist15dg8s8m" path="res://Scripts/Player/item_inventory.gd" id="15_o2sks"]
+[ext_resource type="Script" uid="uid://bt4faijjyp2mt" path="res://Scripts/Player/item_handler.gd" id="16_3rw25"]
 [ext_resource type="Texture2D" uid="uid://db1vbxv2bdsln" path="res://Assets/Sprites/Player/Idle/frame0012.png" id="16_wpo1r"]
 [ext_resource type="Texture2D" uid="uid://cglklgienw4ne" path="res://Assets/Sprites/Player/Idle/frame0013.png" id="17_pqity"]
 [ext_resource type="Texture2D" uid="uid://ci22d34lyrkbq" path="res://Assets/Sprites/Player/Idle/frame0014.png" id="18_opqna"]
@@ -440,6 +441,10 @@ script = ExtResource("14_awd2i")
 [node name="ItemInventory" type="Node" parent="Stats" unique_id=183587130]
 unique_name_in_owner = true
 script = ExtResource("15_o2sks")
+
+[node name="ItemHandler" type="Node" parent="Stats" unique_id=503591525]
+unique_name_in_owner = true
+script = ExtResource("16_3rw25")
 
 [node name="StatusEffects" type="Node" parent="." unique_id=1074806543]
 
