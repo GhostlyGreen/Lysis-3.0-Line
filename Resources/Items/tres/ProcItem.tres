@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_uahe7")
-proc_chance = 0.15
+proc_chance = 0.1
 scene = ExtResource("1_satxa")
 value = 2.5
 value_per_stack = 2.5

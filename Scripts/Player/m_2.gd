@@ -4,12 +4,18 @@ extends Node2D
 @onready var control = %Controllers
 @onready var shooting_point = %ShootingPoint
 
+@onready var items = %ItemInventory
+@onready var item_handler = %ItemHandler
+
 @onready var sfx = %Audio
 @onready var vfx = $"../../Hitboxes/ShootingPoint/GPUParticles2D4"
 
 func M2():
 	const MOUSE2                   = preload                            ("res://Scenes/Projectiles/Player/M2/M2Projectile.tscn")
 	var new_bullet                 = MOUSE2                             .instantiate()
+	new_bullet.damage = stats.m2_damage
+	new_bullet.player = self
+	
 	new_bullet                     .set                                 ("Player", self)
 	get_tree()                     .current_scene                       .add_child(new_bullet)
 	sfx.play_sound(sfx.M2, sfx.M2sfx)

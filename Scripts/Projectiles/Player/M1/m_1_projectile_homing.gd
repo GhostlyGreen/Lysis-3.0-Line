@@ -6,6 +6,9 @@ extends Projectile
 @onready var sfx             = $AudioStreamPlayer2D
 @onready var sprite          = $Sprite2D 
 
+var player
+var player_items
+var item_handler 
 
 @onready var retarget_timer  = $Retarget
 
@@ -44,6 +47,10 @@ func get_nearest_enemy():
 
 func _ready():
 	super._ready()
+	
+	player_items = player.items
+	item_handler = player.item_handler
+	
 	retarget_timer.start(TIME_BETWEEN_RETARGET)
 	
 	look_at(get_global_mouse_position()) # look at mouse
@@ -112,6 +119,13 @@ func rotation_calculator(delta) -> float:
 	else:
 		return 0.0
 
+func proc_items():
+	for item in player_items.items:
+		for effect in item.effects:
+
+			var roll = randf()
+			if roll < effect.proc_chance:
+				effect.activate(item_handler, player_items.items[item], damage)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"): #and not areas_entered.has(area):
@@ -125,6 +139,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			sfx.play()
 		
 			HOME_ANGLE *= 2.25
+			proc_items()
 		
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null:

@@ -81,13 +81,18 @@ scale_curve = SubResource("CurveTexture_hbpjl")
 color_ramp = SubResource("GradientTexture1D_yf2hq")
 alpha_curve = SubResource("CurveTexture_s4001")
 
-[node name="M2Projectile" type="Area2D" unique_id=1359512488]
+[node name="M2Projectile" type="Area2D" unique_id=1359512488 node_paths=PackedStringArray("collision", "ImpactFx", "flightFx", "sprite", "light", "end_sfx")]
 collision_layer = 2
 script = ExtResource("1_n2qxv")
-player = true
+collision = NodePath("Hitbox/Colision")
+ImpactFx = NodePath("GPUParticles2D2")
+flightFx = NodePath("GPUParticles2D")
+sprite = NodePath("Sprite2D")
+light = NodePath("PointLight2D")
+end_sfx = NodePath("AudioStreamPlayer2D")
 pierce_cap = 5
 damage = 25.0
-max_range = 16000
+max_range = 8000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=163812373]
 rotation = 1.5707964

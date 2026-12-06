@@ -1,18 +1,18 @@
-# --- Defines projectile speed, range, and measures travel distance
 class_name Projectile
 extends Area2D
 
+@export_category("Core Values")
 @export var player_projectile = false
-@export var pierce_count = 0
+@export var proc_coefficient: float = 1.0
 @export var pierce_cap = 2
-
 @export var damage      = 10.0
 @export var damage_mult = 1.0
-
 @export var speed = 2000
 @export var max_speed = 3000
 @export var max_range = 1250
+
 var travelled_distance = 0
+var pierce_count = 0
 
 func _ready() -> void:
 	if player_projectile == true:

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="2_f2o8y"]
 [ext_resource type="AudioStream" uid="uid://cpfsqicsdwm53" path="res://Assets/Sounds/Player SFX/Hitsound.wav" id="3_g87xl"]
 [ext_resource type="Script" uid="uid://vg00xgr5sag" path="res://Scripts/Enemies/BaseEnemy/movement_rotation.gd" id="3_itvn2"]
-[ext_resource type="Script" uid="uid://bs85sem3h828j" path="res://Scenes/Enemies/Base Enemy/stats.gd" id="4_f2o8y"]
+[ext_resource type="Script" uid="uid://bxk6t4i0kidgf" path="res://Scenes/Enemies/Base Enemy/stats.gd" id="4_f2o8y"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="4_q5777"]
 [ext_resource type="Script" uid="uid://cfp0hrdnne8k6" path="res://Scripts/Enemies/BaseEnemy/status_effects.gd" id="5_g87xl"]
 [ext_resource type="PackedScene" uid="uid://qvo4wx5xnepn" path="res://Scenes/UI/Enemy/enemy_ui_badge.tscn" id="5_q5777"]

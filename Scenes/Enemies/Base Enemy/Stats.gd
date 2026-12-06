@@ -111,6 +111,7 @@ func take_damage(amount):
 			hurt.play("Base/TakeDamage")
 			await get_tree().create_timer(get_hitstop_time(amount), true, false, true).timeout # ignore_time_scale = true
 			Engine.time_scale = 1.0
+			print("took damage: ", amount)
 
 			
 	if health <= 0:

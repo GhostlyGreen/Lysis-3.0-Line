@@ -15,8 +15,8 @@ radius = 173.04623
 radius = 37.12142
 
 [sub_resource type="Gradient" id="Gradient_wp38b"]
-offsets = PackedFloat32Array(0, 0.069711566, 0.15625, 0.2764423, 0.68509614, 1)
-colors = PackedColorArray(10.229394, 18.892157, 8.539098, 1, 1.7630411, 3.2944162, 1.4642361, 1, 0.6622801, 1.353256, 0.44765884, 1, 0.4819527, 1.0309138, 0.28820166, 1, 0.22745098, 0.5568628, 0.078431375, 1, 0.22745098, 0.5568628, 0.078431375, 0.5294118)
+offsets = PackedFloat32Array(0, 0.069711566, 0.15625, 0.2764423, 0.45432693, 0.68509614, 1)
+colors = PackedColorArray(10.229394, 18.892157, 8.539098, 1, 1.7630411, 3.2944162, 1.4642361, 1, 0.6622801, 1.353256, 0.44765884, 1, 0.482, 1.031, 0.288, 1, 0.0024588436, 0.34786713, 0.19036281, 1, 0.07268783, 0.12216199, 0.11265395, 1, 0.22745098, 0.5568628, 0.078431375, 0.5294118)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_7qhat"]
 gradient = SubResource("Gradient_wp38b")
@@ -76,8 +76,18 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8174061, 0.26791808)
 
-[node name="rProjectile" type="Area2D" unique_id=1135260714 groups=["Poisoning"]]
+[node name="rProjectile" type="Area2D" unique_id=1135260714 node_paths=PackedStringArray("impact_detector", "explosion", "hitbox", "projectile_sprite", "ExplosionVFX1", "ExplosionVFX2", "light", "end_sfx") groups=["Poisoning"]]
 script = ExtResource("1_wsxsi")
+impact_detector = NodePath("Impact_Detector/Colision")
+explosion = NodePath("Hitbox/Colision")
+hitbox = NodePath("Hitbox")
+projectile_sprite = NodePath("Sprite2D")
+ExplosionVFX1 = NodePath("ExplosionVFX1")
+ExplosionVFX2 = NodePath("ExplosionVFX2")
+light = NodePath("PointLight2D")
+end_sfx = NodePath("AudioStreamPlayer2D")
+player_projectile = true
+pierce_cap = 999
 metadata/_custom_type_script = "uid://bc0he8rps446c"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2079716659]

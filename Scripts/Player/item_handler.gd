@@ -3,6 +3,7 @@ extends Node
 @onready var shooting_point = %ShootingPoint
 @onready var stats          = %Stats
 @onready var items          = %ItemInventory
+@onready var item_handler   = self
 
 func spawn_proc_projectile(scene, multiplier, damage) -> void:
 	var projectile = scene.instantiate()

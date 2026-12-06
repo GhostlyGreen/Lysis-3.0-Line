@@ -188,5 +188,7 @@ bus = &"SFX"
 
 [node name="Retarget" type="Timer" parent="." unique_id=1664771056]
 
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
 [connection signal="timeout" from="Retarget" to="." method="_on_retarget_timeout"]

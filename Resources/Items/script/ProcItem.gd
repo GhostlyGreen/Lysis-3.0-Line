@@ -24,5 +24,4 @@ func get_value(stacks: int):
 	return new_value
 
 func activate(player: Node, stacks: int, damage :float) -> void: # Not sure im going to use this
-	print("Proc!", " proc chance: ", get_proc_chance(1) )
 	player.spawn_proc_projectile(scene, get_value(stacks), damage)

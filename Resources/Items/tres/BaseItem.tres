@@ -14,6 +14,6 @@ normal_texture = ExtResource("4_kkulq")
 script = ExtResource("3_kkulq")
 icon = SubResource("CanvasTexture_6p7nf")
 item_name = "Box of Miscellaneous Throwables"
-description = "On hit, has a 15% chance of throwing 1 of 3 projectiles at the hit enemy."
+description = "On hit, has a 10% chance of throwing 1 of 3 projectiles at the hit enemy."
 effects = Array[ExtResource("1_mo84v")]([ExtResource("2_kkulq")])
 rarity = "Rare"
