@@ -4,8 +4,10 @@ var player
 var player_items
 var item_handler 
 
+@onready var sfx     = $audio
 @onready var collision = $CollisionShape2D
 @onready var sprite    = $Sprite2D
+@onready var impact    = $GPUParticles2D
 var areas_entered = []
 
 var tween: Tween
@@ -25,6 +27,7 @@ func _ready():
 	#dust.emitting = true
 	
 
+	sfx.play_sound(sfx.start,sfx.throw)
 	
 	spawn_tween = create_tween()
 	spawn_tween.set_ease(Tween.EASE_OUT)
@@ -35,13 +38,14 @@ func _ready():
 	spawn_tween.tween_property(self, "modulate:a", 1, 0.1)
 
 	sprite.scale = Vector2(0.1, 0.1)
-	spawn_tween.tween_property(sprite, "scale", Vector2(1,1),0.1)
+	spawn_tween.tween_property(sprite, "scale", Vector2(2,2),0.1)
 
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN)
 	tween.set_trans(Tween.TRANS_SINE)
 	
-	tween.tween_property(self, "speed", max_speed,0.25)
+	tween.tween_property(self, "speed", max_speed,0.5)
+	sfx.play_sound(sfx.flight,sfx.hover)
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.RIGHT.rotated(rotation) # Define inital direction
@@ -49,11 +53,10 @@ func _physics_process(delta: float) -> void:
 	position += movement # Applies movement
 	travelled_distance += movement.length() # measures travel distance
 	
-	var multiplier = 0.95
-	var Rotation = (PI/16)
+	var Rotation = (PI/72)
 	
 	# Rotation
-	Rotation *= multiplier 
+	Rotation *= ((sqrt(speed))/6)
 	sprite.rotate(Rotation)
 	
 	
@@ -85,6 +88,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy") and not areas_entered.has(area):
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:
+			impact.emitting = true
+			$audio/Start_End.playing = false
+			sfx.play_sound(sfx.start,sfx.hit)
 			enemy_stats.take_damage(damage)
 			#spawn_impact_fx()
 			areas_entered.append(area)

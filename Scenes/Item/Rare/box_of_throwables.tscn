@@ -9,6 +9,7 @@ radius = 16.03122
 script = ExtResource("1_y6rxc")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1794304761]
+scale = Vector2(3, 3)
 
 [node name="Area" type="Area2D" parent="." unique_id=1162762848]
 collision_layer = 4

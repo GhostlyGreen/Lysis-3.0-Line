@@ -41,7 +41,7 @@ position = Vector2(1002, 505)
 script = ExtResource("1_3dryh")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1954937023]
-color = Color(0.38018915, 0.38018894, 0.38018906, 1)
+color = Color(0.49433076, 0.49433076, 0.49433064, 1)
 
 [node name="EnemyDirector" type="Node2D" parent="." unique_id=232745083]
 script = ExtResource("2_3dryh")

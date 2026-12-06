@@ -1,24 +1,101 @@
 [gd_scene format=3 uid="uid://8fybwolwb0pg"]
 
 [ext_resource type="Script" uid="uid://brxflh5vk2j7q" path="res://Scripts/Item/Rare/hatchet.gd" id="1_jslg1"]
-[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="1_k0ibp"]
+[ext_resource type="Texture2D" uid="uid://d2wyaicw51mvb" path="res://Assets/VFX/AssetPack/Sparks/Spark2.png" id="2_ceo3f"]
+[ext_resource type="Texture2D" uid="uid://c1llb6b4mkys5" path="res://Assets/Sprites/Items/Rare/Sprites/Survivalist'sHatchet.png" id="2_jslg1"]
+[ext_resource type="Texture2D" uid="uid://1e43oa66jbuj" path="res://Assets/Sprites/Items/Rare/Sprites/Survivalist'sHatchet_normal-map.png" id="3_6p7nf"]
+[ext_resource type="Gradient" uid="uid://7wcbv066mgyv" path="res://Resources/m1m2fire.tres" id="3_wdc0o"]
+[ext_resource type="Script" uid="uid://se7jjnonn8j1" path="res://Scenes/Item/Rare/Hatchetaudio.gd" id="4_1km3u"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j3gpl"]
+gradient = ExtResource("3_wdc0o")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_5f6uh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0956495, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yf2hq"]
+curve = SubResource("Curve_5f6uh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dxoup"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+initial_velocity_min = -1000.0
+initial_velocity_max = -100.0
+angular_velocity_min = -50.000015
+angular_velocity_max = 99.999985
+gravity = Vector3(0, 0, 0)
+damping_min = 50.000004
+damping_max = 200.00002
+scale_min = 0.75
+scale_max = 2.5
+scale_curve = SubResource("CurveTexture_yf2hq")
+color_ramp = SubResource("GradientTexture1D_j3gpl")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dxoup"]
-radius = 6.0
+radius = 73.109505
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jslg1"]
+diffuse_texture = ExtResource("2_jslg1")
+normal_texture = ExtResource("3_6p7nf")
+
+[sub_resource type="Gradient" id="Gradient_6p7nf"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxoup"]
+gradient = SubResource("Gradient_6p7nf")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.11774744, 0.19283277)
 
 [node name="Hatchet" type="Area2D" unique_id=1026874700]
 collision_layer = 2
 script = ExtResource("1_jslg1")
 player_projectile = true
 pierce_cap = 1
+speed = 1000
 max_speed = 4000
 max_range = 4500
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=831510935]
+scale = Vector2(0.99999994, 0.99999994)
+emitting = false
+amount = 20
+texture = ExtResource("2_ceo3f")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_dxoup")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=816517741]
 shape = SubResource("CircleShape2D_dxoup")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1581324943]
-texture = ExtResource("1_k0ibp")
+position = Vector2(0, 1)
+scale = Vector2(0.1, 0.1)
+texture = SubResource("CanvasTexture_jslg1")
+offset = Vector2(-10, 5)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=763621798]
+scale = Vector2(5, 5)
+color = Color(0.3372549, 0.7490196, 0.6117647, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_dxoup")
+
+[node name="audio" type="Node" parent="." unique_id=153017579]
+script = ExtResource("4_1km3u")
+
+[node name="flight" type="AudioStreamPlayer2D" parent="audio" unique_id=1523691954]
+scale = Vector2(165.99998, 165.99998)
+attenuation = 0.8408964
+bus = &"SFX"
+
+[node name="Start_End" type="AudioStreamPlayer2D" parent="audio" unique_id=334551454]
+scale = Vector2(166, 166)
+attenuation = 0.8122524
+bus = &"SFX"
 
 [connection signal="area_entered" from="." to="." method="_on_hitbox_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_hitbox_area_exited"]
