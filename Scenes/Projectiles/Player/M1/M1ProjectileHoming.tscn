@@ -14,7 +14,7 @@
 radius = 8.0
 height = 42.0
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_euybb"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ky525"]
 gradient = ExtResource("5_htrvc")
 use_hdr = true
 
@@ -22,7 +22,7 @@ use_hdr = true
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56060606, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_pch81"]
+[sub_resource type="CurveTexture" id="CurveTexture_6gw7h"]
 curve = SubResource("Curve_pr2bp")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vinku"]
@@ -32,17 +32,17 @@ initial_velocity_min = 300.0
 initial_velocity_max = 600.0
 gravity = Vector3(0, 0, 0)
 scale_max = 3.0
-scale_curve = SubResource("CurveTexture_pch81")
-color_ramp = SubResource("GradientTexture1D_euybb")
+scale_curve = SubResource("CurveTexture_6gw7h")
+color_ramp = SubResource("GradientTexture1D_ky525")
 
 [sub_resource type="Curve" id="Curve_txkru"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.4885845, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_txkru"]
+[sub_resource type="CurveTexture" id="CurveTexture_mpf71"]
 curve = SubResource("Curve_txkru")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_181wt"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n7wlw"]
 gradient = ExtResource("5_htrvc")
 use_hdr = true
 
@@ -50,7 +50,7 @@ use_hdr = true
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56060606, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_181wt"]
+[sub_resource type="CurveTexture" id="CurveTexture_htrvc"]
 curve = SubResource("Curve_0l7xe")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_181wt"]
@@ -63,11 +63,11 @@ damping_min = 100.00001
 damping_max = 1000.00006
 scale_min = 0.5
 scale_max = 5.0
-scale_curve = SubResource("CurveTexture_181wt")
-color_ramp = SubResource("GradientTexture1D_181wt")
-alpha_curve = SubResource("CurveTexture_txkru")
+scale_curve = SubResource("CurveTexture_htrvc")
+color_ramp = SubResource("GradientTexture1D_n7wlw")
+alpha_curve = SubResource("CurveTexture_mpf71")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_pch81"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hh0a6"]
 gradient = ExtResource("8_0ah8q")
 use_hdr = true
 
@@ -75,7 +75,7 @@ use_hdr = true
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9834024, 0), -3.251875, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_21tfe"]
+[sub_resource type="CurveTexture" id="CurveTexture_q37yt"]
 curve = SubResource("Curve_euybb")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dxoup"]
@@ -89,25 +89,35 @@ gravity = Vector3(0, 0, 0)
 damping_max = 100.00001
 scale_min = 0.25
 scale_max = 1.5
-scale_curve = SubResource("CurveTexture_21tfe")
-color_ramp = SubResource("GradientTexture1D_pch81")
+scale_curve = SubResource("CurveTexture_q37yt")
+color_ramp = SubResource("GradientTexture1D_hh0a6")
 
-[sub_resource type="Gradient" id="Gradient_pr2bp"]
+[sub_resource type="Gradient" id="Gradient_0ah8q"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_0l7xe"]
-gradient = SubResource("Gradient_pr2bp")
+gradient = SubResource("Gradient_0ah8q")
 width = 200
 height = 200
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8481229, 0.20648465)
 
-[node name="M1 Projectile" type="Area2D" unique_id=551029315]
+[node name="M1 Projectile" type="Area2D" unique_id=551029315 node_paths=PackedStringArray("impact_detector", "impact_detector_HB", "explosion", "hitbox", "light", "sprite", "fight_vfx", "impact_vfx", "explosion_vfx", "end_sfx")]
 light_mask = 0
 visibility_layer = 3
 collision_layer = 2
 script = ExtResource("1_ky525")
+impact_detector = NodePath("Impact_Detector/Colision")
+impact_detector_HB = NodePath("Impact_Detector")
+explosion = NodePath("Hitbox/Colision")
+hitbox = NodePath("Hitbox")
+light = NodePath("PointLight2D")
+sprite = NodePath("Sprite2D")
+fight_vfx = NodePath("GPUParticles2D")
+impact_vfx = NodePath("GPUParticles2D2")
+explosion_vfx = NodePath("GPUParticles2D3")
+end_sfx = NodePath("AudioStreamPlayer2D")
 speed = 1500
 max_speed = 2500
 max_range = 3500

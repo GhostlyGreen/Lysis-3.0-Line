@@ -14,7 +14,7 @@ func M1():
 	var offset_per_clone: Vector2
 	
 	if stats.m1_homing == true:
-		MOUSE1                   = preload("res://Scenes/Projectiles/Player/M1/M1ProjectileHoming.tscn")  # File location of M1 scene
+		MOUSE1                   = preload("res://Scenes/Item/Rare/weapon_of_membrane_destruction.tscn")#preload("res://Scenes/Projectiles/Player/M1/M1ProjectileHoming.tscn")  # File location of M1 scene
 		homing_offset            = randf_range(-5,5)
 	else:
 		MOUSE1                   = preload("res://Scenes/Projectiles/Player/M1/M1Projectile.tscn")

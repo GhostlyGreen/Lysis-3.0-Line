@@ -1,6 +1,10 @@
 extends Projectile
 class_name PlayerDropProjectile
 
+var player
+var player_items
+var item_handler 
+
 @export_category("collision")
 @export var impact_detector   : CollisionShape2D
 @export var explosion         : CollisionShape2D
@@ -11,6 +15,7 @@ class_name PlayerDropProjectile
 @export var ExplosionVFX1     : GPUParticles2D
 @export var ExplosionVFX2     : GPUParticles2D
 @export var light             : PointLight2D
+
 
 @export_category("Audio")
 @export var start_sfx         : AudioStreamPlayer2D
@@ -24,7 +29,11 @@ var tween                     : Tween
 var visual_tween              : Tween
 
 @export_category("General")
+@export var scale_mod         : Vector2                   = Vector2(1.0,1.0)
+@export var distance_reduction: float                     = 1.0
 @export var TIME_UNTIL_EXPLOSION                          = 1.5
+@export var poison_inflict    : bool                      = true
+@export var time_before_despawn : float                   = 1.5
 
 func explode():
 	if exploding:
@@ -32,27 +41,29 @@ func explode():
 	exploding                 = true                # prevents multiple calls
 	explosion.disabled        = false               # enables explosion hitbox
 	ExplosionVFX1.emitting    = true
-	ExplosionVFX2.emitting    = true
+	
+	if is_instance_valid(ExplosionVFX2):
+		ExplosionVFX2.emitting    = true
 
 	hitbox.scale              = Vector2.ZERO
 
 	tween                     = create_tween()
 
 	tween.set_trans(Tween.TRANS_LINEAR)
-	tween.tween_property(hitbox, "scale", Vector2.ONE, 0.05)
+	tween.tween_property(hitbox, "scale", Vector2.ONE * scale_mod, 0.05)
 
 	projectile_sprite.visible = false
 	play_impact_sound()
 	light.visible = false
 
 	await get_tree().process_frame
-	await get_tree().create_timer(1.5, true, false, true).timeout
+	await get_tree().create_timer(time_before_despawn, true, false, true).timeout
 	
 	queue_free() # removes child
 
 func _ready():
 	super._ready()
-	projectile_sprite.scale  = Vector2(3.5,3.5)
+	projectile_sprite.scale  = (Vector2(1.5,1.5) * scale_mod)
 	target                   = get_global_mouse_position()
 	look_at(target) 
 	
@@ -73,17 +84,17 @@ func _ready():
 	visual_tween             = create_tween()
 	visual_tween.set_trans(Tween.TRANS_SPRING)
 	visual_tween.set_ease(Tween.EASE_OUT)
-	visual_tween.tween_property(projectile_sprite, "scale", Vector2(4,4), TIME_UNTIL_EXPLOSION)
+	visual_tween.tween_property(projectile_sprite, "scale", Vector2(3.5,3.5) * scale_mod , TIME_UNTIL_EXPLOSION)
 	
 	tween                    = create_tween()
 	tween.finished.connect(_on_tween_finished)
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", target, TIME_UNTIL_EXPLOSION)
+	tween.tween_property(self, "global_position", target * distance_reduction, TIME_UNTIL_EXPLOSION)
 
 func play_impact_sound():
 	var Audio             = end_sfx.duplicate()
-	Audio.stream          = preload("res://Assets/Sounds/Player SFX/Rexplode.mp3")
+	#Audio.stream          = preload("res://Assets/Sounds/Player SFX/Rexplode.mp3")
 	Audio.global_position = global_position
 	Audio.volume_db       = 0
 
@@ -98,7 +109,7 @@ func _on_tween_finished():
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"):
 		var enemy_effects = area.effects if "effects" in area else null
-		if enemy_effects != null:
+		if enemy_effects != null and poison_inflict == true:
 			enemy_effects.apply_poison(8.0)
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:

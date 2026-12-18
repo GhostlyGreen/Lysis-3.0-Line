@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://pf0ygdn58gdw"]
+
+[ext_resource type="Script" uid="uid://d1gumxqoaiqa6" path="res://Scripts/Item/Common/HandGrenade.gd" id="1_418tl"]
+[ext_resource type="Texture2D" uid="uid://cgeiexn8yeylr" path="res://Assets/Sprites/Items/Common/Icon/AntiqueHandGrenadeIcon.png" id="2_rcxu2"]
+[ext_resource type="Script" uid="uid://cbgkca5jaebas" path="res://Scripts/Projectiles/Player/R/Rhitbox.gd" id="3_qkkou"]
+[ext_resource type="Texture2D" uid="uid://bw68offo1m6om" path="res://Assets/Sprites/Items/Common/Icon/AntiqueHandGrenadeIcon_normal-map.png" id="3_u76fw"]
+[ext_resource type="Script" uid="uid://xrl00w6eqfgd" path="res://Scripts/impact_detector.gd" id="4_u76fw"]
+[ext_resource type="AudioStream" uid="uid://c8ip0hspapwcs" path="res://Assets/Sounds/ItemSFX/Common/AntiqueHandGrenade.wav" id="6_qkkou"]
+[ext_resource type="Texture2D" uid="uid://d2wyaicw51mvb" path="res://Assets/VFX/AssetPack/Sparks/Spark2.png" id="7_rcxu2"]
+[ext_resource type="AudioStream" uid="uid://b5cx53ugm0jlu" path="res://Assets/Sounds/ItemSFX/Common/AHG_Pin.wav" id="7_u76fw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_rcxu2"]
+diffuse_texture = ExtResource("2_rcxu2")
+normal_texture = ExtResource("3_u76fw")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_27mj8"]
+radius = 173.04623
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ous6q"]
+radius = 37.12142
+
+[sub_resource type="Gradient" id="Gradient_qkkou"]
+offsets = PackedFloat32Array(0, 0.21860465, 0.4, 0.6139535, 0.8245192, 1)
+colors = PackedColorArray(107.12631, 10.684336, 0, 1, 10.5787325, 3.8976376, 1.206582, 1, 3.2944162, 1.870994, 0, 1, 0.17001206, 0.11127096, 0.13111944, 1, 0.05200821, 0.047223702, 0.03664851, 1, 0.051198334, 0.047093786, 0.035581306, 0.21204221)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qkkou"]
+gradient = SubResource("Gradient_qkkou")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_n503t"]
+_data = [Vector2(0, 1), 0.0, -2.3926175, 0, 0, Vector2(1, 0), 0.21940196, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_iaaju"]
+curve = SubResource("Curve_n503t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o3r23"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+damping_min = 1000.00006
+damping_max = 2500.0
+scale_min = 0.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_iaaju")
+color_ramp = SubResource("GradientTexture1D_qkkou")
+
+[sub_resource type="Gradient" id="Gradient_tcx4a"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f6ea5"]
+gradient = SubResource("Gradient_tcx4a")
+width = 325
+height = 325
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8174061, 0.26791808)
+
+[node name="Hand_grenade" type="Area2D" unique_id=377731246 node_paths=PackedStringArray("impact_detector", "explosion", "hitbox", "projectile_sprite", "ExplosionVFX1", "light", "start_sfx", "end_sfx")]
+script = ExtResource("1_418tl")
+impact_detector = NodePath("Impact_Detector/Colision")
+explosion = NodePath("Hitbox/Colision")
+hitbox = NodePath("Hitbox")
+projectile_sprite = NodePath("Sprite2D")
+ExplosionVFX1 = NodePath("ExplosionVFX1")
+light = NodePath("PointLight2D")
+start_sfx = NodePath("Pin")
+end_sfx = NodePath("Explosion")
+scale_mod = Vector2(0.5, 0.5)
+distance_reduction = 0.95
+TIME_UNTIL_EXPLOSION = 0.5
+poison_inflict = false
+time_before_despawn = 0.5
+player_projectile = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775315932]
+texture = SubResource("CanvasTexture_rcxu2")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=821493310 groups=["Poisoning"]]
+collision_layer = 66
+script = ExtResource("3_qkkou")
+damage = 20
+pierce_cap = 999
+
+[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=402426551]
+shape = SubResource("CircleShape2D_27mj8")
+disabled = true
+
+[node name="Impact_Detector" type="Area2D" parent="." unique_id=1639351422 groups=["Poisoning"]]
+collision_layer = 0
+script = ExtResource("4_u76fw")
+damage = 5
+
+[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=1300390987]
+visible = false
+shape = SubResource("CircleShape2D_ous6q")
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="." unique_id=1385748229]
+stream = ExtResource("6_qkkou")
+attenuation = 0.73204327
+bus = &"SFX"
+
+[node name="Pin" type="AudioStreamPlayer2D" parent="." unique_id=873107909]
+stream = ExtResource("7_u76fw")
+bus = &"SFX"
+
+[node name="ExplosionVFX1" type="GPUParticles2D" parent="." unique_id=1491331870]
+emitting = false
+amount = 40
+texture = ExtResource("7_rcxu2")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_o3r23")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=87144036]
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+color = Color(0.4509804, 0.7647059, 0.38431373, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_f6ea5")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

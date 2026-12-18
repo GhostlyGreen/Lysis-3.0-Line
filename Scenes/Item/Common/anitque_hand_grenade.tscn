@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b0nrkb1fm615n"]
+
+[ext_resource type="Script" uid="uid://cm5xmdqdwad28" path="res://Scripts/Item/Common/anitque_hand_grenade.gd" id="1_oh78t"]
+[ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="2_eouyr"]
+[ext_resource type="PackedScene" uid="uid://pf0ygdn58gdw" path="res://Scenes/Item/Common/HandGrednade.tscn" id="3_53eky"]
+[ext_resource type="Texture2D" uid="uid://c4bm1nes1yl6l" path="res://Assets/Sprites/Items/Common/Items/AntiqueHandGrenade.png" id="5_7akxk"]
+[ext_resource type="Texture2D" uid="uid://cnuy40v75ckby" path="res://Assets/Sprites/Items/Common/Items/AntiqueHandGrenade_normal-map.png" id="6_67ve3"]
+[ext_resource type="Script" uid="uid://8cydjtiwwim0" path="res://Resources/Items/script/ProcItem.gd" id="11_q4nrw"]
+[ext_resource type="Script" uid="uid://d1nhrcm3wfmpx" path="res://Resources/Items/script/BaseItem.gd" id="12_xn63y"]
+
+[sub_resource type="Resource" id="Resource_2bgud"]
+script = ExtResource("11_q4nrw")
+proc_chance = 0.1
+proc_per_stack = 0.05
+scene = ExtResource("3_53eky")
+value = 1.8
+effect_type = 3
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qkkou"]
+diffuse_texture = ExtResource("5_7akxk")
+normal_texture = ExtResource("6_67ve3")
+
+[sub_resource type="Resource" id="Resource_6la5p"]
+script = ExtResource("12_xn63y")
+icon = SubResource("CanvasTexture_qkkou")
+item_name = "Antique Hand Grenade"
+description = "On hit, 10% (+5% per stack) chance to throw a grenade for 180% damage."
+effects = Array[ExtResource("2_eouyr")]([SubResource("Resource_2bgud")])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pibsu"]
+radius = 16.03122
+
+[node name="AnitqueHandGrenade" type="Node2D" unique_id=665047188]
+script = ExtResource("1_oh78t")
+resource = SubResource("Resource_6la5p")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=203035035]
+scale = Vector2(3, 3)
+
+[node name="Area" type="Area2D" parent="." unique_id=165957766]
+collision_layer = 4
+collision_mask = 128
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area" unique_id=1747601310]
+shape = SubResource("CircleShape2D_pibsu")
