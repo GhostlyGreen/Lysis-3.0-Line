@@ -6,10 +6,8 @@ var player
 var player_items
 var item_handler 
 
-@export var impact_detector   : CollisionShape2D
-@export var impact_detector_HB: Area2D
-@export var explosion         : CollisionShape2D
-@export var hitbox            : Area2D                     # Tied to explosion
+@export var impact            : CollisionShape2D
+@export var impact_HB         : Area2D
 
 @export_category("Visuals")
 
@@ -32,7 +30,7 @@ var tween                     : Tween
 var visual_tween              : Tween
 
 @export_category("General")
-@export var scale_mod         : Vector2                   = Vector2(1.0,1.0)
+@export var scale_mod         : Vector2                   = Vector2(2.0,5.0)
 @export var distance_reduction: float                     = 1.0
 @export var TIME_UNTIL_EXPLOSION                          = 1.5
 @export var poison_inflict    : bool                      = true
@@ -50,7 +48,7 @@ var spawn_tween: Tween
 
 
 const TIME_BETWEEN_RETARGET : float = 0.05
-var HOME_ANGLE              : float = deg_to_rad(180)
+@export var HOME_ANGLE              : float = PI
 
 func get_nearest_enemy():
 	var enemies : Array[CharacterBody2D] = []
@@ -77,15 +75,18 @@ func get_nearest_enemy():
 func _ready():
 	super._ready()
 	
+	sprite.scale = Vector2(0.1, 0.1)
+	modulate.a = 0.15
+	
 	player_items = player.items
 	item_handler = player.item_handler
 	
 	retarget_timer.start(TIME_BETWEEN_RETARGET)
 	
 	look_at(get_global_mouse_position()) # look at mouse
-	impact_detector.disabled = true # disable collision - to aid in preventing collision with player
+	impact.disabled = true # disable collision - to aid in preventing collision with player
 	await get_tree().create_timer(0.05).timeout 
-	impact_detector.disabled = false # enable collision
+	impact.disabled = false # enable collision
 	#dust.emitting = true
 	
 
@@ -95,11 +96,11 @@ func _ready():
 	spawn_tween.set_trans(Tween.TRANS_SINE)
 	spawn_tween.set_parallel(true)
 
-	modulate.a = 0.15
+	
 	spawn_tween.tween_property(self, "modulate:a", 1, 0.1)
 
-	sprite.scale = Vector2(0.1, 0.1)
-	spawn_tween.tween_property(sprite, "scale", Vector2(2,5),0.1)
+	
+	spawn_tween.tween_property(sprite, "scale", scale_mod,0.1)
 
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN)
@@ -124,7 +125,7 @@ func _physics_process(delta: float) -> void:
 	
 	if travelled_distance > max_range or (pierce_count) >= pierce_cap:
 		sprite.visible = false
-		impact_detector.disabled = true
+		impact.disabled = true
 		
 		if is_instance_valid(fight_vfx):
 			fight_vfx.emitting = false
@@ -155,11 +156,14 @@ func proc_items():
 	for item in player_items.items:
 		for effect in item.effects:
 
+			if not effect is ProcItem:
+				continue 
+
 			var roll = randf()
-			if roll < effect.proc_chance:
+			if roll < (effect.proc_chance * proc_coefficient):
 				effect.activate(item_handler, player_items.items[item], damage)
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+func _on_impact_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"): #and not areas_entered.has(area):
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:
@@ -177,7 +181,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		if enemy_effects != null:
 			GameManager.apply_mark(enemy_effects)
 
-func _on_hitbox_area_exited(area: Area2D) -> void:
+func _on_impact_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Enemy") and areas_entered.has(area):
 			areas_entered.erase(area)
 

@@ -31,9 +31,8 @@ func apply(stats: Object, stacks: int) -> void:
 
 		EffectType.ADDITIVE:
 			var current = stats.get(stat_name)
-			var result = current + initial_value
-			result += stack_value * (stacks - 1)
-			stats.set(stat_name, result)
+			var bonus = initial_value + stack_value * (stacks - 1)
+			stats.set(stat_name, current + bonus)
 
 		EffectType.MULTIPLICATIVE:
 			var current = stats.get(stat_name)

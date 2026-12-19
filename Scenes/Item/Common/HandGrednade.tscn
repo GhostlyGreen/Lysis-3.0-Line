@@ -60,16 +60,17 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8174061, 0.26791808)
 
-[node name="Hand_grenade" type="Area2D" unique_id=377731246 node_paths=PackedStringArray("impact_detector", "explosion", "hitbox", "projectile_sprite", "ExplosionVFX1", "light", "start_sfx", "end_sfx")]
+[node name="Hand_grenade" type="Area2D" unique_id=377731246 node_paths=PackedStringArray("impact", "impact_hitbox", "explosion", "explosion_hitbox", "projectile_sprite", "ExplosionVFX1", "light", "start_sfx", "end_sfx")]
 script = ExtResource("1_418tl")
-impact_detector = NodePath("Impact_Detector/Colision")
-explosion = NodePath("Hitbox/Colision")
-hitbox = NodePath("Hitbox")
+impact = NodePath("Impact/Colision")
+impact_hitbox = NodePath("Impact")
+explosion = NodePath("Explosion/Colision")
+explosion_hitbox = NodePath("Explosion")
 projectile_sprite = NodePath("Sprite2D")
 ExplosionVFX1 = NodePath("ExplosionVFX1")
 light = NodePath("PointLight2D")
 start_sfx = NodePath("Pin")
-end_sfx = NodePath("Explosion")
+end_sfx = NodePath("ExplosionSFX")
 scale_mod = Vector2(0.5, 0.5)
 distance_reduction = 0.95
 TIME_UNTIL_EXPLOSION = 0.5
@@ -80,26 +81,26 @@ player_projectile = true
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775315932]
 texture = SubResource("CanvasTexture_rcxu2")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=821493310 groups=["Poisoning"]]
+[node name="Explosion" type="Area2D" parent="." unique_id=821493310 groups=["Poisoning"]]
 collision_layer = 66
 script = ExtResource("3_qkkou")
 damage = 20
 pierce_cap = 999
 
-[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=402426551]
+[node name="Colision" type="CollisionShape2D" parent="Explosion" unique_id=402426551]
 shape = SubResource("CircleShape2D_27mj8")
 disabled = true
 
-[node name="Impact_Detector" type="Area2D" parent="." unique_id=1639351422 groups=["Poisoning"]]
+[node name="Impact" type="Area2D" parent="." unique_id=1639351422 groups=["Poisoning"]]
 collision_layer = 0
 script = ExtResource("4_u76fw")
 damage = 5
 
-[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=1300390987]
+[node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=1300390987]
 visible = false
 shape = SubResource("CircleShape2D_ous6q")
 
-[node name="Explosion" type="AudioStreamPlayer2D" parent="." unique_id=1385748229]
+[node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="." unique_id=1385748229]
 stream = ExtResource("6_qkkou")
 attenuation = 0.73204327
 bus = &"SFX"
@@ -123,4 +124,5 @@ color = Color(0.4509804, 0.7647059, 0.38431373, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_f6ea5")
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_entered" from="Explosion" to="." method="_on_explosion_area_entered"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_area_entered"]

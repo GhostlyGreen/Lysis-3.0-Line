@@ -6,9 +6,10 @@ var player_items
 var item_handler 
 
 @export_category("collision")
-@export var impact_detector   : CollisionShape2D
+@export var impact            : CollisionShape2D
+@export var impact_hitbox     : Area2D
 @export var explosion         : CollisionShape2D
-@export var hitbox            : Area2D                     # Tied to explosion
+@export var explosion_hitbox  : Area2D                     # Tied to explosion
 
 @export_category("Visuals")
 @export var projectile_sprite : Sprite2D
@@ -45,12 +46,12 @@ func explode():
 	if is_instance_valid(ExplosionVFX2):
 		ExplosionVFX2.emitting    = true
 
-	hitbox.scale              = Vector2.ZERO
+	explosion_hitbox.scale              = Vector2.ZERO
 
 	tween                     = create_tween()
 
 	tween.set_trans(Tween.TRANS_LINEAR)
-	tween.tween_property(hitbox, "scale", Vector2.ONE * scale_mod, 0.05)
+	tween.tween_property(explosion_hitbox, "scale", Vector2.ONE * scale_mod, 0.05)
 
 	projectile_sprite.visible = false
 	play_impact_sound()
@@ -75,9 +76,9 @@ func _ready():
 		flight_sfx.pitch_scale = randf_range(0.95,1.05)
 		flight_sfx.play()
 	
-	impact_detector.disabled = true
+	impact.disabled = true
 	await get_tree().create_timer(0.05, true, false, true).timeout
-	impact_detector.disabled = false
+	impact.disabled = false
 	# makes sure projectile doesnt colide with player
 	
 	
@@ -106,7 +107,7 @@ func play_impact_sound():
 func _on_tween_finished():
 	explode()
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+func _on_explosion_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"):
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null and poison_inflict == true:
@@ -115,7 +116,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		if enemy_stats != null:
 			enemy_stats.take_damage(damage)
 
-func _on_impact_detector_area_entered(area: Area2D) -> void:
+func _on_impact_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy"):
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:

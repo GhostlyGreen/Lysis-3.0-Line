@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://cnvr2jcpvt7bx"]
 
 [ext_resource type="Script" uid="uid://brudmbdoeh3ve" path="res://Scripts/Projectiles/Player/M2/M2projectile.gd" id="1_n2qxv"]
-[ext_resource type="Script" uid="uid://3e1qv4odde8o" path="res://Scripts/Projectiles/Player/M2/M2hitbox.gd" id="2_gidqq"]
 [ext_resource type="Texture2D" uid="uid://b11r00t1iepu0" path="res://Assets/Sprites/M2.png" id="2_i8kp7"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="4_1f4qw"]
 [ext_resource type="Script" uid="uid://dsmprahebq0sb" path="res://Scenes/Projectiles/Player/M1/gpu_particles_2d_2.gd" id="5_gwmu3"]
 [ext_resource type="Gradient" uid="uid://ctni7pa25ujnj" path="res://Resources/m1m2trail.tres" id="5_hbpjl"]
 [ext_resource type="AudioStream" uid="uid://bnf27ehaotbft" path="res://Assets/Sounds/Player SFX/PierceM2.mp3" id="6_cdhvv"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwjfe"]
-radius = 7.0
-height = 54.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xjhbe"]
 radius = 7.0
@@ -81,10 +76,10 @@ scale_curve = SubResource("CurveTexture_hbpjl")
 color_ramp = SubResource("GradientTexture1D_yf2hq")
 alpha_curve = SubResource("CurveTexture_s4001")
 
-[node name="M2Projectile" type="Area2D" unique_id=1359512488 node_paths=PackedStringArray("collision", "ImpactFx", "flightFx", "sprite", "light", "end_sfx")]
+[node name="M2Projectile" type="Area2D" unique_id=1359512488 node_paths=PackedStringArray("impact", "ImpactFx", "flightFx", "sprite", "light", "end_sfx")]
 collision_layer = 2
 script = ExtResource("1_n2qxv")
-collision = NodePath("Hitbox/Colision")
+impact = NodePath("Impact/Colision")
 ImpactFx = NodePath("GPUParticles2D2")
 flightFx = NodePath("GPUParticles2D")
 sprite = NodePath("Sprite2D")
@@ -99,25 +94,12 @@ rotation = 1.5707964
 scale = Vector2(1.5, 2.5)
 texture = ExtResource("2_i8kp7")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1967264762]
-visible = false
-collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("2_gidqq")
-damage = 30
-pierce_cap = 5
-
-[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=1612282242]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_nwjfe")
-
-[node name="Impact_Detector" type="Area2D" parent="." unique_id=1113737421]
+[node name="Impact" type="Area2D" parent="." unique_id=1113737421]
 visible = false
 collision_layer = 0
 monitorable = false
 
-[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=62516227]
+[node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=62516227]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_xjhbe")
 
@@ -157,4 +139,5 @@ script = ExtResource("5_gwmu3")
 stream = ExtResource("6_cdhvv")
 bus = &"SFX"
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_area_entered"]
+[connection signal="area_exited" from="Impact" to="." method="_on_impact_area_exited"]

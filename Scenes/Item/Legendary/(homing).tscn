@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dc00hresojgt8"]
+
+[ext_resource type="Script" uid="uid://cypuaps5lwcpi" path="res://Scripts/Item/Legendary/(homing).gd" id="1_lt7ek"]
+[ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="2_68kgb"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="3_bavbd"]
+[ext_resource type="Script" uid="uid://d1nhrcm3wfmpx" path="res://Resources/Items/script/BaseItem.gd" id="4_de35c"]
+
+[sub_resource type="Resource" id="Resource_68kgb"]
+script = ExtResource("2_68kgb")
+stat_name = "m1_homing"
+effect_type = 2
+metadata/_custom_type_script = "uid://1s67ya3441me"
+
+[sub_resource type="Resource" id="Resource_swdl4"]
+script = ExtResource("4_de35c")
+icon = ExtResource("3_bavbd")
+item_name = "(Homing)"
+effects = Array[ExtResource("2_68kgb")]([SubResource("Resource_68kgb"), null])
+rarity = "Rare"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p8d2j"]
+radius = 16.03122
+
+[node name="(Homing)" type="Node2D" unique_id=884618621]
+modulate = Color(1, 0.49015558, 0.1452105, 1)
+script = ExtResource("1_lt7ek")
+resource = SubResource("Resource_swdl4")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=476248818]
+scale = Vector2(0.75, 0.75)
+
+[node name="Area" type="Area2D" parent="." unique_id=67980350]
+collision_layer = 4
+collision_mask = 128
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area" unique_id=1807812021]
+shape = SubResource("CircleShape2D_p8d2j")

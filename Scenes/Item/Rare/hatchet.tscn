@@ -52,10 +52,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.11774744, 0.19283277)
 
-[node name="Hatchet" type="Area2D" unique_id=1026874700 node_paths=PackedStringArray("collision", "ImpactFx", "sprite", "light", "start_sfx", "flight_sfx", "end_sfx")]
+[node name="Hatchet" type="Area2D" unique_id=1026874700 node_paths=PackedStringArray("impact", "ImpactFx", "sprite", "light", "start_sfx", "flight_sfx", "end_sfx")]
 collision_layer = 2
 script = ExtResource("1_jslg1")
-collision = NodePath("CollisionShape2D")
+impact = NodePath("CollisionShape2D")
 ImpactFx = NodePath("GPUParticles2D")
 sprite = NodePath("Sprite2D")
 light = NodePath("PointLight2D")
@@ -112,5 +112,5 @@ stream = ExtResource("8_sfsi2")
 attenuation = 0.8408964
 bus = &"SFX"
 
-[connection signal="area_entered" from="." to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="." to="." method="_on_hitbox_area_exited"]
+[connection signal="area_entered" from="." to="." method="_on_impact_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_impact_area_exited"]

@@ -103,21 +103,20 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8481229, 0.20648465)
 
-[node name="M1 Projectile" type="Area2D" unique_id=551029315 node_paths=PackedStringArray("impact_detector", "impact_detector_HB", "explosion", "hitbox", "light", "sprite", "fight_vfx", "impact_vfx", "explosion_vfx", "end_sfx")]
+[node name="M1 Projectile" type="Area2D" unique_id=551029315 node_paths=PackedStringArray("impact", "impact_HB", "light", "sprite", "fight_vfx", "impact_vfx", "explosion_vfx", "end_sfx")]
 light_mask = 0
 visibility_layer = 3
 collision_layer = 2
 script = ExtResource("1_ky525")
-impact_detector = NodePath("Impact_Detector/Colision")
-impact_detector_HB = NodePath("Impact_Detector")
-explosion = NodePath("Hitbox/Colision")
-hitbox = NodePath("Hitbox")
+impact = NodePath("Impact/Colision")
+impact_HB = NodePath("Impact")
 light = NodePath("PointLight2D")
 sprite = NodePath("Sprite2D")
 fight_vfx = NodePath("GPUParticles2D")
 impact_vfx = NodePath("GPUParticles2D2")
 explosion_vfx = NodePath("GPUParticles2D3")
 end_sfx = NodePath("AudioStreamPlayer2D")
+player_projectile = true
 speed = 1500
 max_speed = 2500
 max_range = 3500
@@ -129,7 +128,7 @@ rotation = 1.5707964
 scale = Vector2(2, 5)
 texture = ExtResource("2_6gw7h")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1022036871 groups=["Marking"]]
+[node name="Impact" type="Area2D" parent="." unique_id=1022036871 groups=["Marking"]]
 visible = false
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
@@ -137,18 +136,8 @@ collision_layer = 66
 script = ExtResource("3_mpf71")
 damage = 10
 
-[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=1831169594]
+[node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=1831169594]
 visible = false
-rotation = 0.7853982
-shape = SubResource("CapsuleShape2D_md71n")
-
-[node name="Impact_Detector" type="Area2D" parent="." unique_id=1454984685 groups=["Marking"]]
-visible = false
-rotation = 0.7853982
-scale = Vector2(0.99999994, 0.99999994)
-collision_layer = 66
-
-[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=852969281]
 rotation = 0.7853982
 shape = SubResource("CapsuleShape2D_md71n")
 
@@ -198,7 +187,8 @@ bus = &"SFX"
 
 [node name="Retarget" type="Timer" parent="." unique_id=1664771056]
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_area_entered"]
+[connection signal="area_exited" from="Impact" to="." method="_on_impact_area_exited"]
 [connection signal="timeout" from="Retarget" to="." method="_on_retarget_timeout"]

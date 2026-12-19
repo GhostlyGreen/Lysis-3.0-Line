@@ -76,11 +76,12 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8174061, 0.26791808)
 
-[node name="rProjectile" type="Area2D" unique_id=1135260714 node_paths=PackedStringArray("impact_detector", "explosion", "hitbox", "projectile_sprite", "ExplosionVFX1", "ExplosionVFX2", "light", "end_sfx") groups=["Poisoning"]]
+[node name="rProjectile" type="Area2D" unique_id=1135260714 node_paths=PackedStringArray("impact", "impact_hitbox", "explosion", "explosion_hitbox", "projectile_sprite", "ExplosionVFX1", "ExplosionVFX2", "light", "end_sfx") groups=["Poisoning"]]
 script = ExtResource("1_wsxsi")
-impact_detector = NodePath("Impact_Detector/Colision")
-explosion = NodePath("Hitbox/Colision")
-hitbox = NodePath("Hitbox")
+impact = NodePath("Impact/Colision")
+impact_hitbox = NodePath("Impact")
+explosion = NodePath("Explosion/Colision")
+explosion_hitbox = NodePath("Explosion")
 projectile_sprite = NodePath("Sprite2D")
 ExplosionVFX1 = NodePath("ExplosionVFX1")
 ExplosionVFX2 = NodePath("ExplosionVFX2")
@@ -94,24 +95,24 @@ metadata/_custom_type_script = "uid://bc0he8rps446c"
 scale = Vector2(4, 4)
 texture = ExtResource("2_204ey")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=393841427 groups=["Poisoning"]]
+[node name="Explosion" type="Area2D" parent="." unique_id=393841427 groups=["Poisoning"]]
 visible = false
 collision_layer = 66
 script = ExtResource("3_ye7aq")
 damage = 20
 pierce_cap = 999
 
-[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=1664675951]
+[node name="Colision" type="CollisionShape2D" parent="Explosion" unique_id=1664675951]
 shape = SubResource("CircleShape2D_ye7aq")
 disabled = true
 
-[node name="Impact_Detector" type="Area2D" parent="." unique_id=286930256 groups=["Poisoning"]]
+[node name="Impact" type="Area2D" parent="." unique_id=286930256 groups=["Poisoning"]]
 visible = false
 collision_layer = 0
 script = ExtResource("4_y7thy")
 damage = 5
 
-[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=1033885468]
+[node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=1033885468]
 visible = false
 shape = SubResource("CircleShape2D_y7thy")
 
@@ -142,5 +143,5 @@ color = Color(0.4509804, 0.7647059, 0.38431373, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_iaaju")
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_entered" from="Impact_Detector" to="." method="_on_impact_detector_area_entered"]
+[connection signal="area_entered" from="Explosion" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_detector_area_entered"]

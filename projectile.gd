@@ -15,9 +15,10 @@ var travelled_distance = 0
 var pierce_count = 0
 
 func _ready() -> void:
-	if player_projectile == true:
-		add_to_group("Marking")
-		collision_layer = 7
+	add_to_group("Marking")
+	set_collision_layer_value(2, true)
+	set_collision_layer_value(7, true)
+	set_collision_mask_value(1, true)
 
 func _on_hitbox_remove_mother_projectile() -> void:
 	queue_free()

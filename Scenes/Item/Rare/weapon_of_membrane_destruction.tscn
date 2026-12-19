@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://cu43bh1m0uyls"]
 
 [ext_resource type="Script" uid="uid://e1fi7pct1bid" path="res://Scripts/Item/Rare/weapon_of_membrane_destruction.gd" id="1_8ncda"]
-[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="1_pxkor"]
 [ext_resource type="Script" uid="uid://bwigqosw4cp8y" path="res://Scripts/Projectiles/Player/M1/M1hitbox.gd" id="2_8ncda"]
+[ext_resource type="Texture2D" uid="uid://ck1osmal8m4kc" path="res://Assets/Sprites/Items/Rare/Sprites/WMD.png" id="2_oobk7"]
 [ext_resource type="Texture2D" uid="uid://c7rrve7aecbo1" path="res://Assets/VFX/Original/bubbleMedium.png" id="3_oobk7"]
-[ext_resource type="Gradient" uid="uid://ctni7pa25ujnj" path="res://Resources/m1m2trail.tres" id="4_pn02j"]
+[ext_resource type="Texture2D" uid="uid://cif3wokd02c2x" path="res://Assets/Sprites/Items/Rare/Sprites/WMD_normal-map.png" id="3_pn02j"]
 [ext_resource type="Script" uid="uid://dsmprahebq0sb" path="res://Scenes/Projectiles/Player/M1/gpu_particles_2d_2.gd" id="5_vgnej"]
 [ext_resource type="Texture2D" uid="uid://d2wyaicw51mvb" path="res://Assets/VFX/AssetPack/Sparks/Spark2.png" id="6_3t1mj"]
+[ext_resource type="Gradient" uid="uid://d1y5i4t2xavvq" path="res://Resources/BlueFire.tres" id="6_oobk7"]
 [ext_resource type="Gradient" uid="uid://7wcbv066mgyv" path="res://Resources/m1m2fire.tres" id="7_aawtn"]
-[ext_resource type="AudioStream" uid="uid://dy7irewcuads" path="res://Assets/Sounds/Player SFX/PierceM1.mp3" id="8_s0fv3"]
+[ext_resource type="Texture2D" uid="uid://cugpovm4ottdg" path="res://Assets/VFX/AssetPack/Sparks/Spark1.png" id="7_pn02j"]
+[ext_resource type="AudioStream" uid="uid://bi3yeh53yqhig" path="res://Assets/Sounds/ItemSFX/Rare/WMDExplode.wav" id="11_3t1mj"]
+[ext_resource type="AudioStream" uid="uid://bsqjpphk0tq50" path="res://Assets/Sounds/ItemSFX/Rare/WMDThrow.wav" id="12_aawtn"]
+[ext_resource type="AudioStream" uid="uid://puso8v67yve3" path="res://Assets/Sounds/ItemSFX/Rare/WMDHover.wav" id="13_s0fv3"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_f6kjc"]
+diffuse_texture = ExtResource("2_oobk7")
+normal_texture = ExtResource("3_pn02j")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ncda"]
 radius = 86.02326
@@ -18,7 +26,7 @@ radius = 8.0
 height = 42.0
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_euybb"]
-gradient = ExtResource("4_pn02j")
+gradient = ExtResource("6_oobk7")
 use_hdr = true
 
 [sub_resource type="Curve" id="Curve_u82rp"]
@@ -46,7 +54,7 @@ point_count = 2
 curve = SubResource("Curve_v211h")
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_181wt"]
-gradient = ExtResource("4_pn02j")
+gradient = ExtResource("6_oobk7")
 use_hdr = true
 
 [sub_resource type="Curve" id="Curve_as3c1"]
@@ -58,14 +66,16 @@ curve = SubResource("Curve_as3c1")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o1q67"]
 particle_flag_disable_z = true
-spread = 25.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
 initial_velocity_min = 250.0
 initial_velocity_max = 1000.0
 gravity = Vector3(0, 0, 0)
 damping_min = 100.00001
 damping_max = 1000.00006
 scale_min = 0.5
-scale_max = 5.0
+scale_max = 2.0
 scale_curve = SubResource("CurveTexture_181wt")
 color_ramp = SubResource("GradientTexture1D_181wt")
 alpha_curve = SubResource("CurveTexture_txkru")
@@ -106,53 +116,62 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8481229, 0.20648465)
 
-[node name="WeaponOfMembraneDestruction" type="Area2D" unique_id=748456366 node_paths=PackedStringArray("impact_detector", "impact_detector_HB", "explosion", "hitbox", "light", "sprite", "fight_vfx", "impact_vfx", "explosion_vfx", "end_sfx")]
+[node name="WeaponOfMembraneDestruction" type="Area2D" unique_id=748456366 node_paths=PackedStringArray("explosion", "explosion_hitbox", "ExplosionVFX", "impact", "impact_HB", "light", "sprite", "fight_vfx", "impact_vfx", "explosion_vfx", "start_sfx", "flight_sfx", "end_sfx")]
 script = ExtResource("1_8ncda")
-impact_detector = NodePath("Impact_Detector/Colision")
-impact_detector_HB = NodePath("Impact_Detector")
-explosion = NodePath("Hitbox/Colision")
-hitbox = NodePath("Hitbox")
+explosion = NodePath("Explosion/Colision")
+explosion_hitbox = NodePath("Explosion")
+ExplosionVFX = NodePath("GPUParticles2D2")
+impact = NodePath("Impact/Colision")
+impact_HB = NodePath("Impact")
 light = NodePath("PointLight2D")
 sprite = NodePath("Sprite2D")
-fight_vfx = NodePath("GPUParticles2D")
+fight_vfx = NodePath("Trail")
 impact_vfx = NodePath("GPUParticles2D2")
 explosion_vfx = NodePath("GPUParticles2D3")
-end_sfx = NodePath("AudioStreamPlayer2D")
+start_sfx = NodePath("Launch")
+flight_sfx = NodePath("Hover")
+end_sfx = NodePath("Hit")
+scale_mod = Vector2(2, 2)
+TIME_UNTIL_EXPLOSION = 0.5
+time_before_despawn = 1.0
+HOME_ANGLE = 7.85
+proc_coefficient = 0.01
 pierce_cap = 1
+max_speed = 2500
+max_range = 5000
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=29345341]
-visible = false
 texture_filter = 1
 position = Vector2(0, -1.2789769e-13)
 rotation = 1.5707964
-scale = Vector2(0.1, 0.5)
-texture = ExtResource("1_pxkor")
+scale = Vector2(3, 3)
+texture = SubResource("CanvasTexture_f6kjc")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1917363417 groups=["Marking"]]
+[node name="Explosion" type="Area2D" parent="." unique_id=1917363417 groups=["Marking"]]
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 66
 script = ExtResource("2_8ncda")
 damage = 10
 
-[node name="Colision" type="CollisionShape2D" parent="Hitbox" unique_id=1585439180]
+[node name="Colision" type="CollisionShape2D" parent="Explosion" unique_id=1585439180]
 rotation = 0.7853982
 shape = SubResource("CircleShape2D_8ncda")
 disabled = true
 
-[node name="Impact_Detector" type="Area2D" parent="." unique_id=1931876080 groups=["Marking"]]
+[node name="Impact" type="Area2D" parent="." unique_id=1931876080 groups=["Marking"]]
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 66
 
-[node name="Colision" type="CollisionShape2D" parent="Impact_Detector" unique_id=625280466]
+[node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=625280466]
 rotation = 0.7853982
 shape = SubResource("CapsuleShape2D_yeeui")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=901253987 groups=["Marking"]]
-position = Vector2(-16, 0)
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=901253987 groups=["Marking"]]
+position = Vector2(-40, 0)
 rotation = -3.1415925
-emitting = false
+amount = 12
 texture = ExtResource("3_oobk7")
 lifetime = 0.25
 randomness = 1.0
@@ -160,11 +179,12 @@ collision_base_size = 0.0
 process_material = SubResource("ParticleProcessMaterial_tcgwv")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=2113328119 groups=["Marking"]]
-position = Vector2(-16, 0)
+self_modulate = Color(0.62908286, 0.62908286, 0.62908286, 1)
+position = Vector2(38, 1)
 rotation = -3.1415925
 emitting = false
-amount = 10
-texture = ExtResource("3_oobk7")
+amount = 20
+texture = ExtResource("7_pn02j")
 lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
@@ -190,12 +210,20 @@ energy = 0.5
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_18u6r")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=913938825]
-stream = ExtResource("8_s0fv3")
+[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=913938825]
+stream = ExtResource("11_3t1mj")
+bus = &"SFX"
+
+[node name="Launch" type="AudioStreamPlayer2D" parent="." unique_id=1723297148]
+stream = ExtResource("12_aawtn")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer2D" parent="." unique_id=721097192]
+stream = ExtResource("13_s0fv3")
 bus = &"SFX"
 
 [node name="Retarget" type="Timer" parent="." unique_id=1378843416]
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
-[connection signal="area_entered" from="Impact_Detector" to="." method="_on_impact_detector_area_entered"]
+[connection signal="area_entered" from="Explosion" to="." method="_on_explosion_area_entered"]
+[connection signal="area_exited" from="Explosion" to="." method="_on_explosion_area_exited"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_area_entered"]

@@ -1,7 +1,5 @@
 extends PlayerStraightProjectie
 
-
-
 func _physics_process(delta: float) -> void:
 	super(delta)
 	var Rotation = (PI/72)

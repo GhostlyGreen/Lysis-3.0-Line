@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dpdfan338hren"]
+
+[ext_resource type="Script" uid="uid://cbdwo3hd2rjjg" path="res://Scripts/Item/Legendary/(multishot).gd" id="1_5kkgq"]
+[ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="2_vyaon"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="4_pjfn0"]
+[ext_resource type="Script" uid="uid://d1nhrcm3wfmpx" path="res://Resources/Items/script/BaseItem.gd" id="5_jcoy7"]
+
+[sub_resource type="Resource" id="Resource_g6hka"]
+script = ExtResource("2_vyaon")
+stat_name = "number_of_m1_projectiles"
+effect_type = 0
+initial_value = 1.0
+metadata/_custom_type_script = "uid://1s67ya3441me"
+
+[sub_resource type="Resource" id="Resource_5kkgq"]
+script = ExtResource("5_jcoy7")
+icon = ExtResource("4_pjfn0")
+item_name = "Multishot"
+description = "
+Ok this stacking is chopped fix later pls"
+effects = Array[ExtResource("2_vyaon")]([SubResource("Resource_g6hka")])
+rarity = "Legendary"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j3baf"]
+radius = 16.03122
+
+[node name="(Multishot)" type="Node2D" unique_id=1749416628]
+script = ExtResource("1_5kkgq")
+resource = SubResource("Resource_5kkgq")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=792990072]
+scale = Vector2(0.75, 0.75)
+
+[node name="Area" type="Area2D" parent="." unique_id=1999581791]
+collision_layer = 4
+collision_mask = 128
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area" unique_id=53494726]
+shape = SubResource("CircleShape2D_j3baf")

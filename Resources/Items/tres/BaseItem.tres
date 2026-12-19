@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" uid="uid://1s67ya3441me" path="res://Resources/Items/script/ItemEffect.gd" id="1_mo84v"]
 [ext_resource type="Resource" uid="uid://dyxhjh7fekmv7" path="res://Resources/Items/tres/ProcItem.tres" id="2_kkulq"]
+[ext_resource type="Texture2D" uid="uid://jysasmbei5hd" path="res://Assets/Sprites/Items/Rare/Icons/Survivalist'sHatchetIcon.png" id="3_e6bvr"]
 [ext_resource type="Script" uid="uid://d1nhrcm3wfmpx" path="res://Resources/Items/script/BaseItem.gd" id="3_kkulq"]
-[ext_resource type="Texture2D" uid="uid://jysasmbei5hd" path="res://Assets/Sprites/Items/Rare/Icons/Survivalist'sHatchetIcon.png" id="3_umo0c"]
-[ext_resource type="Texture2D" uid="uid://dldmtvj4jatmv" path="res://Assets/Sprites/Items/Rare/Icons/Survivalist'sHatchetIcon_normal-map.png" id="4_kkulq"]
+[ext_resource type="Texture2D" uid="uid://dldmtvj4jatmv" path="res://Assets/Sprites/Items/Rare/Icons/Survivalist'sHatchetIcon_normal-map.png" id="4_rh5dv"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_rh5dv"]
-diffuse_texture = ExtResource("3_umo0c")
-normal_texture = ExtResource("4_kkulq")
+[sub_resource type="CanvasTexture" id="CanvasTexture_c1kc2"]
+diffuse_texture = ExtResource("3_e6bvr")
+normal_texture = ExtResource("4_rh5dv")
 
 [resource]
 script = ExtResource("3_kkulq")
-icon = SubResource("CanvasTexture_rh5dv")
-item_name = "Box of Miscellaneous Throwables"
-description = "On hit, has a 10% chance of throwing 1 of 3 projectiles at the hit enemy."
+icon = SubResource("CanvasTexture_c1kc2")
+item_name = "Survivalist's Hatcher"
+description = "On hit, has a 10% chance of firing a hatchet, dealing 250% (+60% per stack) Di on hit."
 effects = Array[ExtResource("1_mo84v")]([ExtResource("2_kkulq")])
 rarity = "Rare"

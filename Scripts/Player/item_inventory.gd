@@ -44,14 +44,22 @@ func _on_items_changed():
 	stats.stamina_additive = 0
 	stats.M_charges_additive = 0
 
+	stats.number_of_m1_projectiles = 1
 
 	for item: Item in items:
-
 		var stacks: int = items[item]
 
 		for effect: ItemEffect in item.effects:
 
 			if effect == null:
+				continue
+
+			# Skip proc-based effects
+			if effect is ProcItem:
+				continue
+
+			# Skip effects without a configured stat
+			if effect.stat_name.is_empty():
 				continue
 
 			effect.apply(stats, stacks)

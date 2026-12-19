@@ -6,7 +6,7 @@ var player_items
 var item_handler 
 
 @export_category("Collision")
-@export var collision  : CollisionShape2D
+@export var impact     : CollisionShape2D
 
 @export_category("Visuals")
 @export var ImpactFx   : GPUParticles2D
@@ -32,9 +32,9 @@ func _ready():
 	item_handler = player.item_handler
 	
 	look_at(get_global_mouse_position()) # look at mouse
-	collision.disabled = true # disable collision - to aid in preventing collision with player
+	impact.disabled = true # disable impact - to aid in preventing collision with player
 	await get_tree().create_timer(0.05).timeout 
-	collision.disabled = false # enable collision
+	impact.disabled = false # enable collision
 	
 	if is_instance_valid(throwFX):
 		throwFX.emitting = true
@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	if travelled_distance > max_range or (pierce_count) >= pierce_cap:
 		
 		sprite.visible = false
-		collision.disabled = true
+		impact.disabled = true
 		
 		if is_instance_valid(flightFx):
 			flightFx.emitting = false
@@ -102,7 +102,7 @@ func proc_items():
 				if roll < effect.proc_chance:
 					effect.activate(item_handler, player_items.items[item], damage)
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+func _on_impact_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemy") and not areas_entered.has(area):
 		var enemy_stats = area.stats if "stats" in area else null
 		if enemy_stats != null:
@@ -124,6 +124,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		var enemy_effects = area.effects if "effects" in area else null
 		if enemy_effects != null:
 			GameManager.apply_mark(enemy_effects)
-func _on_hitbox_area_exited(area: Area2D) -> void:
+func _on_impact_area_exited(area: Area2D)  -> void:
 	if area.is_in_group("Enemy") and areas_entered.has(area):
 			areas_entered.erase(area)

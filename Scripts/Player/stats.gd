@@ -240,7 +240,7 @@ signal M_charges_changed  (amount: int, total: int)
 var health_ramp_tween: Tween
 
 var number_of_m1_projectiles : int  = 1
-var m1_homing                : bool = true
+var m1_homing                : bool = false
 #endregion
 #region ------------------------------ FUNCTIONS ------------------------------------------- ###
 
