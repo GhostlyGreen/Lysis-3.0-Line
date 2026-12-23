@@ -96,7 +96,6 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_204ey")
 
 [node name="Explosion" type="Area2D" parent="." unique_id=393841427 groups=["Poisoning"]]
-visible = false
 collision_layer = 66
 script = ExtResource("3_ye7aq")
 damage = 20
@@ -107,13 +106,11 @@ shape = SubResource("CircleShape2D_ye7aq")
 disabled = true
 
 [node name="Impact" type="Area2D" parent="." unique_id=286930256 groups=["Poisoning"]]
-visible = false
-collision_layer = 0
+collision_layer = 66
 script = ExtResource("4_y7thy")
 damage = 5
 
 [node name="Colision" type="CollisionShape2D" parent="Impact" unique_id=1033885468]
-visible = false
 shape = SubResource("CircleShape2D_y7thy")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=563027703]
@@ -143,5 +140,5 @@ color = Color(0.4509804, 0.7647059, 0.38431373, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_iaaju")
 
-[connection signal="area_entered" from="Explosion" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_entered" from="Impact" to="." method="_on_impact_detector_area_entered"]
+[connection signal="area_entered" from="Explosion" to="." method="_on_explosion_area_entered"]
+[connection signal="area_entered" from="Impact" to="." method="_on_impact_area_entered"]

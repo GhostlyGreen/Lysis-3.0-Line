@@ -81,6 +81,7 @@ tint_progress = Color(2.1658838e-07, 0.46060085, 0.38641828, 1)
 
 [node name="M1" type="TextureProgressBar" parent="." unique_id=1803638192]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.5)
 light_mask = 524289
 material = SubResource("ShaderMaterial_rh80x")
@@ -109,6 +110,7 @@ tint_progress = Color(0, 0.44612134, 0.48209345, 1)
 
 [node name="Shift" type="TextureProgressBar" parent="." unique_id=154866085]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.5)
 light_mask = 524289
 material = SubResource("ShaderMaterial_d2od3")
@@ -137,6 +139,7 @@ tint_progress = Color(0.48396522, 0, 0.17718816, 1)
 
 [node name="R" type="TextureProgressBar" parent="." unique_id=1547108393]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.5)
 light_mask = 524289
 material = SubResource("ShaderMaterial_e0ypi")
@@ -166,6 +169,7 @@ tint_progress = Color(0.1909622, 0.46605903, 0, 1)
 
 [node name="Q" type="TextureProgressBar" parent="." unique_id=2131658152]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.5)
 light_mask = 524289
 material = SubResource("ShaderMaterial_dv4xd")
