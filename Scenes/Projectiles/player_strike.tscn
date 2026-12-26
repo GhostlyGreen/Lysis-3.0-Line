@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cwfgot8x5opy5"]
+
+[ext_resource type="Script" uid="uid://dxunq7af5frtv" path="res://Scripts/Projectiles/Player/PlayerStrikeProjectile.gd" id="1_38ghp"]
+[ext_resource type="Shader" uid="uid://fb44nd478vpl" path="res://Scenes/Projectiles/player_strike.tres" id="2_5udpn"]
+[ext_resource type="Texture2D" uid="uid://c38s4mgw5waub" path="res://icon.svg" id="3_d5q6j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38ghp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5q6j"]
+shader = ExtResource("2_5udpn")
+shader_parameter/ColorParameter = Color(0, 0.7741893, 0.8123662, 1)
+
+[node name="PlayerStrike" type="Area2D" unique_id=741375677 node_paths=PackedStringArray("collision")]
+script = ExtResource("1_38ghp")
+collision = NodePath("CollisionShape2D")
+speed = 0
+max_speed = 0
+max_range = 9999
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=493717106]
+shape = SubResource("CircleShape2D_38ghp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1898440959]
+material = SubResource("ShaderMaterial_d5q6j")
+texture = ExtResource("3_d5q6j")

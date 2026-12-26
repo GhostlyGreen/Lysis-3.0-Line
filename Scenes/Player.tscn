@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dtqxg0kqxjg6" path="res://Scripts/Player/hitbox.gd" id="3_megsn"]
 [ext_resource type="Texture2D" uid="uid://bgy8t1p4w21qa" path="res://Assets/Sprites/Player/Idle/frame0000.png" id="4_8flut"]
 [ext_resource type="AudioStream" uid="uid://c3gven1cvibdh" path="res://Assets/Sounds/Player SFX/M1.wav" id="4_52ee3"]
+[ext_resource type="Texture2D" uid="uid://c7pi2ltndnf4q" path="res://Assets/Sprites/Enemy/RogueMast/Crosshair.png" id="4_u4y2r"]
 [ext_resource type="Script" uid="uid://casj0vxoflkb2" path="res://Scripts/Player/stats.gd" id="4_wpo1r"]
 [ext_resource type="AudioStream" uid="uid://bwy73a17elldx" path="res://Assets/Sounds/Player SFX/M2.wav" id="5_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://brv1cgn8f1onb" path="res://Assets/Sprites/Player/Idle/frame0001.png" id="5_u7x0b"]
@@ -301,7 +302,6 @@ script = ExtResource("1_88kja")
 
 [node name="Controllers" type="Node2D" parent="." unique_id=815398645]
 unique_name_in_owner = true
-visible = false
 script = ExtResource("2_opqna")
 
 [node name="AttackBehavior" type="Node2D" parent="Controllers" unique_id=2071505949]
@@ -319,6 +319,10 @@ avoidance_mask = 128
 wait_time = 0.035
 
 [node name="Animation" type="Node2D" parent="Controllers" unique_id=294475819]
+
+[node name="Sprite2D" type="Sprite2D" parent="Controllers" unique_id=1636414770]
+scale = Vector2(3, 3)
+texture = ExtResource("4_u4y2r")
 
 [node name="Combat" type="Node2D" parent="." unique_id=894103290]
 
@@ -489,7 +493,6 @@ occluder_light_mask = 256
 
 [node name="Camera2D" type="Camera2D" parent="Visuals" unique_id=454536947]
 unique_name_in_owner = true
-visible = false
 position = Vector2(0, 10)
 scale = Vector2(1, 0.99158233)
 zoom = Vector2(0.75, 0.75)

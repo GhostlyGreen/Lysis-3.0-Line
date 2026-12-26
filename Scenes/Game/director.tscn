@@ -5,6 +5,10 @@
 [node name="EnemyDirector" type="Node2D" unique_id=26551003]
 script = ExtResource("1_4tm5c")
 
+[node name="AdaptiveTimer" type="Timer" parent="." unique_id=1072233103]
+wait_time = 5.0
+one_shot = true
+
 [node name="CreditTimer" type="Timer" parent="." unique_id=1579329351]
 wait_time = 5.0
 
@@ -23,5 +27,6 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
 
+[connection signal="timeout" from="AdaptiveTimer" to="." method="_on_adaptive_timer_timeout"]
 [connection signal="timeout" from="CreditTimer" to="." method="_on_credit_timer_timeout"]
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

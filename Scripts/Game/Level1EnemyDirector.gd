@@ -11,7 +11,7 @@ func _ready() -> void:
 	Enemies.append(WBC)
 	Enemies.append(NK)
 	Enemies.append(MAST)
-	
+	await get_tree().create_timer(0.5).timeout
 	call_deferred("spawn_enemies")
 
 func _physics_process(delta: float) -> void:

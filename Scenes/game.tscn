@@ -50,6 +50,10 @@ color = Color(0.49433076, 0.49433076, 0.49433064, 1)
 [node name="EnemyDirector" type="Node2D" parent="." unique_id=232745083]
 script = ExtResource("2_3dryh")
 
+[node name="AdaptiveTimer" type="Timer" parent="EnemyDirector" unique_id=1812797679]
+wait_time = 5.0
+one_shot = true
+
 [node name="CreditTimer" type="Timer" parent="EnemyDirector" unique_id=182770502]
 autostart = true
 
@@ -60,7 +64,7 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="EnemyDirector" unique_id=772307084]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="EnemyDirector/CanvasLayer" unique_id=1864134274]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(600, 600)
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -68,7 +72,7 @@ offset_top = -20.0
 offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 32
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2100272676]
 environment = SubResource("Environment_1l0tm")
@@ -142,5 +146,6 @@ position = Vector2(-214, 151)
 [node name="(Homing)" parent="." unique_id=884618621 instance=ExtResource("10_ldgsr")]
 position = Vector2(-226, -19)
 
+[connection signal="timeout" from="EnemyDirector/AdaptiveTimer" to="EnemyDirector" method="_on_adaptive_timer_timeout"]
 [connection signal="timeout" from="EnemyDirector/CreditTimer" to="EnemyDirector" method="_on_credit_timer_timeout"]
 [connection signal="timeout" from="EnemyDirector/SpawnTimer" to="EnemyDirector" method="_on_spawn_timer_timeout"]
