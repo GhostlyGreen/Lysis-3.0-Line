@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cjgegfbvd1ctk"]
+
+[ext_resource type="Script" uid="uid://bdf0obqmwgi6x" path="res://Scripts/Player/player_camera.gd" id="1_asj12"]
+[ext_resource type="Texture2D" uid="uid://c7pi2ltndnf4q" path="res://Assets/Sprites/Enemy/RogueMast/Crosshair.png" id="2_cnr7e"]
+
+[node name="PlayerCamera" type="Marker2D" unique_id=1533490114 node_paths=PackedStringArray("camera")]
+script = ExtResource("1_asj12")
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1773219701]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1104746863]
+scale = Vector2(4, 4)
+texture = ExtResource("2_cnr7e")

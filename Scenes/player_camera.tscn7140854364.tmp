@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjgegfbvd1ctk"]
+
+[ext_resource type="Script" uid="uid://bdf0obqmwgi6x" path="res://Scripts/Player/player_camera.gd" id="1_asj12"]
+
+[node name="PlayerCamera" type="Camera2D" unique_id=1358245796]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+script = ExtResource("1_asj12")

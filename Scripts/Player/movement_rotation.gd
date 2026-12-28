@@ -9,7 +9,7 @@ extends Node2D
 @onready var sprite = %Sprite
 @onready var hitbox = $"../../Combat/Hitboxes/Hitbox/Colision"
 @onready var ghost_timer = $"../../Stats/Timers/ghostTimer"
-var Camera: Camera2D
+@onready var Camera      = %CameraMarker.camera
 
 @onready var control = %Controllers
 @onready var stats = %Stats
@@ -55,7 +55,7 @@ func _ready():
 	nav2d.max_neighbors = max_neighbors
 	nav2d.time_horizon_agents = time_horizon_agents
 	nav2d.max_speed = stats.speed
-	Camera = %Camera2D
+	print(Camera)
 
 func player_movement(_delta):
 	var direction       = Input.get_vector(                 # Gets velocity vector

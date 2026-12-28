@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://dtqxg0kqxjg6" path="res://Scripts/Player/hitbox.gd" id="3_megsn"]
 [ext_resource type="Texture2D" uid="uid://bgy8t1p4w21qa" path="res://Assets/Sprites/Player/Idle/frame0000.png" id="4_8flut"]
 [ext_resource type="AudioStream" uid="uid://c3gven1cvibdh" path="res://Assets/Sounds/Player SFX/M1.wav" id="4_52ee3"]
-[ext_resource type="Texture2D" uid="uid://c7pi2ltndnf4q" path="res://Assets/Sprites/Enemy/RogueMast/Crosshair.png" id="4_u4y2r"]
 [ext_resource type="Script" uid="uid://casj0vxoflkb2" path="res://Scripts/Player/stats.gd" id="4_wpo1r"]
 [ext_resource type="AudioStream" uid="uid://bwy73a17elldx" path="res://Assets/Sounds/Player SFX/M2.wav" id="5_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://brv1cgn8f1onb" path="res://Assets/Sprites/Player/Idle/frame0001.png" id="5_u7x0b"]
@@ -53,6 +52,7 @@
 [ext_resource type="Script" uid="uid://de6skf8yrwju6" path="res://Scripts/Player/audio.gd" id="39_y6y60"]
 [ext_resource type="Gradient" uid="uid://ctni7pa25ujnj" path="res://Resources/m1m2trail.tres" id="40_teras"]
 [ext_resource type="Texture2D" uid="uid://crq87qvewb6lh" path="res://Resources/circleLight.tres" id="44_yf17c"]
+[ext_resource type="PackedScene" uid="uid://cjgegfbvd1ctk" path="res://Scenes/player_camera.tscn" id="48_tbv6f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8n0"]
 radius = 11.0
@@ -320,10 +320,6 @@ wait_time = 0.035
 
 [node name="Animation" type="Node2D" parent="Controllers" unique_id=294475819]
 
-[node name="Sprite2D" type="Sprite2D" parent="Controllers" unique_id=1636414770]
-scale = Vector2(3, 3)
-texture = ExtResource("4_u4y2r")
-
 [node name="Combat" type="Node2D" parent="." unique_id=894103290]
 
 [node name="Hitboxes" type="Node2D" parent="Combat" unique_id=2022673555]
@@ -491,13 +487,11 @@ scale = Vector2(0.25, 0.25)
 occluder = SubResource("OccluderPolygon2D_dxoup")
 occluder_light_mask = 256
 
-[node name="Camera2D" type="Camera2D" parent="Visuals" unique_id=454536947]
+[node name="CameraMarker" parent="Visuals" unique_id=1358245796 node_paths=PackedStringArray("movement", "player", "stats") instance=ExtResource("48_tbv6f")]
 unique_name_in_owner = true
-position = Vector2(0, 10)
-scale = Vector2(1, 0.99158233)
-zoom = Vector2(0.75, 0.75)
-position_smoothing_enabled = true
-position_smoothing_speed = 2.0
+movement = NodePath("../../Controllers/MovementRotation")
+player = NodePath("../..")
+stats = NodePath("../../Stats")
 
 [node name="Lighting" type="Node2D" parent="Visuals" unique_id=446294074]
 

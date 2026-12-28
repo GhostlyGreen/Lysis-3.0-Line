@@ -1,6 +1,6 @@
-
 extends CharacterBody2D
-@onready var Camera: Camera2D = $Visuals/Camera2D
+
+@onready var Camera: Camera2D = %CameraMarker.camera
 
 
 
