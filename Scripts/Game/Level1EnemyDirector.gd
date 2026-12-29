@@ -8,9 +8,9 @@ const MAST = preload("res://Scripts/Game/DirectorCards/Mast.tres")
 
 func _ready() -> void:
 	super()
-	Enemies.append(WBC)
-	Enemies.append(NK)
-	Enemies.append(MAST)
+	#Enemies.append(WBC)
+	#Enemies.append(NK)
+	#Enemies.append(MAST)
 	await get_tree().create_timer(0.5).timeout
 	call_deferred("spawn_enemies")
 

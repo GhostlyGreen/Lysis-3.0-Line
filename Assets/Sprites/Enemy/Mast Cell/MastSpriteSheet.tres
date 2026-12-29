@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://hvgd2m1oyi1l"]
+
+[ext_resource type="Texture2D" uid="uid://nqu2v0tuwt1i" path="res://Assets/Sprites/Enemy/Mast Cell/MastSpriteSheet.png" id="1_16loc"]
+[ext_resource type="Texture2D" uid="uid://2xr8cns6jr70" path="res://Assets/Sprites/Enemy/Mast Cell/MastSpriteSheetNormal.png" id="2_gw15p"]
+
+[resource]
+diffuse_texture = ExtResource("1_16loc")
+normal_texture = ExtResource("2_gw15p")

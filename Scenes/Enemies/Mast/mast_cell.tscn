@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://byhsvmmlq6el1" path="res://Assets/VFX/Original/GeneralBubble.png" id="4_qajf4"]
 [ext_resource type="Script" uid="uid://7k45vwgieg5q" path="res://Scripts/Enemies/Mast Cell/laser_indicator.gd" id="5_hexvy"]
 [ext_resource type="Script" uid="uid://gfq43s04756s" path="res://Scripts/Enemies/Mast Cell/animation.gd" id="5_n5n4h"]
-[ext_resource type="Texture2D" uid="uid://dmcy678fqbobi" path="res://Assets/Sprites/Enemy/Mast Cell/Diffuse+Normal.tres" id="6_kn780"]
+[ext_resource type="Texture2D" uid="uid://hvgd2m1oyi1l" path="res://Assets/Sprites/Enemy/Mast Cell/MastSpriteSheet.tres" id="6_kn780"]
 [ext_resource type="Texture2D" uid="uid://b2b0oksddm2cb" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0000.png" id="19_45mji"]
 [ext_resource type="Texture2D" uid="uid://6rmucr7syvg0" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0001.png" id="20_x8t30"]
 [ext_resource type="Texture2D" uid="uid://do0lted6smotu" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0002.png" id="21_1nxqt"]
@@ -31,19 +31,19 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0atar"]
 atlas = ExtResource("6_kn780")
-region = Rect2(128, 128, 128, 128)
+region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gtd82"]
 atlas = ExtResource("6_kn780")
-region = Rect2(0, 128, 128, 128)
+region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ttcyc"]
 atlas = ExtResource("6_kn780")
-region = Rect2(384, 0, 128, 128)
+region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c32mc"]
 atlas = ExtResource("6_kn780")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(896, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v14t5"]
 atlas = ExtResource("6_kn780")
@@ -51,40 +51,47 @@ region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_52leu"]
 atlas = ExtResource("6_kn780")
-region = Rect2(128, 0, 128, 128)
+region = Rect2(128, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jju6e"]
 atlas = ExtResource("6_kn780")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(256, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8hevd"]
 atlas = ExtResource("6_kn780")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(384, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68xno"]
 atlas = ExtResource("6_kn780")
-region = Rect2(384, 0, 128, 128)
+region = Rect2(512, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jt81g"]
 atlas = ExtResource("6_kn780")
-region = Rect2(0, 128, 128, 128)
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_loc1t"]
 atlas = ExtResource("6_kn780")
-region = Rect2(128, 128, 128, 128)
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5n4h"]
+atlas = ExtResource("6_kn780")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aanot"]
+atlas = ExtResource("6_kn780")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d42kr"]
+atlas = ExtResource("6_kn780")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5usbl"]
+atlas = ExtResource("6_kn780")
+region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gg2u"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0atar")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0atar")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0atar")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0atar")
 }, {
@@ -98,29 +105,32 @@ animations = [{
 "texture": SubResource("AtlasTexture_c32mc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c32mc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c32mc")
+"texture": SubResource("AtlasTexture_v14t5")
 }],
 "loop": 0,
 "name": &"Close",
-"speed": 25.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_v14t5")
+"texture": SubResource("AtlasTexture_52leu")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_52leu")
+"texture": SubResource("AtlasTexture_jju6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hevd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68xno")
 }],
 "loop": 1,
 "name": &"Dash",
-"speed": 12.5
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jju6e")
+"texture": SubResource("AtlasTexture_jt81g")
 }],
 "loop": 1,
 "name": &"Idle - PLACEHOLDER",
@@ -128,20 +138,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8hevd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_68xno")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jt81g")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_loc1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5n4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aanot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d42kr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5usbl")
 }],
 "loop": 0,
 "name": &"Open",
-"speed": 25.0
+"speed": 30.0
 }]
 
 [sub_resource type="Curve" id="Curve_jju6e"]
@@ -696,11 +709,14 @@ script = ExtResource("36_d42kr")
 label_settings = ExtResource("37_5usbl")
 
 [node name="PointLight2D" type="PointLight2D" parent="Visuals" unique_id=1620739774]
-position = Vector2(-4, 0)
+position = Vector2(-32, 0)
 scale = Vector2(6.0624995, 5.40625)
-color = Color(0.34509805, 0.13725491, 0.54901963, 1)
+color = Color(1, 1, 0.5254902, 1)
+energy = 0.5
 range_item_cull_mask = 127
+shadow_enabled = true
 texture = SubResource("GradientTexture2D_gtd82")
+height = 100.0
 
 [node name="AnimationPlayerHolder" type="Node" parent="Visuals" unique_id=1749563877]
 

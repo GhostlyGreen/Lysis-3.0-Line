@@ -89,9 +89,8 @@ func M2_open():
 	stats.speed /= 2
 	await get_tree().create_timer(stats.laser_warmup).timeout
 	animation.animation_state = animation.AnimationStates.OPEN
-	movement.rotation_locked = true ### NOTE CONNECT THIS TO THE SPRITE ROTATION
-	#await animation.step 
-	#M2()
+	movement.rotation_locked = true 
+
 
 func M2(): # Ranged
 	audioplayer.play_sound(audioplayer.laser)
@@ -99,10 +98,12 @@ func M2(): # Ranged
 	M2laser.is_casting = true
 	movement.movement_locked = true
 	movement.recoil(1500)
+	await get_tree().create_timer(0.65).timeout
+	M2laser.is_casting = false
 	animation.animation_state = animation.AnimationStates.CLOSE
 	
 func M2_reset():
-	M2laser.is_casting = false
+	#M2laser.is_casting = false
 	stats.warming_up = false
 	movement.rotation_locked = false
 	stats.spend_Rstamina(4)

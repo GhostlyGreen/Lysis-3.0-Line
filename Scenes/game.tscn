@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ewfxa3mel57s" path="res://Scenes/Item/Rare/wmd.tscn" id="8_v158k"]
 [ext_resource type="PackedScene" uid="uid://dpdfan338hren" path="res://Scenes/Item/Legendary/(multishot).tscn" id="9_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://dc00hresojgt8" path="res://Scenes/Item/Legendary/(homing).tscn" id="10_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://doc7wv6xey4ck" path="res://Scenes/Enemies/Mast/mast_cell.tscn" id="11_o5yvi"]
 
 [sub_resource type="Environment" id="Environment_1l0tm"]
 background_mode = 3
@@ -145,6 +146,8 @@ position = Vector2(-214, 151)
 
 [node name="(Homing)" parent="." unique_id=884618621 instance=ExtResource("10_ldgsr")]
 position = Vector2(-226, -19)
+
+[node name="Mast Cell" parent="." unique_id=979405766 instance=ExtResource("11_o5yvi")]
 
 [connection signal="timeout" from="EnemyDirector/AdaptiveTimer" to="EnemyDirector" method="_on_adaptive_timer_timeout"]
 [connection signal="timeout" from="EnemyDirector/CreditTimer" to="EnemyDirector" method="_on_credit_timer_timeout"]
