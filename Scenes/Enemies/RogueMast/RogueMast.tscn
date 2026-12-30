@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://5rso8x15bm0n"]
 
-[ext_resource type="Texture2D" uid="uid://ben51m25pbxt8" path="res://Assets/Sprites/Enemy/RogueMast/RogueMast.png" id="1_771sf"]
 [ext_resource type="Script" uid="uid://bqhtiruayc25q" path="res://Scripts/Enemies/RougeMast/rogue_mast.gd" id="1_goyxq"]
 [ext_resource type="Script" uid="uid://db0y4rcfn3fp8" path="res://Scripts/Enemies/RougeMast/controller.gd" id="2_4imq5"]
 [ext_resource type="Script" uid="uid://cw64aowroy3f6" path="res://Scripts/Enemies/RougeMast/stats.gd" id="2_804au"]
@@ -20,18 +19,13 @@
 [ext_resource type="Texture2D" uid="uid://6rmucr7syvg0" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0001.png" id="6_qwuw4"]
 [ext_resource type="Texture2D" uid="uid://do0lted6smotu" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0002.png" id="7_2h73e"]
 [ext_resource type="Script" uid="uid://dbajr3qk556uq" path="res://Scripts/Enemies/RougeMast/movement_control.gd" id="7_e8lqp"]
-[ext_resource type="Texture2D" uid="uid://drkfamhsx6gxe" path="res://Assets/Sprites/Enemy/RogueMast/Close/RMCClose0000.png" id="7_v0laf"]
 [ext_resource type="Texture2D" uid="uid://b6ekgq56xlem8" path="res://Assets/Sprites/Enemy/RogueMast/RMCSweep.png" id="7_vnqnt"]
 [ext_resource type="Texture2D" uid="uid://dle45k0bgd18d" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0003.png" id="8_kvgfy"]
 [ext_resource type="Script" uid="uid://c53pairh0n8mo" path="res://Scripts/Enemies/RougeMast/animation_control.gd" id="8_sgwop"]
-[ext_resource type="Texture2D" uid="uid://ccn1mp7rajh5f" path="res://Assets/Sprites/Enemy/RogueMast/Close/RMCClose0001.png" id="8_vnqnt"]
-[ext_resource type="Texture2D" uid="uid://dodiokx1jnml8" path="res://Assets/Sprites/Enemy/RogueMast/Close/RMCClose0002.png" id="9_b4xxi"]
 [ext_resource type="Texture2D" uid="uid://iy858l6obqe7" path="res://Assets/Sprites/Enemy/Mast Cell/Animations/Dash/DashIndicator0004.png" id="9_mfsvm"]
-[ext_resource type="Texture2D" uid="uid://bgygv6rv1l57b" path="res://Assets/Sprites/Enemy/RogueMast/Close/RMCClose0003.png" id="10_x1myo"]
-[ext_resource type="Texture2D" uid="uid://hr3nvr6jcmoa" path="res://Assets/Sprites/Enemy/RogueMast/Open/RMCOpen0000.png" id="12_6gy46"]
-[ext_resource type="Texture2D" uid="uid://dmdf78eudm6lx" path="res://Assets/Sprites/Enemy/RogueMast/Open/RMCOpen0001.png" id="13_owkwg"]
-[ext_resource type="Texture2D" uid="uid://cod1mb4c76njd" path="res://Assets/Sprites/Enemy/RogueMast/Open/RMCOpen0002.png" id="14_ivmsv"]
-[ext_resource type="Texture2D" uid="uid://dwrvybjx2vfsv" path="res://Assets/Sprites/Enemy/RogueMast/Open/RMCOpen0003.png" id="15_03xvn"]
+[ext_resource type="Texture2D" uid="uid://b16v4u4l3xynv" path="res://Assets/Sprites/Enemy/RogueMast/RMC_SpriteSheet.tres" id="10_wxhb8"]
+[ext_resource type="Gradient" uid="uid://blwgt48g46fj5" path="res://Assets/Sprites/Enemy/RogueMast/RMCLasers.tres" id="15_fohap"]
+[ext_resource type="Gradient" uid="uid://yj4pbsb8ieqs" path="res://Assets/Sprites/Enemy/RogueMast/RMCBubbles.tres" id="17_opa2q"]
 [ext_resource type="Texture2D" uid="uid://c7pi2ltndnf4q" path="res://Assets/Sprites/Enemy/RogueMast/Crosshair.png" id="18_en7u3"]
 [ext_resource type="PackedScene" uid="uid://5buc1v8j3bsf" path="res://Scenes/UI/Enemy/boss_ui_badge.tscn" id="31_40hgl"]
 [ext_resource type="Script" uid="uid://cj3j1nwxrn0j8" path="res://Scripts/Enemies/RougeMast/audio_control.gd" id="32_dqvr5"]
@@ -46,33 +40,108 @@
 [ext_resource type="AudioStream" uid="uid://8j5x0mfhen40" path="res://Assets/Sounds/EnemySFX/RMC/SustainLaser.wav" id="41_jt4gu"]
 [ext_resource type="Script" uid="uid://kdib5h3oydmw" path="res://Scenes/Enemies/Base Enemy/hitbox.gd" id="65_7kl6s"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxhb8"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fohap"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opa2q"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdvak"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40hgl"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_804au"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hrwt"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw747"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4imq5"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyg71"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd2yp"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt4gu"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dlrv"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqnky"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvbuh"]
+atlas = ExtResource("10_wxhb8")
+region = Rect2(1024, 256, 256, 256)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ovbuk"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_v0laf")
+"texture": SubResource("AtlasTexture_wxhb8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_vnqnt")
+"texture": SubResource("AtlasTexture_fohap")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_b4xxi")
+"texture": SubResource("AtlasTexture_opa2q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_x1myo")
+"texture": SubResource("AtlasTexture_fdvak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40hgl")
 }],
 "loop": 0,
 "name": &"Close",
-"speed": 12.5
+"speed": 15.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_804au")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hrwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw747")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4imq5")
+}],
 "loop": 1,
 "name": &"Dash",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_771sf")
+"texture": SubResource("AtlasTexture_dyg71")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -80,20 +149,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("12_6gy46")
+"texture": SubResource("AtlasTexture_bd2yp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_owkwg")
+"texture": SubResource("AtlasTexture_jt4gu")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_ivmsv")
+"texture": SubResource("AtlasTexture_2dlrv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_03xvn")
+"texture": SubResource("AtlasTexture_cqnky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvbuh")
 }],
 "loop": 0,
 "name": &"Open",
-"speed": 12.5
+"speed": 15.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_crknp"]
@@ -106,9 +178,9 @@ height = 176.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4xxi"]
 
-[sub_resource type="Gradient" id="Gradient_hkcji"]
-offsets = PackedFloat32Array(0.0024630427, 0.99753696)
-colors = PackedColorArray(0.6881637, 0.31210768, 0.8739263, 1, 1.1638972, 0.33525422, 0.19813585, 1)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5hrwt"]
+gradient = ExtResource("17_opa2q")
+use_hdr = true
 
 [sub_resource type="Curve" id="Curve_kvgfy"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99462366, 0), -3.3057418, 0.0, 0, 0]
@@ -126,7 +198,11 @@ gravity = Vector3(0, 0, 0)
 scale_min = 3.0
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_it247")
-color = Color(0.5882353, 0.2627451, 0.7490196, 1)
+color_initial_ramp = SubResource("GradientTexture1D_5hrwt")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fdvak"]
+gradient = ExtResource("17_opa2q")
+use_hdr = true
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xl6xb"]
 lifetime_randomness = 0.5
@@ -138,13 +214,10 @@ gravity = Vector3(0, 0, 0)
 scale_min = 3.0
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_it247")
-color = Color(0.5882353, 0.2627451, 0.7490196, 1)
+color_initial_ramp = SubResource("GradientTexture1D_fdvak")
 
-[sub_resource type="Gradient" id="Gradient_2h73e"]
-colors = PackedColorArray(1.265801, 0.60199416, 1.6011982, 1, 2.1168277, 0.6394763, 0.3972875, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_kvgfy"]
-gradient = SubResource("Gradient_2h73e")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_804au"]
+gradient = ExtResource("17_opa2q")
 use_hdr = true
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gc1lb"]
@@ -161,13 +234,9 @@ linear_accel_max = -2.2351742e-06
 scale_min = 3.0
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_it247")
-color_ramp = SubResource("GradientTexture1D_kvgfy")
+color_initial_ramp = SubResource("GradientTexture1D_804au")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vnqnt"]
-
-[sub_resource type="Gradient" id="Gradient_qwuw4"]
-offsets = PackedFloat32Array(0, 0.9748858)
-colors = PackedColorArray(0.6881637, 0.31210768, 0.8739263, 1, 1.1638972, 0.33476165, 0.19883779, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dyg71"]
 load_path = "res://.godot/imported/GeneralBubble.png-bd1e6f78868248cfca45f3eb1877060b.ctex"
@@ -294,9 +363,8 @@ script = ExtResource("8_sgwop")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Controllers/AnimationControl" unique_id=1197230366]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_ovbuk")
-animation = &"Close"
-frame = 3
-frame_progress = 1.0
+animation = &"Idle"
+frame_progress = 0.8755921
 
 [node name="SustainIndicator" type="Sprite2D" parent="Controllers/AnimationControl" unique_id=402303311]
 unique_name_in_owner = true
@@ -338,7 +406,6 @@ position = Vector2(24, 0)
 
 [node name="ScatterLaser" type="ShapeCast2D" parent="Combat/Hitboxes/ShootingPoint/Lasers" unique_id=1484739879]
 unique_name_in_owner = true
-self_modulate = Color(2.1168277, 2.1168277, 2.1168277, 1)
 shape = SubResource("RectangleShape2D_b4xxi")
 target_position = Vector2(4000, 0)
 collision_mask = 128
@@ -346,11 +413,10 @@ collide_with_areas = true
 script = ExtResource("3_hkcji")
 
 [node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/ScatterLaser" unique_id=681922339]
-self_modulate = Color(3.5185068, 1.7070324, 4.415934, 1)
 light_mask = 256
 visibility_layer = 256
 points = PackedVector2Array(0, 0, 4000, 0)
-gradient = SubResource("Gradient_hkcji")
+gradient = ExtResource("15_fohap")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -391,10 +457,9 @@ cast_speed = 6500.0
 thickness = 20
 
 [node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SweepLaser" unique_id=1219318477]
-self_modulate = Color(3.545198, 3.545198, 3.545198, 1)
 points = PackedVector2Array(0, 0, 4000, 0)
 width = 20.0
-gradient = SubResource("Gradient_qwuw4")
+gradient = ExtResource("15_fohap")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -435,7 +500,7 @@ script = ExtResource("6_b4xxi")
 
 [node name="Line2D" type="Line2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=843812499]
 points = PackedVector2Array(0, 0, 4000, 0)
-gradient = SubResource("Gradient_qwuw4")
+gradient = ExtResource("15_fohap")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -459,7 +524,6 @@ randomness = 0.25
 process_material = SubResource("ParticleProcessMaterial_xl6xb")
 
 [node name="BeamParticles" type="GPUParticles2D" parent="Combat/Hitboxes/ShootingPoint/Lasers/SustainLaser" unique_id=2017025478]
-visible = false
 position = Vector2(8, -3)
 emitting = false
 amount = 200
@@ -472,14 +536,13 @@ process_material = SubResource("ParticleProcessMaterial_gc1lb")
 
 [node name="ScatterIndicator" type="Polygon2D" parent="Combat/Hitboxes/ShootingPoint/Indicators" unique_id=1486908591]
 unique_name_in_owner = true
-visible = false
 light_mask = 512
 visibility_layer = 512
 position = Vector2(-8, 0)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 1998, -88, 1998, 88)
 uv = PackedVector2Array(-312, -8, 8, -8, 8, -79.99999)
-vertex_colors = PackedColorArray(1, 0.59999996, 0, 1, 0.62100786, 0.37457618, 0, 0, 0.61048543, 0.36839637, 0, 0)
+vertex_colors = PackedColorArray(1.381, 0.404, 0.404, 1, 0.62100786, 0.37457618, 0, 0, 0.61048543, 0.36839637, 0, 0)
 script = ExtResource("4_t83en")
 
 [node name="SweepIndicator" type="Sprite2D" parent="Combat/Hitboxes/ShootingPoint/Indicators" unique_id=957235940]
@@ -551,6 +614,7 @@ energy = 0.5
 texture = SubResource("GradientTexture2D_dyg71")
 
 [node name="UI" type="CanvasLayer" parent="Visuals" unique_id=1581822133]
+visible = false
 
 [node name="BossUiBadge" parent="Visuals/UI" unique_id=944586855 instance=ExtResource("31_40hgl")]
 light_mask = 512

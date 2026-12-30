@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://b16v4u4l3xynv"]
+
+[ext_resource type="Texture2D" uid="uid://dapyb4p5qrkwb" path="res://Assets/Sprites/Enemy/RogueMast/RMCSpriteSheet.png" id="1_eyf7i"]
+[ext_resource type="Texture2D" uid="uid://djispuj4sj27w" path="res://Assets/Sprites/Enemy/RogueMast/RMCSpriteSheet_normal-map.png" id="2_eyf7i"]
+
+[resource]
+diffuse_texture = ExtResource("1_eyf7i")
+normal_texture = ExtResource("2_eyf7i")
